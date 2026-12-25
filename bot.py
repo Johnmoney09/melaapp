@@ -1,12 +1,13 @@
+import asyncio
 import os
 import requests
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
 from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
 
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN_HERE")
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
 WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://johnmoney09.github.io/melaapp/")
-SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://YOUR_PROJECT.supabase.co")
-SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "YOUR_ANON_KEY_HERE")
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "")
+SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "")
 REFERRAL_BONUS = 100
 
 
@@ -20,6 +21,8 @@ def sb_headers():
 
 
 def get_user(tg_id: str):
+    if not SUPABASE_URL or not SUPABASE_KEY:
+        return None
     r = requests.get(
         f"{SUPABASE_URL}/rest/v1/mela_users?tg_user_id=eq.{tg_id}",
         headers=sb_headers(),
@@ -30,6 +33,8 @@ def get_user(tg_id: str):
 
 
 def upsert_user(payload: dict):
+    if not SUPABASE_URL or not SUPABASE_KEY:
+        return
     headers = sb_headers()
     headers["Prefer"] = "resolution=merge-duplicates,return=representation"
     requests.post(
@@ -98,10 +103,14 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 def main():
+    if not BOT_TOKEN:
+        raise RuntimeError("BOT_TOKEN is missing")
     app = ApplicationBuilder().token(BOT_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.run_polling()
 
 
 if __name__ == "__main__":
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
     main()
