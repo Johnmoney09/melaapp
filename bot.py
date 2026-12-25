@@ -6,6 +6,10 @@ from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
 
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
 WEBAPP_URL = os.environ.get("WEBAPP_URL", "https://johnmoney09.github.io/melaapp/")
+WELCOME_PHOTO_URL = os.environ.get(
+    "WELCOME_PHOTO_URL",
+    "https://johnmoney09.github.io/melaapp/welcome.png",
+)
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "")
 SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "")
 REFERRAL_BONUS = 100
@@ -92,14 +96,23 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     caption = (
         "<b>Welcome to MelaApp 🎉</b>\n"
         "Complete available tasks, track your rewards and manage withdrawals directly in Telegram.\n\n"
-        "እንኳን ወደ <b>MelaApp</b> በደህና መጡ! ተግባራትን ይስሩ፣ ሽልማቶችዎን ይከታተሉ እና የመውጫ ጥያቄዎችን በቀላሉ ያስተዳድሩ።"
+        "እንኳን ወደ <b>MelaApp</b> በደህና መጡ! 🎉\n"
+        "ያሉትን ተግባራት ይስሩ፣ ሽልማቶችዎን ይከታተሉ እና የገንዘብ ማውጣት ጥያቄዎችን በTelegram ያስተዳድሩ።"
     )
 
-    await update.message.reply_text(
-        text=caption,
-        parse_mode="HTML",
-        reply_markup=keyboard,
-    )
+    try:
+        await update.message.reply_photo(
+            photo=WELCOME_PHOTO_URL,
+            caption=caption,
+            parse_mode="HTML",
+            reply_markup=keyboard,
+        )
+    except Exception:
+        await update.message.reply_text(
+            text=caption,
+            parse_mode="HTML",
+            reply_markup=keyboard,
+        )
 
 
 def main():
