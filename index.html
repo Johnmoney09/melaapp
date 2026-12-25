@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MelaApp · መላ</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg-dark: #090b1a;
+      --bg-card: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.09);
+      --accent-1: #6366f1;
+      --accent-2: #8b5cf6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: linear-gradient(180deg, #0b0d21 0%, #090b1a 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      padding: 16px 14px 92px;
+      position: relative;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 18px;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
+    }
+    .brand-text h1 { font-size: 18px; font-weight: 700; line-height: 1.1; }
+    .brand-text span { font-size: 11px; color: var(--text-muted); }
+
+    /* Cards */
+    .gradient-card {
+      background: linear-gradient(135deg, #5b5ef4 0%, #7c3aed 100%);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.35);
+      margin-bottom: 18px;
+    }
+    .gradient-card .label { font-size: 13px; opacity: 0.9; margin-bottom: 6px; }
+    .gradient-card .balance { font-size: 42px; font-weight: 800; letter-spacing: -0.5px; }
+    .gradient-card .sub { font-size: 12px; opacity: 0.85; margin-top: 8px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 18px 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .live-badge {
+      font-size: 11px;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn-row { display: flex; gap: 10px; margin-top: 12px; }
+    .btn {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.1s ease, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); }
+    .btn-secondary { background: rgba(255,255,255,0.1); border: 1px solid var(--border); }
+    .btn-cyan { background: #0ea5e9; }
+
+    /* List items */
+    .feed-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; margin-bottom: 8px;
+    }
+    .feed-item .name { font-size: 13px; font-weight: 600; }
+    .feed-item .meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .feed-item .amount { font-size: 13px; font-weight: 800; color: #a5b4fc; }
+
+    /* Earn Grid */
+    .earn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .task-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 10px;
+      text-align: center;
+      position: relative;
+      cursor: pointer;
+    }
+    .task-box .num { position: absolute; top: 8px; left: 10px; font-size: 11px; color: var(--text-muted); }
+    .task-box.unlocked {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      border: none;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
+    }
+    .task-box.done { border-color: var(--success); opacity: 0.75; }
+    .task-box .icon { font-size: 22px; margin-bottom: 6px; }
+    .task-box .txt { font-size: 12px; font-weight: 700; }
+
+    /* Podium */
+    .podium {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 8px; margin: 16px 0 20px; text-align: center;
+    }
+    .podium-item {
+      flex: 1; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 6px;
+    }
+    .podium-item.first {
+      background: linear-gradient(180deg, rgba(99,102,241,0.35), rgba(255,255,255,0.05));
+      border-color: var(--accent-1); padding-top: 22px;
+    }
+    .avatar {
+      width: 42px; height: 42px; border-radius: 50%; margin: 0 auto 6px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      display: flex; align-items: center; justify-content: center; font-weight: 800;
+    }
+
+    /* Inputs */
+    input, select {
+      width: 100%; padding: 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: #0f1229;
+      color: #fff; font-size: 13px; margin-top: 6px; margin-bottom: 10px;
+    }
+    label { font-size: 12px; color: var(--text-muted); }
+
+    /* Pages */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* Bottom Nav */
+    .nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 440px;
+      background: rgba(11, 13, 33, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 8px 6px 12px;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 10px; cursor: pointer; padding: 6px 2px; border-radius: 12px;
+    }
+    .nav-btn .ni { font-size: 18px; }
+    .nav-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(99,102,241,0.35), rgba(139,92,246,0.35));
+    }
+
+    /* Modal / Toast */
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
+    }
+    .modal.show { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 340px; background: #141738;
+      border: 1px solid var(--border); border-radius: 20px; padding: 24px; text-align: center;
+    }
+    .toast {
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+      background: #1e293b; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; display: none; z-index: 60;
+      border: 1px solid var(--border);
+    }
+    .back-btn {
+      background: var(--bg-card); border: 1px solid var(--border); color: #fff;
+      border-radius: 10px; padding: 6px 12px; font-size: 12px; cursor: pointer; margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="brand">
+        <div class="brand-logo">M</div>
+        <div class="brand-text">
+          <h1 id="brandTitle">MelaApp</h1>
+          <span id="userGreeting">እንኳን በደህና መጡ</span>
+        </div>
+      </div>
+      <button class="btn-secondary" style="padding:6px 10px; border-radius:10px; font-size:11px; color:#fff;" onclick="openPage('terms')">ሕጎች</button>
+    </div>
+
+    <!-- 1. HOME -->
+    <section id="page-home" class="page active">
+      <div class="gradient-card">
+        <div class="label">ጠቅላላ ቀሪ ሂሳብ</div>
+        <div class="balance"><span id="balanceVal">0</span> ETB</div>
+        <div class="sub">ጠቅላላ ገቢ: <span id="earnedVal">0</span> ETB</div>
+      </div>
+
+      <div class="section-title">የማህበራዊ ተግባራት · 100 ETB ያግኙ</div>
+      <div class="card">
+        <div style="font-size:14px; font-weight:700;">የTelegram ቻናልን ይቀላቀሉ</div>
+        <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">+100 ETB · አንድ ጊዜ ብቻ</div>
+        <div class="btn-row">
+          <button class="btn btn-cyan" onclick="openChannel()">ክፈት ↗</button>
+          <button class="btn btn-primary" id="claimChannelBtn" onclick="claimChannelBonus()">100 ETB ይቀበሉ</button>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <span>የቀጥታ መውጫዎች</span>
+        <span class="live-badge">● LIVE</span>
+      </div>
+      <div id="liveFeed"></div>
+    </section>
+
+    <!-- 2. EARN -->
+    <section id="page-earn" class="page">
+      <div class="section-title" style="margin-top:0;">ተግባራት (Ads)</div>
+      <div class="earn-grid" id="earnGrid"></div>
+    </section>
+
+    <!-- 3. TOP -->
+    <section id="page-top" class="page">
+      <div class="section-title" style="margin-top:0;">ከፍተኛ ገቢ ያገኙ</div>
+      <div class="podium">
+        <div class="podium-item">
+          <div class="avatar">A</div>
+          <div style="font-size:12px; font-weight:700;">Aw***a</div>
+          <div style="font-size:11px; color:#a5b4fc;">65,050 ETB</div>
+          <div style="font-size:10px; color:var(--text-muted);">#2</div>
+        </div>
+        <div class="podium-item first">
+          <div style="font-size:16px; margin-bottom:2px;">👑</div>
+          <div class="avatar">J</div>
+          <div style="font-size:12px; font-weight:700;">J_***_</div>
+          <div style="font-size:11px; color:#a5b4fc;">112,500 ETB</div>
+          <div style="font-size:10px; color:var(--text-muted);">#1</div>
+        </div>
+        <div class="podium-item">
+          <div class="avatar">A</div>
+          <div style="font-size:12px; font-weight:700;">Ab***r</div>
+          <div style="font-size:11px; color:#a5b4fc;">61,200 ETB</div>
+          <div style="font-size:10px; color:var(--text-muted);">#3</div>
+        </div>
+      </div>
+      <div id="topList"></div>
+    </section>
+
+    <!-- 4. REFERRAL -->
+    <section id="page-ref" class="page">
+      <div class="section-title" style="margin-top:0;">ጋብዝ እና ያግኙ</div>
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">ለሚመዘገብ እያንዳንዱ ጓደኛ 100 ETB ያግኙ</div>
+      <div class="gradient-card" style="padding:18px;">
+        <div class="label">የግብዣ ሽልማት</div>
+        <div class="balance" style="font-size:32px;">100 ETB</div>
+      </div>
+      <div class="card">
+        <label>የግብዣ ሊንክዎ</label>
+        <input type="text" id="refLink" readonly />
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="copyRef()">ኮፒ አድርግ</button>
+          <button class="btn btn-primary" onclick="shareRef()">ሼር አድርግ</button>
+        </div>
+      </div>
+      <div class="card" style="display:flex; justify-content:space-between; text-align:center;">
+        <div style="flex:1;">
+          <div style="font-size:11px; color:var(--text-muted);">የተመዘገቡ ጓደኞች</div>
+          <div style="font-size:20px; font-weight:800;" id="refCount">0</div>
+        </div>
+        <div style="flex:1; border-left:1px solid var(--border);">
+          <div style="font-size:11px; color:var(--text-muted);">የተገኘ</div>
+          <div style="font-size:20px; font-weight:800; color:#a5b4fc;"><span id="refEarned">0</span> ETB</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WITHDRAW -->
+    <section id="page-withdraw" class="page">
+      <div class="section-title" style="margin-top:0;">
+        <span>Withdraw · መውጫ</span>
+        <button class="btn-secondary" style="padding:6px 10px; border-radius:10px; font-size:11px; color:#fff;" onclick="openPage('history')">ታሪክ</button>
+      </div>
+      <div class="gradient-card" style="padding:18px;">
+        <div class="label">ያለዎት ቀሪ ሂሳብ</div>
+        <div class="balance" style="font-size:34px;"><span id="wdBalance">0</span> ETB</div>
+        <div class="sub">ዝቅተኛው የመውጫ መጠን 2,000 ETB ነው</div>
+      </div>
+
+      <div class="card">
+        <label>የክፍያ ዘዴ ይምረጡ</label>
+        <select id="wdMethod">
+          <option value="Telebirr">Telebirr</option>
+          <option value="CBE Birr">CBE Birr</option>
+          <option value="M-Pesa Ethiopia">M-Pesa Ethiopia</option>
+          <option value="Awash Bank">Awash Bank</option>
+        </select>
+        <label>ስልክ ቁጥር ወይም አካውንት</label>
+        <input type="text" id="wdAccount" placeholder="09..." />
+        <label>መጠን (ETB)</label>
+        <input type="number" id="wdAmount" placeholder="2000" />
+        <button class="btn btn-primary" style="width:100%;" onclick="submitWithdraw()">የመውጫ ጥያቄ ላክ</button>
+      </div>
+
+      <div class="section-title">የማህበረሰብ አስተያየቶች (★ 4.8)</div>
+      <div class="feed-item"><div><div class="name">Rahel Alemayehu</div><div class="meta">5,400 ETB በCBE Birr በፍጥነት ደርሶኛል</div></div></div>
+      <div class="feed-item"><div><div class="name">Natnael Demissie</div><div class="meta">5,100 ETB በTelebirr ተቀብያለሁ!</div></div></div>
+    </section>
+
+    <!-- SUB-PAGE: HISTORY -->
+    <section id="page-history" class="page">
+      <button class="back-btn" onclick="openPage('withdraw')">← ተመለስ</button>
+      <div class="section-title" style="margin-top:0;">የመውጫ ታሪክ</div>
+      <div id="historyList"></div>
+    </section>
+
+    <!-- SUB-PAGE: TERMS -->
+    <section id="page-terms" class="page">
+      <button class="back-btn" onclick="openPage('home')">← ተመለስ</button>
+      <div class="section-title" style="margin-top:0;">Terms & Conditions</div>
+      <div class="card" style="font-size:12px; line-height:1.6; color:var(--text-muted);">
+        <p><strong>1. Acceptance:</strong> By using MelaApp, you agree to these terms.</p><br/>
+        <p><strong>2. Eligibility:</strong> Users must provide accurate account information.</p><br/>
+        <p><strong>3. User Conduct:</strong> Fake accounts, bots, or abuse will lead to suspension.</p><br/>
+        <p><strong>4. Withdrawals:</strong> Minimum withdrawal is 2,000 ETB after task verification.</p><br/>
+        <p><strong>5. Updates:</strong> Terms may be updated as the platform grows.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="nav">
+    <button class="nav-btn active" data-page="home" onclick="openPage('home')"><span class="ni">🏠</span><span>መነሻ</span></button>
+    <button class="nav-btn" data-page="earn" onclick="openPage('earn')"><span class="ni">⚡</span><span>Earn</span></button>
+    <button class="nav-btn" data-page="top" onclick="openPage('top')"><span class="ni">🏆</span><span>Top</span></button>
+    <button class="nav-btn" data-page="ref" onclick="openPage('ref')"><span class="ni">👥</span><span>ጋብዝ</span></button>
+    <button class="nav-btn" data-page="withdraw" onclick="openPage('withdraw')"><span class="ni">💳</span><span>Withdraw</span></button>
+  </nav>
+
+  <!-- Ad Modal -->
+  <div class="modal" id="adModal">
+    <div class="modal-box">
+      <div style="font-size:15px; font-weight:700; margin-bottom:8px;">ማስታወቂያ በመታየት ላይ...</div>
+      <div style="font-size:36px; font-weight:800; color:#a5b4fc; margin:12px 0;" id="adTimer">5</div>
+      <div style="font-size:12px; color:var(--text-muted);">እባክዎ እስኪያልቅ ይጠብቁ (+50 ETB)</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // === ቀላል ማስተካከያ (Configuration) ===
+    const APP_CONFIG = {
+      brandName: "MelaApp",
+      botUsername: "MelaApp_bot",
+      channelUrl: "https://t.me/JonDigital",
+      minWithdraw: 2000,
+      adReward: 50,
+      channelBonus: 100
+    };
+
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    let tgUser = { id: "10001", first_name: "እንግዳ" };
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        tgUser = tg.initDataUnsafe.user;
+      }
+    }
+
+    document.getElementById("brandTitle").textContent = APP_CONFIG.brandName;
+    document.getElementById("userGreeting").textContent = "ሰላም " + (tgUser.first_name || "");
+
+    // === State (localStorage) ===
+    const DEFAULT_STATE = {
+      balance: 0,
+      totalEarned: 0,
+      channelClaimed: false,
+      completedTasks: 0,
+      referrals: 0,
+      history: []
+    };
+    let state = JSON.parse(localStorage.getItem("melaapp_state") || "null") || DEFAULT_STATE;
+    function saveState() {
+      localStorage.setItem("melaapp_state", JSON.stringify(state));
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => t.style.display = "none", 2200);
+    }
+
+    function openPage(name) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("page-" + name).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.page === name);
+      });
+    }
+
+    function openChannel() {
+      if (tg && tg.openTelegramLink) tg.openTelegramLink(APP_CONFIG.channelUrl);
+      else window.open(APP_CONFIG.channelUrl, "_blank");
+    }
+
+    function claimChannelBonus() {
+      if (state.channelClaimed) return;
+      state.channelClaimed = true;
+      state.balance += APP_CONFIG.channelBonus;
+      state.totalEarned += APP_CONFIG.channelBonus;
+      saveState();
+      showToast("+100 ETB ቦነስ ተቀብለዋል!");
+    }
+
+    let adRunning = false;
+    function startAd(taskNum) {
+      if (adRunning) return;
+      if (taskNum !== state.completedTasks + 1) {
+        showToast("መጀመሪያ የቀደመውን ተግባር ይጨርሱ");
+        return;
+      }
+      adRunning = true;
+      const modal = document.getElementById("adModal");
+      const timerEl = document.getElementById("adTimer");
+      let sec = 5;
+      timerEl.textContent = sec;
+      modal.classList.add("show");
+      const iv = setInterval(() => {
+        sec--;
+        timerEl.textContent = sec;
+        if (sec <= 0) {
+          clearInterval(iv);
+          modal.classList.remove("show");
+          adRunning = false;
+          state.completedTasks += 1;
+          state.balance += APP_CONFIG.adReward;
+          state.totalEarned += APP_CONFIG.adReward;
+          saveState();
+          showToast("+" + APP_CONFIG.adReward + " ETB ተጨምሯል!");
+        }
+      }, 1000);
+    }
+
+    function copyRef() {
+      const inp = document.getElementById("refLink");
+      inp.select();
+      navigator.clipboard.writeText(inp.value).catch(() => document.execCommand("copy"));
+      showToast("የግብዣ ሊንክ ኮፒ ተደርጓል!");
+    }
+
+    function shareRef() {
+      const url = document.getElementById("refLink").value;
+      const text = "በ " + APP_CONFIG.brandName + " ተግባራትን በመስራት ገቢ ያግኙ!";
+      if (navigator.share) navigator.share({ title: APP_CONFIG.brandName, text, url });
+      else window.open("https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text), "_blank");
+    }
+
+    function submitWithdraw() {
+      const amount = Number(document.getElementById("wdAmount").value);
+      const account = document.getElementById("wdAccount").value.trim();
+      const method = document.getElementById("wdMethod").value;
+      if (!account) return showToast("እባክዎ ስልክ ወይም አካውንት ያስገቡ");
+      if (amount < APP_CONFIG.minWithdraw) return showToast("ዝቅተኛው መውጫ " + APP_CONFIG.minWithdraw + " ETB ነው");
+      if (amount > state.balance) return showToast("በቂ ቀሪ ሂሳብ የለዎትም");
+
+      state.balance -= amount;
+      state.history.unshift({
+        method, account, amount,
+        status: "በመጠባበቅ ላይ (Pending)",
+        date: new Date().toLocaleDateString()
+      });
+      document.getElementById("wdAmount").value = "";
+      saveState();
+      showToast("የመውጫ ጥያቄዎ ተልኳል!");
+    }
+
+    function renderAll() {
+      document.getElementById("balanceVal").textContent = state.balance.toLocaleString();
+      document.getElementById("earnedVal").textContent = state.totalEarned.toLocaleString();
+      document.getElementById("wdBalance").textContent = state.balance.toLocaleString();
+
+      const btn = document.getElementById("claimChannelBtn");
+      if (state.channelClaimed) {
+        btn.disabled = true;
+        btn.textContent = "ተቀብለዋል ✓";
+      }
+
+      // Earn Grid (16 tasks)
+      const grid = document.getElementById("earnGrid");
+      grid.innerHTML = "";
+      for (let i = 1; i <= 16; i++) {
+        const isDone = i <= state.completedTasks;
+        const isUnlocked = i === state.completedTasks + 1;
+        const div = document.createElement("div");
+        div.className = "task-box" + (isUnlocked ? " unlocked" : "") + (isDone ? " done" : "");
+        div.innerHTML = `
+          <div class="num">#${i}</div>
+          <div class="icon">${isDone ? "✅" : isUnlocked ? "▶️" : "🔒"}</div>
+          <div class="txt">${isDone ? "ተጠናቋል" : isUnlocked ? "Ad ይመልከቱ" : "ተቆልፏል"}</div>
+        `;
+        if (isUnlocked) div.onclick = () => startAd(i);
+        grid.appendChild(div);
+      }
+
+      // Referral
+      const refUrl = `https://t.me/${APP_CONFIG.botUsername}/app?startapp=ref_${tgUser.id}`;
+      document.getElementById("refLink").value = refUrl;
+      document.getElementById("refCount").textContent = state.referrals;
+      document.getElementById("refEarned").textContent = state.referrals * 100;
+
+      // History
+      const hList = document.getElementById("historyList");
+      if (!state.history.length) {
+        hList.innerHTML = `<div class="card" style="text-align:center; padding:32px 16px;">
+          <div style="font-size:28px; margin-bottom:8px;">💳</div>
+          <div style="font-size:14px; font-weight:700;">እስካሁን መውጫ የለም</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">የመውጫ ታሪክዎ እዚህ ይታያል።</div>
+        </div>`;
+      } else {
+        hList.innerHTML = state.history.map(h => `
+          <div class="feed-item">
+            <div><div class="name">${h.method} · ${h.account}</div><div class="meta">${h.date} · ${h.status}</div></div>
+            <div class="amount">-${h.amount.toLocaleString()} ETB</div>
+          </div>
+        `).join("");
+      }
+    }
+
+    // Sample Live Feed & Top List
+    const feedData = [
+      { n: "Yohannes Getachew", m: "CBE Birr · 6 ደቂቃ በፊት", a: "2,900 ETB" },
+      { n: "Hana Tesfaye", m: "M-Pesa Ethiopia · 9 ደቂቃ በፊት", a: "2,900 ETB" },
+      { n: "Natnael Demissie", m: "Awash Bank · 6 ደቂቃ በፊት", a: "2,400 ETB" },
+      { n: "Fitsum Tesfaye", m: "Awash Bank · 3 ደቂቃ በፊት", a: "3,200 ETB" }
+    ];
+    document.getElementById("liveFeed").innerHTML = feedData.map(x => `
+      <div class="feed-item"><div><div class="name">${x.n}</div><div class="meta">በ ${x.m}</div></div><div class="amount">${x.a}</div></div>
+    `).join("");
+
+    const topData = [
+      { r: 4, n: "Me***y", w: 18, a: "52,000 ETB" },
+      { r: 5, n: "Ma***s", w: 60, a: "48,000 ETB" },
+      { r: 6, n: "Bi***a", w: 44, a: "41,500 ETB" },
+      { r: 7, n: "Sa***u", w: 72, a: "36,200 ETB" },
+      { r: 8, n: "Di***a", w: 37, a: "29,800 ETB" }
+    ];
+    document.getElementById("topList").innerHTML = topData.map(x => `
+      <div class="feed-item"><div><div class="name">#${x.r} · ${x.n}</div><div class="meta">${x.w} withdrawals</div></div><div class="amount">${x.a}</div></div>
+    `).join("");
+
+    renderAll();
+  </script>
+</body>
+</html>
