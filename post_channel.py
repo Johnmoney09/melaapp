@@ -2,9 +2,11 @@ import os
 import requests
 
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
+BOT_USERNAME = os.environ.get("BOT_USERNAME", "MelaApp_bot")
 CHANNEL_ID = "@Melaapp1"
 PHOTO_URL = "https://johnmoney09.github.io/melaapp/welcome.png"
-WEBAPP_URL = "https://johnmoney09.github.io/melaapp/"
+
+bot_url = f"https://t.me/{BOT_USERNAME}?start=channel"
 
 caption = (
     "Welcome to MelaApp 🎉\n"
@@ -19,7 +21,7 @@ payload = {
     "caption": caption,
     "reply_markup": {
         "inline_keyboard": [
-            [{"text": "🚀 Open MelaApp", "web_app": {"url": WEBAPP_URL}}]
+            [{"text": "🚀 Open MelaApp", "url": bot_url}]
         ]
     },
 }
