@@ -1,708 +1,273 @@
-<!DOCTYPE html>
-<html lang="am">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MelaApp · መላ</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    :root {
-      --bg-dark: #090b1a;
-      --bg-card: rgba(255, 255, 255, 0.05);
-      --border: rgba(255, 255, 255, 0.09);
-      --accent-1: #6366f1;
-      --accent-2: #8b5cf6;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --success: #10b981;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      background: linear-gradient(180deg, #0b0d21 0%, #090b1a 100%);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 440px;
-      min-height: 100vh;
-      padding: 16px 14px 92px;
-      position: relative;
-    }
-
-    /* Home-only brand header */
-    .home-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-logo {
-      width: 36px; height: 36px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 18px;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
-    }
-    .brand-text h1 { font-size: 18px; font-weight: 700; line-height: 1.1; }
-    .brand-text span { font-size: 11px; color: var(--text-muted); }
-
-    /* Clean page header for inner tabs */
-    .page-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .page-header h2 { font-size: 19px; font-weight: 800; }
-    .page-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-
-    .gradient-card {
-      background: linear-gradient(135deg, #5b5ef4 0%, #7c3aed 100%);
-      border-radius: 20px;
-      padding: 24px 20px;
-      text-align: center;
-      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.35);
-      margin-bottom: 18px;
-    }
-    .gradient-card .label { font-size: 13px; opacity: 0.9; margin-bottom: 6px; }
-    .gradient-card .balance { font-size: 42px; font-weight: 800; letter-spacing: -0.5px; }
-    .gradient-card .sub { font-size: 12px; opacity: 0.85; margin-top: 8px; }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .section-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin: 18px 0 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .live-badge { font-size: 11px; color: var(--success); font-weight: 700; }
-
-    .btn-row { display: flex; gap: 10px; margin-top: 12px; }
-    .btn {
-      flex: 1; border: none; border-radius: 12px; padding: 11px 12px;
-      font-weight: 700; font-size: 13px; cursor: pointer; color: #fff;
-      transition: transform 0.1s ease, opacity 0.2s;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-primary { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); }
-    .btn-secondary { background: rgba(255,255,255,0.1); border: 1px solid var(--border); color: #fff; }
-    .btn-cyan { background: #0ea5e9; }
-
-    .feed-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px; margin-bottom: 8px;
-    }
-    .feed-left { display: flex; align-items: center; gap: 10px; }
-    .wallet-ico {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: rgba(99, 102, 241, 0.18);
-      display: flex; align-items: center; justify-content: center; font-size: 16px;
-    }
-    .feed-item .name { font-size: 13px; font-weight: 600; }
-    .feed-item .meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-    .feed-item .amount { font-size: 13px; font-weight: 800; color: #a5b4fc; white-space: nowrap; }
-
-    .earn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .task-box {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px 10px; text-align: center;
-      position: relative; cursor: pointer;
-    }
-    .task-box .num { position: absolute; top: 8px; left: 10px; font-size: 11px; color: var(--text-muted); }
-    .task-box.unlocked {
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      border: none; box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
-    }
-    .task-box.done { border-color: var(--success); opacity: 0.78; }
-    .task-box .icon { font-size: 22px; margin-bottom: 6px; }
-    .task-box .txt { font-size: 12px; font-weight: 700; }
-
-    .podium {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 8px; margin: 14px 0 20px; text-align: center;
-    }
-    .podium-item {
-      flex: 1; background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px 6px;
-    }
-    .podium-item.first {
-      background: linear-gradient(180deg, rgba(99,102,241,0.35), rgba(255,255,255,0.05));
-      border-color: var(--accent-1); padding-top: 22px;
-    }
-    .avatar {
-      width: 42px; height: 42px; border-radius: 50%; margin: 0 auto 6px;
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      display: flex; align-items: center; justify-content: center; font-weight: 800;
-    }
-
-    input, select {
-      width: 100%; padding: 12px; border-radius: 12px;
-      border: 1px solid var(--border); background: #0f1229;
-      color: #fff; font-size: 13px; margin-top: 6px; margin-bottom: 10px;
-    }
-    label { font-size: 12px; color: var(--text-muted); }
-
-    .country-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 7px 12px; font-size: 12px; margin-bottom: 12px;
-    }
-
-    .page { display: none; }
-    .page.active { display: block; }
-
-    .nav {
-      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 440px;
-      background: rgba(11, 13, 33, 0.96); backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr);
-      padding: 8px 6px 12px;
-    }
-    .nav-btn {
-      background: none; border: none; color: var(--text-muted);
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 10px; cursor: pointer; padding: 6px 2px; border-radius: 12px;
-    }
-    .nav-btn .ni { font-size: 18px; }
-    .nav-btn.active {
-      color: #fff;
-      background: linear-gradient(135deg, rgba(99,102,241,0.35), rgba(139,92,246,0.35));
-    }
-
-    .modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50;
-    }
-    .modal.show { display: flex; }
-    .modal-box {
-      width: 100%; max-width: 340px; background: #141738;
-      border: 1px solid var(--border); border-radius: 20px; padding: 24px; text-align: center;
-    }
-    .toast {
-      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
-      background: #1e293b; color: #fff; padding: 10px 16px; border-radius: 999px;
-      font-size: 12px; font-weight: 600; display: none; z-index: 60;
-      border: 1px solid var(--border);
-    }
-    .back-btn {
-      background: var(--bg-card); border: 1px solid var(--border); color: #fff;
-      border-radius: 10px; padding: 6px 12px; font-size: 12px; cursor: pointer; margin-bottom: 12px;
-    }
-    .sync-tag { font-size: 10px; color: var(--text-muted); }
-  </style>
-</head>
-<body>
-  <div class="app">
-    <!-- 1. HOME -->
-    <section id="page-home" class="page active">
-      <div class="home-header">
-        <div class="brand">
-          <div class="brand-logo">M</div>
-          <div class="brand-text">
-            <h1 id="brandTitle">MelaApp</h1>
-            <span id="userGreeting">እንኳን በደህና መጡ</span>
-          </div>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="sync-tag" id="syncStatus">Local</span>
-          <button class="btn-secondary" style="padding:6px 10px; border-radius:10px; font-size:11px;" onclick="openPage('terms')">ሕጎች</button>
-        </div>
-      </div>
-
-      <div class="gradient-card">
-        <div class="label">ጠቅላላ ቀሪ ሂሳብ</div>
-        <div class="balance"><span id="balanceVal">0</span> ETB</div>
-        <div class="sub">ጠቅላላ ገቢ: <span id="earnedVal">0</span> ETB</div>
-      </div>
-
-      <div class="section-title">የማህበራዊ ተግባራት · 100 ETB ያግኙ</div>
-      <div class="card">
-        <div style="font-size:14px; font-weight:700;">የTelegram ቻናልን ይቀላቀሉ</div>
-        <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">+100 ETB · አንድ ጊዜ ብቻ</div>
-        <div class="btn-row">
-          <button class="btn btn-cyan" onclick="openChannel()">ክፈት ↗</button>
-          <button class="btn btn-primary" id="claimChannelBtn" onclick="claimChannelBonus()">100 ETB ይቀበሉ</button>
-        </div>
-        <div style="font-size:11px; color:var(--text-muted); margin-top:10px;">
-          መጀመሪያ ቻናሉን ይቀላቀሉ፤ ከዚያ ሽልማትዎን ይቀበሉ።
-        </div>
-      </div>
-
-      <div class="section-title">
-        <span>የቀጥታ መውጫዎች</span>
-        <span class="live-badge">● LIVE</span>
-      </div>
-      <div id="liveFeed"></div>
-    </section>
-
-    <!-- 2. EARN -->
-    <section id="page-earn" class="page">
-      <div class="page-header">
-        <div>
-          <h2>ተግባራት (Ads)</h2>
-          <div class="page-sub">በቅደም ተከተል ይጨርሱና +50 ETB ያግኙ</div>
-        </div>
-      </div>
-      <div class="earn-grid" id="earnGrid"></div>
-    </section>
-
-    <!-- 3. TOP -->
-    <section id="page-top" class="page">
-      <div class="page-header">
-        <div>
-          <h2>ከፍተኛ ገቢ ያገኙ</h2>
-          <div class="page-sub">Live leaderboard · በቀጥታ ይዘምናል</div>
-        </div>
-      </div>
-      <div class="podium">
-        <div class="podium-item">
-          <div class="avatar">A</div>
-          <div style="font-size:12px; font-weight:700;">Aw***a</div>
-          <div style="font-size:11px; color:#a5b4fc;">65,050 ETB</div>
-          <div style="font-size:10px; color:var(--text-muted);">#2</div>
-        </div>
-        <div class="podium-item first">
-          <div style="font-size:16px; margin-bottom:2px;">👑</div>
-          <div class="avatar">J</div>
-          <div style="font-size:12px; font-weight:700;">J_***_</div>
-          <div style="font-size:11px; color:#a5b4fc;">112,500 ETB</div>
-          <div style="font-size:10px; color:var(--text-muted);">#1</div>
-        </div>
-        <div class="podium-item">
-          <div class="avatar">A</div>
-          <div style="font-size:12px; font-weight:700;">Ab***r</div>
-          <div style="font-size:11px; color:#a5b4fc;">61,200 ETB</div>
-          <div style="font-size:10px; color:var(--text-muted);">#3</div>
-        </div>
-      </div>
-      <div id="topList"></div>
-    </section>
-
-    <!-- 4. REFERRAL -->
-    <section id="page-ref" class="page">
-      <div class="page-header">
-        <div>
-          <h2>ጋብዝ እና ያግኙ</h2>
-          <div class="page-sub">ለሚመዘገብ እያንዳንዱ ጓደኛ 100 ETB ያግኙ</div>
-        </div>
-      </div>
-      <div class="gradient-card" style="padding:18px;">
-        <div class="label">የግብዣ ሽልማት</div>
-        <div class="balance" style="font-size:32px;">100 ETB</div>
-      </div>
-      <div class="card">
-        <label>የግብዣ ሊንክዎ</label>
-        <input type="text" id="refLink" readonly />
-        <div class="btn-row">
-          <button class="btn btn-secondary" onclick="copyRef()">ኮፒ አድርግ</button>
-          <button class="btn btn-primary" onclick="shareRef()">ሼር አድርግ</button>
-        </div>
-      </div>
-      <div class="card" style="display:flex; justify-content:space-between; text-align:center;">
-        <div style="flex:1;">
-          <div style="font-size:11px; color:var(--text-muted);">የተመዘገቡ ጓደኞች</div>
-          <div style="font-size:20px; font-weight:800;" id="refCount">0</div>
-        </div>
-        <div style="flex:1; border-left:1px solid var(--border);">
-          <div style="font-size:11px; color:var(--text-muted);">የተገኘ</div>
-          <div style="font-size:20px; font-weight:800; color:#a5b4fc;"><span id="refEarned">0</span> ETB</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. WITHDRAW -->
-    <section id="page-withdraw" class="page">
-      <div class="page-header">
-        <div>
-          <h2>Withdraw · መውጫ</h2>
-          <div class="page-sub">ዝቅተኛው 2,000 ETB · Ethiopian Birr</div>
-        </div>
-        <button class="btn-secondary" style="padding:6px 10px; border-radius:10px; font-size:11px;" onclick="openPage('history')">ታሪክ</button>
-      </div>
-
-      <div class="gradient-card" style="padding:18px;">
-        <div class="label">ያለዎት ቀሪ ሂሳብ</div>
-        <div class="balance" style="font-size:34px;"><span id="wdBalance">0</span> ETB</div>
-        <div class="sub">ዝቅተኛው የመውጫ መጠን 2,000 ETB ነው</div>
-      </div>
-
-      <div class="country-pill">🇪🇹 <span>Ethiopia</span></div>
-
-      <div class="card">
-        <label>የክፍያ ዘዴ ይምረጡ</label>
-        <select id="wdMethod">
-          <option value="Telebirr">Telebirr</option>
-          <option value="CBE Birr">CBE Birr</option>
-          <option value="M-Pesa Ethiopia">M-Pesa Ethiopia</option>
-          <option value="Awash Bank">Awash Bank</option>
-        </select>
-        <label>ስልክ ቁጥር ወይም አካውንት</label>
-        <input type="text" id="wdAccount" placeholder="09..." />
-        <label>መጠን (ETB)</label>
-        <input type="number" id="wdAmount" placeholder="2000" />
-        <button class="btn btn-primary" style="width:100%;" onclick="submitWithdraw()">የመውጫ ጥያቄ ላክ</button>
-      </div>
-
-      <div class="section-title">የማህበረሰብ አስተያየቶች (★ 4.8)</div>
-      <div class="feed-item"><div><div class="name">Rahel Alemayehu</div><div class="meta">5,400 ETB በCBE Birr በፍጥነት ደርሶኛል</div></div></div>
-      <div class="feed-item"><div><div class="name">Natnael Demissie</div><div class="meta">5,100 ETB በTelebirr ተቀብያለሁ!</div></div></div>
-      <div class="feed-item"><div><div class="name">Henok Desta</div><div class="meta">4,500 ETB በAwash Bank ተከፍሎኛል ✅</div></div></div>
-      <div class="feed-item"><div><div class="name">Mekdes Tadesse</div><div class="meta">5,300 ETB መውጫ ተሳክቷል</div></div></div>
-    </section>
-
-    <!-- SUB-PAGE: HISTORY -->
-    <section id="page-history" class="page">
-      <button class="back-btn" onclick="openPage('withdraw')">← ተመለስ</button>
-      <div class="page-header"><h2>የመውጫ ታሪክ</h2></div>
-      <div id="historyList"></div>
-    </section>
-
-    <!-- SUB-PAGE: TERMS -->
-    <section id="page-terms" class="page">
-      <button class="back-btn" onclick="openPage('home')">← ተመለስ</button>
-      <div class="page-header"><h2>Terms & Conditions</h2></div>
-      <div class="card" style="font-size:12px; line-height:1.6; color:var(--text-muted);">
-        <p><strong>1. Acceptance:</strong> By using MelaApp, you agree to these terms.</p><br/>
-        <p><strong>2. Eligibility:</strong> Users must provide accurate account information.</p><br/>
-        <p><strong>3. User Conduct:</strong> Fake accounts, bots, or abuse will lead to suspension.</p><br/>
-        <p><strong>4. Withdrawals:</strong> Minimum withdrawal is 2,000 ETB after task verification.</p><br/>
-        <p><strong>5. Updates:</strong> Terms may be updated as the platform grows.</p>
-      </div>
-    </section>
+<section class="live-withdrawals-card" aria-label="የቀጥታ መውጫዎች">
+  <div class="live-header">
+    <h3 class="live-title">የቀጥታ መውጫዎች</h3>
+    <span class="live-badge">
+      <span class="live-dot" aria-hidden="true"></span>
+      LIVE
+    </span>
   </div>
 
-  <nav class="nav">
-    <button class="nav-btn active" data-page="home" onclick="openPage('home')"><span class="ni">🏠</span><span>መነሻ</span></button>
-    <button class="nav-btn" data-page="earn" onclick="openPage('earn')"><span class="ni">⚡</span><span>Earn</span></button>
-    <button class="nav-btn" data-page="top" onclick="openPage('top')"><span class="ni">🏆</span><span>Top</span></button>
-    <button class="nav-btn" data-page="ref" onclick="openPage('ref')"><span class="ni">👥</span><span>ጋብዝ</span></button>
-    <button class="nav-btn" data-page="withdraw" onclick="openPage('withdraw')"><span class="ni">💳</span><span>Withdraw</span></button>
-  </nav>
+  <div id="live-withdrawals-list" class="live-list"></div>
+</section>
 
-  <div class="modal" id="adModal">
-    <div class="modal-box">
-      <div style="font-size:15px; font-weight:700; margin-bottom:8px;">ማስታወቂያ በመታየት ላይ...</div>
-      <div style="font-size:36px; font-weight:800; color:#a5b4fc; margin:12px 0;" id="adTimer">5</div>
-      <div style="font-size:12px; color:var(--text-muted);">እባክዎ እስኪያልቅ ይጠብቁ (+50 ETB)</div>
-    </div>
-  </div>
+<style>
+  .live-withdrawals-card {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
 
-  <div class="toast" id="toast"></div>
+  .live-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
 
-  <script>
-    const APP_CONFIG = {
-      brandName: "MelaApp",
-      botUsername: "MelaApp_bot",
-      channelUrl: "https://t.me/Melaapp1",
-      minWithdraw: 2000,
-      adReward: 50,
-      channelBonus: 100,
-      referralBonus: 100
-    };
+  .live-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+  }
 
-    const SUPABASE_CONFIG = {
-      url: "https://YOUR_PROJECT.supabase.co",
-      anonKey: "YOUR_ANON_KEY"
-    };
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #22c55e;
+  }
 
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    let tgUser = { id: "10001", first_name: "እንግዳ" };
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-        tgUser = tg.initDataUnsafe.user;
+  .live-dot {
+    position: relative;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: #22c55e;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.95);
+    animation: melaLiveBlink 1.25s ease-in-out infinite;
+  }
+
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 999px;
+    border: 2px solid rgba(34, 197, 94, 0.65);
+    animation: melaLivePulse 1.25s ease-out infinite;
+  }
+
+  @keyframes melaLiveBlink {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.35;
+      transform: scale(0.82);
+    }
+  }
+
+  @keyframes melaLivePulse {
+    0% {
+      opacity: 0.85;
+      transform: scale(0.75);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.85);
+    }
+  }
+
+  .live-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .live-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .live-item.is-updating {
+    opacity: 0.45;
+    transform: translateY(3px);
+  }
+
+  .live-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: rgba(236, 72, 153, 0.18);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .live-meta {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .live-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .live-sub {
+    margin-top: 2px;
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+
+  .live-amount {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+</style>
+
+<script>
+  (function () {
+    const LIVE_FIRST_NAMES = [
+      "Yohannes", "Hana", "Natnael", "Fitsum", "Selam", "Dawit", "Bethelhem",
+      "Bereket", "Meron", "Abel", "Tigist", "Samuel", "Rahel", "Eyob", "Hiwot",
+      "Biniyam", "Kidist", "Nahom", "Tsion", "Yonas", "Liya", "Henok", "Mekdes",
+      "Robel", "Eden", "Kirubel", "Mahlet", "Surafel", "Saron", "Elias", "Abel",
+      "Mulugeta", "Feven", "Bruk", "Kalkidan", "Yared", "Marta", "Girma", "Ruth"
+    ];
+
+    const LIVE_LAST_NAMES = [
+      "Getachew", "Tesfaye", "Demissie", "Tadesse", "Alemu", "Bekele", "Kebede",
+      "Haile", "Mekonnen", "Abebe", "Desta", "Girma", "Wolde", "Assefa", "Kassa",
+      "Negussie", "Worku", "Berhe", "Gebre", "Hailu"
+    ];
+
+    const LIVE_METHODS = [
+      "Telebirr",
+      "CBE Birr",
+      "M-Pesa Ethiopia",
+      "Awash Bank"
+    ];
+
+    let liveCycle = 0;
+
+    function seededRandom(seed) {
+      const x = Math.sin(seed * 9301 + 49297) * 233280;
+      return x - Math.floor(x);
+    }
+
+    function generateLiveWithdrawals(count = 5, cycle = 0) {
+      const bucket = Math.floor(Date.now() / 12000) + cycle;
+      const usedNames = new Set();
+      const items = [];
+
+      for (let i = 0; i < count; i++) {
+        const r1 = seededRandom(bucket * 31 + i * 7 + 1);
+        const r2 = seededRandom(bucket * 37 + i * 11 + 2);
+        const r3 = seededRandom(bucket * 41 + i * 13 + 3);
+        const r4 = seededRandom(bucket * 43 + i * 17 + 4);
+
+        let fullName = "";
+        let guard = 0;
+        do {
+          const fn = LIVE_FIRST_NAMES[Math.floor(r1 * LIVE_FIRST_NAMES.length + guard) % LIVE_FIRST_NAMES.length];
+          const ln = LIVE_LAST_NAMES[Math.floor(r2 * LIVE_LAST_NAMES.length + guard * 3) % LIVE_LAST_NAMES.length];
+          fullName = `${fn} ${ln}`;
+          guard++;
+        } while (usedNames.has(fullName) && guard < 25);
+        usedNames.add(fullName);
+
+        const method = LIVE_METHODS[Math.floor(r3 * LIVE_METHODS.length)];
+        const amount = (20 + Math.floor(r4 * 31)) * 100; // 2,000 - 5,000 ETB
+        const minsAgo = Math.max(1, i * 2 + Math.floor(r1 * 2) + 1);
+
+        items.push({
+          name: fullName,
+          method,
+          amount: amount.toLocaleString("en-US") + " ETB",
+          timeText: `${minsAgo} ደቂቃ በፊት`
+        });
       }
+
+      return items;
     }
 
-    document.getElementById("brandTitle").textContent = APP_CONFIG.brandName;
-    document.getElementById("userGreeting").textContent = "ሰላም " + (tgUser.first_name || "");
+    async function fetchSupabaseWithdrawals() {
+      const client = window.supabaseClient || window.sb || null;
+      if (!client || typeof client.from !== "function") return null;
 
-    const DEFAULT_STATE = {
-      balance: 0,
-      totalEarned: 0,
-      channelClaimed: false,
-      completedTasks: 0,
-      referrals: 0,
-      history: []
-    };
-    let state = JSON.parse(localStorage.getItem("melaapp_state") || "null") || { ...DEFAULT_STATE };
-
-    function hasSupabase() {
-      return SUPABASE_CONFIG.url && !SUPABASE_CONFIG.url.includes("YOUR_PROJECT") && SUPABASE_CONFIG.anonKey && !SUPABASE_CONFIG.anonKey.includes("YOUR_ANON_KEY");
-    }
-
-    function sbHeaders() {
-      return {
-        "apikey": SUPABASE_CONFIG.anonKey,
-        "Authorization": `Bearer ${SUPABASE_CONFIG.anonKey}`,
-        "Content-Type": "application/json"
-      };
-    }
-
-    async function loadFromSupabase() {
-      if (!hasSupabase()) return;
       try {
-        const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/mela_users?tg_user_id=eq.${encodeURIComponent(String(tgUser.id))}`, {
-          headers: sbHeaders()
-        });
-        if (res.ok) {
-          const rows = await res.json();
-          if (rows && rows[0]) {
-            const u = rows[0];
-            state.balance = Number(u.balance || 0);
-            state.totalEarned = Number(u.total_earned || 0);
-            state.completedTasks = Number(u.completed_tasks || 0);
-            state.channelClaimed = Boolean(u.channel_claimed);
-            state.referrals = Number(u.referrals || 0);
-          }
-        }
-        const wRes = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/mela_withdrawals?tg_user_id=eq.${encodeURIComponent(String(tgUser.id))}&order=created_at.desc`, {
-          headers: sbHeaders()
-        });
-        if (wRes.ok) {
-          const wRows = await wRes.json();
-          state.history = (wRows || []).map(w => ({
-            method: w.method,
-            account: w.account,
-            amount: Number(w.amount),
-            status: w.status,
-            date: new Date(w.created_at).toLocaleDateString()
-          }));
-        }
-        localStorage.setItem("melaapp_state", JSON.stringify(state));
-        document.getElementById("syncStatus").textContent = "Supabase ✓";
-        renderAll();
-      } catch (e) {
-        document.getElementById("syncStatus").textContent = "Offline";
+        const { data, error } = await client
+          .from("withdrawals")
+          .select("full_name, method, amount, created_at")
+          .eq("status", "approved")
+          .order("created_at", { ascending: false })
+          .limit(5);
+
+        if (error || !Array.isArray(data) || data.length === 0) return null;
+
+        return data.map((row, idx) => ({
+          name: row.full_name || "Mela User",
+          method: row.method || LIVE_METHODS[idx % LIVE_METHODS.length],
+          amount: Number(row.amount || 2000).toLocaleString("en-US") + " ETB",
+          timeText: `${Math.max(1, (idx + 1) * 2)} ደቂቃ በፊት`
+        }));
+      } catch (_) {
+        return null;
       }
     }
 
-    async function syncUserToSupabase() {
-      if (!hasSupabase()) return;
-      try {
-        const headers = sbHeaders();
-        headers["Prefer"] = "resolution=merge-duplicates";
-        await fetch(`${SUPABASE_CONFIG.url}/rest/v1/mela_users?on_conflict=tg_user_id`, {
-          method: "POST",
-          headers,
-          body: JSON.stringify({
-            tg_user_id: String(tgUser.id),
-            first_name: tgUser.first_name || "ተጠቃሚ",
-            balance: state.balance,
-            total_earned: state.totalEarned,
-            completed_tasks: state.completedTasks,
-            channel_claimed: state.channelClaimed,
-            referrals: state.referrals,
-            updated_at: new Date().toISOString()
-          })
-        });
-        document.getElementById("syncStatus").textContent = "Supabase ✓";
-      } catch (e) {
-        document.getElementById("syncStatus").textContent = "Sync retry";
-      }
-    }
+    function paintRows(rows) {
+      const container = document.getElementById("live-withdrawals-list");
+      if (!container) return;
 
-    async function insertWithdrawalToSupabase(entry) {
-      if (!hasSupabase()) return;
-      try {
-        await fetch(`${SUPABASE_CONFIG.url}/rest/v1/mela_withdrawals`, {
-          method: "POST",
-          headers: sbHeaders(),
-          body: JSON.stringify({
-            tg_user_id: String(tgUser.id),
-            method: entry.method,
-            account: entry.account,
-            amount: entry.amount,
-            status: "pending"
-          })
-        });
-      } catch (e) {}
-    }
-
-    function saveState() {
-      localStorage.setItem("melaapp_state", JSON.stringify(state));
-      renderAll();
-      syncUserToSupabase();
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.display = "block";
-      setTimeout(() => t.style.display = "none", 2200);
-    }
-
-    function openPage(name) {
-      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.getElementById("page-" + name).classList.add("active");
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.page === name));
-    }
-
-    function openChannel() {
-      if (tg && tg.openTelegramLink) tg.openTelegramLink(APP_CONFIG.channelUrl);
-      else window.open(APP_CONFIG.channelUrl, "_blank");
-    }
-
-    function claimChannelBonus() {
-      if (state.channelClaimed) return;
-      state.channelClaimed = true;
-      state.balance += APP_CONFIG.channelBonus;
-      state.totalEarned += APP_CONFIG.channelBonus;
-      saveState();
-      showToast("+100 ETB ቦነስ ተቀብለዋል!");
-    }
-
-    let adRunning = false;
-    function startAd(taskNum) {
-      if (adRunning || taskNum !== state.completedTasks + 1) return;
-      adRunning = true;
-      const modal = document.getElementById("adModal");
-      const timerEl = document.getElementById("adTimer");
-      let sec = 5;
-      timerEl.textContent = sec;
-      modal.classList.add("show");
-      const iv = setInterval(() => {
-        sec--;
-        timerEl.textContent = sec;
-        if (sec <= 0) {
-          clearInterval(iv);
-          modal.classList.remove("show");
-          adRunning = false;
-          state.completedTasks += 1;
-          state.balance += APP_CONFIG.adReward;
-          state.totalEarned += APP_CONFIG.adReward;
-          saveState();
-          showToast("+" + APP_CONFIG.adReward + " ETB ተጨምሯል!");
-        }
-      }, 1000);
-    }
-
-    function copyRef() {
-      const inp = document.getElementById("refLink");
-      inp.select();
-      navigator.clipboard.writeText(inp.value).catch(() => document.execCommand("copy"));
-      showToast("የግብዣ ሊንክ ኮፒ ተደርጓል!");
-    }
-
-    function shareRef() {
-      const url = document.getElementById("refLink").value;
-      const text = "በ " + APP_CONFIG.brandName + " ተግባራትን በመስራት ገቢ ያግኙ!";
-      if (navigator.share) navigator.share({ title: APP_CONFIG.brandName, text, url });
-      else window.open("https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text), "_blank");
-    }
-
-    async function submitWithdraw() {
-      const amount = Number(document.getElementById("wdAmount").value);
-      const account = document.getElementById("wdAccount").value.trim();
-      const method = document.getElementById("wdMethod").value;
-      if (!account) return showToast("እባክዎ ስልክ ወይም አካውንት ያስገቡ");
-      if (amount < APP_CONFIG.minWithdraw) return showToast("ዝቅተኛው መውጫ " + APP_CONFIG.minWithdraw + " ETB ነው");
-      if (amount > state.balance) return showToast("በቂ ቀሪ ሂሳብ የለዎትም");
-
-      const entry = { method, account, amount, status: "pending", date: new Date().toLocaleDateString() };
-      state.balance -= amount;
-      state.history.unshift(entry);
-      document.getElementById("wdAmount").value = "";
-      saveState();
-      await insertWithdrawalToSupabase(entry);
-      showToast("የመውጫ ጥያቄዎ ተልኳል!");
-    }
-
-    function renderAll() {
-      document.getElementById("balanceVal").textContent = state.balance.toLocaleString();
-      document.getElementById("earnedVal").textContent = state.totalEarned.toLocaleString();
-      document.getElementById("wdBalance").textContent = state.balance.toLocaleString();
-
-      const btn = document.getElementById("claimChannelBtn");
-      if (state.channelClaimed) {
-        btn.disabled = true;
-        btn.textContent = "ተቀብለዋል ✓";
-      }
-
-      const grid = document.getElementById("earnGrid");
-      grid.innerHTML = "";
-      for (let i = 1; i <= 16; i++) {
-        const isDone = i <= state.completedTasks;
-        const isUnlocked = i === state.completedTasks + 1;
-        const div = document.createElement("div");
-        div.className = "task-box" + (isUnlocked ? " unlocked" : "") + (isDone ? " done" : "");
-        div.innerHTML = `
-          <div class="num">#${i}</div>
-          <div class="icon">${isDone ? "✅" : isUnlocked ? "▶️" : "🔒"}</div>
-          <div class="txt">${isDone ? "ተጠናቋል" : isUnlocked ? "Ad ይመልከቱ" : "ተቆልፏል"}</div>
-        `;
-        if (isUnlocked) div.onclick = () => startAd(i);
-        grid.appendChild(div);
-      }
-
-      document.getElementById("refLink").value = `https://t.me/${APP_CONFIG.botUsername}/app?startapp=ref_${tgUser.id}`;
-      document.getElementById("refCount").textContent = state.referrals;
-      document.getElementById("refEarned").textContent = state.referrals * APP_CONFIG.referralBonus;
-
-      const hList = document.getElementById("historyList");
-      if (!state.history.length) {
-        hList.innerHTML = `<div class="card" style="text-align:center; padding:32px 16px;">
-          <div style="font-size:28px; margin-bottom:8px;">💳</div>
-          <div style="font-size:14px; font-weight:700;">እስካሁን መውጫ የለም</div>
-          <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">የመውጫ ታሪክዎ እዚህ ይታያል።</div>
-        </div>`;
-      } else {
-        hList.innerHTML = state.history.map(h => `
-          <div class="feed-item">
-            <div><div class="name">${h.method} · ${h.account}</div><div class="meta">${h.date} · ${h.status}</div></div>
-            <div class="amount">-${Number(h.amount).toLocaleString()} ETB</div>
+      container.innerHTML = rows.map((row) => `
+        <div class="live-item">
+          <div class="live-avatar">👛</div>
+          <div class="live-meta">
+            <div class="live-name">${row.name}</div>
+            <div class="live-sub">በ ${row.method} · ወጪ አድርጓል · ${row.timeText}</div>
           </div>
-        `).join("");
-      }
+          <div class="live-amount">${row.amount}</div>
+        </div>
+      `).join("");
     }
 
-    const feedData = [
-      { n: "Yohannes Getachew", m: "CBE Birr · ወጪ አድርጓል · 6 ደቂቃ በፊት", a: "2,900 ETB" },
-      { n: "Hana Tesfaye", m: "M-Pesa Ethiopia · ወጪ አድርጓል · 9 ደቂቃ በፊት", a: "2,900 ETB" },
-      { n: "Natnael Demissie", m: "Awash Bank · ወጪ አድርጓል · 6 ደቂቃ በፊት", a: "2,400 ETB" },
-      { n: "Fitsum Tesfaye", m: "Awash Bank · ወጪ አድርጓል · 3 ደቂቃ በፊት", a: "3,200 ETB" }
-    ];
-    document.getElementById("liveFeed").innerHTML = feedData.map(x => `
-      <div class="feed-item">
-        <div class="feed-left">
-          <div class="wallet-ico">👛</div>
-          <div><div class="name">${x.n}</div><div class="meta">በ ${x.m}</div></div>
-        </div>
-        <div class="amount">${x.a}</div>
-      </div>
-    `).join("");
+    async function refreshLiveWithdrawals() {
+      const container = document.getElementById("live-withdrawals-list");
+      if (!container) return;
 
-    const topData = [
-      { r: 4, n: "Me***y", w: 18, a: "52,000 ETB" },
-      { r: 5, n: "Ma***s", w: 60, a: "48,000 ETB" },
-      { r: 6, n: "Bi***a", w: 44, a: "41,500 ETB" },
-      { r: 7, n: "Sa***u", w: 72, a: "36,200 ETB" },
-      { r: 8, n: "Di***a", w: 37, a: "29,800 ETB" }
-    ];
-    document.getElementById("topList").innerHTML = topData.map(x => `
-      <div class="feed-item"><div><div class="name">#${x.r} · ${x.n}</div><div class="meta">${x.w} withdrawals</div></div><div class="amount">${x.a}</div></div>
-    `).join("");
+      container.querySelectorAll(".live-item").forEach((el) => el.classList.add("is-updating"));
 
-    renderAll();
-    loadFromSupabase();
-  </script>
-</body>
-</html>
+      const realRows = await fetchSupabaseWithdrawals();
+      const rows = realRows || generateLiveWithdrawals(5, liveCycle++);
+
+      setTimeout(() => {
+        paintRows(rows);
+      }, 180);
+    }
+
+    paintRows(generateLiveWithdrawals(5, 0));
+    setInterval(refreshLiveWithdrawals, 12000);
+  })();
+</script>
