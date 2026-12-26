@@ -1563,18 +1563,93 @@
       showToast("የመውጫ ጥያቄ ተልኳል");
     }
 
-    // Community Reviews on Withdraw Tab
-    const BASE_REVIEWS = [
-      { name: "Rahel Alemayehu", time: "12 min ago", text: "5,400 ETB በCBE Birr በፍጥነት ደርሷል። 🎉" },
-      { name: "Natnael Demissie", time: "28 min ago", text: "5,100 ETB በTelebirr ተቀብያለሁ። እመሰግናለሁ MelaApp!" },
-      { name: "Henok Desta", time: "1h ago", text: "4,500 ETB ወደ Awash Bank ተላልፏል። ✅" },
-      { name: "Michael Gebre", time: "2h ago", text: "2,600 ETB በፍጥነት ደርሷል።" },
-      { name: "Kidus Alemu", time: "4h ago", text: "3,100 ETB ተቀብያለሁ።" },
-      { name: "Yohannes Getachew", time: "6h ago", text: "ከads እና referral ስራዎች በወራት 2,400 ETB አግኝቻለሁ።" },
-      { name: "Meron Bekele", time: "8h ago", text: "በተከታታይ ተግባራት 4,700 ETB አግኝቻለሁ።" },
-      { name: "Mekdes Tadesse", time: "11h ago", text: "ጓደኞቼን ጋብዤ 5,300 ETB ወጪ ተቀብያለሁ።" },
-      { name: "Saron Worku", time: "2 days ago", text: "4,100 ETB በCBE Birr በፍጥነት ደርሷል።" }
+    // Community Reviews on Withdraw Tab (100 total, loads +20 per click)
+    const REVIEW_FIRST_NAMES = [
+      "Rahel", "Natnael", "Henok", "Michael", "Kidus", "Yohannes", "Meron",
+      "Mekdes", "Saron", "Bereket", "Samuel", "Eyerusalem", "Selamawit", "Hana",
+      "Daniel", "Marta", "Birtukan", "Bethlehem", "Abebe", "Eden", "Ruth",
+      "Dawit", "Fitsum", "Tigist", "Nahom", "Tsion", "Yonas", "Biniyam", "Hiwot"
     ];
+    const REVIEW_LAST_NAMES = [
+      "Alemayehu", "Demissie", "Desta", "Gebre", "Alemu", "Getachew", "Bekele",
+      "Tadesse", "Worku", "Assefa", "Mekonnen", "Abate", "Tesfaye", "Girma",
+      "Haile", "Kebede", "Wolde", "Kassa", "Negash", "Tefera"
+    ];
+    const REVIEW_METHODS = [
+      "CBE Birr", "Telebirr", "Awash Bank", "M-Pesa Ethiopia",
+      "Bank of Abyssinia", "Dashen Bank", "Amole", "HelloCash"
+    ];
+    const REVIEW_TIMES = [
+      "12 min ago", "28 min ago", "1h ago", "2h ago", "4h ago",
+      "6h ago", "8h ago", "11h ago", "yesterday", "2 days ago"
+    ];
+    const REVIEW_TEMPLATES = [
+      (amt, m) => `${amt.toLocaleString()} ETB በ${m} በፍጥነት ደርሷል። 🎉`,
+      (amt, m) => `${amt.toLocaleString()} ETB በ${m} ተቀብያለሁ። እመሰግናለሁ MelaApp!`,
+      (amt, m) => `${amt.toLocaleString()} ETB ወደ ${m} ተላልፏል። ✅`,
+      (amt, m) => `ከads እና referral ስራዎች ${amt.toLocaleString()} ETB አግኝቻለሁ።`,
+      (amt, m) => `ጓደኞቼን ጋብዤ ${amt.toLocaleString()} ETB ወጪ ተቀብያለሁ።`,
+      (amt, m) => `በ${m} ${amt.toLocaleString()} ETB ያለምንም ችግር ደርሶኛል።`
+    ];
+
+    const ALL_REVIEWS = Array.from({ length: 100 }, (_, i) => {
+      const r1 = seeded(i * 19 + 3);
+      const r2 = seeded(i * 23 + 7);
+      const r3 = seeded(i * 31 + 11);
+      const r4 = seeded(i * 37 + 13);
+      const fn = REVIEW_FIRST_NAMES[Math.floor(r1 * REVIEW_FIRST_NAMES.length)];
+      const ln = REVIEW_LAST_NAMES[Math.floor(r2 * REVIEW_LAST_NAMES.length)];
+      const method = REVIEW_METHODS[Math.floor(r3 * REVIEW_METHODS.length)];
+      const amount = (20 + Math.floor(r4 * 60)) * 100; // 2,000 - 7,900 ETB
+      const time = REVIEW_TIMES[i % REVIEW_TIMES.length];
+      const text = REVIEW_TEMPLATES[i % REVIEW_TEMPLATES.length](amount, method);
+      return { name: `${fn} ${ln}`, time, text };
+    });
+
+    let visibleReviewsCount = 10;
+
+    function renderCommunityReviews() {
+      const box = document.getElementById("community-reviews-list");
+      const btn = document.getElementById("load-more-reviews-btn");
+      if (!box || !btn) return;
+
+      const list = ALL_REVIEWS.slice(0, visibleReviewsCount);
+      box.innerHTML = list.map((r) => {
+        const initials = r.name.split(" ").map((p) => p[0]).join("").slice(0, 2).toUpperCase();
+        return `
+          <div class="review-card">
+            <div class="review-top">
+              <div class="review-user">
+                <div class="review-avatar">${initials}</div>
+                <div>
+                  <div style="font-size:13px; font-weight:700;">${r.name}</div>
+                  <div class="review-stars">★★★★★</div>
+                </div>
+              </div>
+              <div class="review-time">${r.time}</div>
+            </div>
+            <div class="review-text">${r.text}</div>
+          </div>
+        `;
+      }).join("");
+
+      const remaining = ALL_REVIEWS.length - visibleReviewsCount;
+      if (remaining > 0) {
+        btn.textContent = `ተጨማሪ አስተያየቶችን አሳይ (${remaining} ቀርቷል)`;
+      } else {
+        btn.textContent = "ያነሱ አስተያየቶችን አሳይ";
+      }
+    }
+
+    function toggleMoreReviews() {
+      if (visibleReviewsCount < ALL_REVIEWS.length) {
+        visibleReviewsCount = Math.min(ALL_REVIEWS.length, visibleReviewsCount + 20);
+      } else {
+        visibleReviewsCount = 10;
+      }
+      renderCommunityReviews();
+    }
+    
     let reviewsExpanded = false;
 
     function renderCommunityReviews() {
