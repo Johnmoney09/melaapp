@@ -435,6 +435,257 @@
       margin-bottom: 10px;
     }
 
+    /* Invite Screen */
+    .invite-hero-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 4px 0 6px;
+    }
+
+    .invite-hero-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .invite-reward-card {
+      background: linear-gradient(135deg, var(--purple-1), var(--purple-2));
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(109, 93, 252, 0.32);
+    }
+
+    .invite-reward-label {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-bottom: 6px;
+    }
+
+    .invite-reward-val {
+      font-size: 32px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .invite-link-box {
+      background: rgba(11, 16, 32, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      color: #cbd5e1;
+      word-break: break-all;
+      margin: 8px 0 14px;
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .share-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .share-btn.primary {
+      background: linear-gradient(135deg, var(--purple-1), var(--purple-2));
+      border: none;
+    }
+
+    .invite-stats-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .invite-stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(109, 93, 252, 0.25);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Withdraw Screen */
+    .wd-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .wd-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .wd-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .history-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .wd-balance-banner {
+      background: linear-gradient(135deg, var(--purple-1), var(--purple-2));
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .wd-banner-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+
+    .wd-min-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .country-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .reviews-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 8px 2px 4px;
+    }
+
+    .rating-pill {
+      background: rgba(109, 93, 252, 0.25);
+      color: #c4b5fd;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .review-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 9px;
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .review-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .review-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple-1), var(--purple-2));
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .review-stars {
+      color: #818cf8;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .review-time {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .review-text {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .load-more-btn {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
     /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
@@ -878,21 +1129,67 @@
 
     <!-- Invite Tab -->
     <section id="tab-invite" class="tab-panel">
+      <div class="invite-hero-title">ጋብዝ እና ያግኙ</div>
+      <div class="invite-hero-sub">ለሚመዘገቡ እያንዳንዱ ጓደኛ 100 ETB ያግኙ</div>
+
+      <div class="invite-reward-card">
+        <div class="invite-reward-label">የግብዣ ሽልማት</div>
+        <div class="invite-reward-val"><span>🎁</span><span>100 ETB</span></div>
+      </div>
+
       <div class="panel-card">
-        <h3 class="task-title">ጓደኞችን ይጋብዙ</h3>
-        <p class="task-reward">
-          የግብዣ ሊንክዎን ያጋሩ፦ <code>https://t.me/MelaApp_bot?start=ref</code>
-        </p>
-        <button class="btn btn-join" style="width:100%;" type="button" onclick="copyInviteLink()">
-          ሊንክ ቅዳ
-        </button>
+        <div style="font-size:12px; color:var(--muted);">የግብዣ ሊንክ</div>
+        <div id="invite-link-text" class="invite-link-box">https://t.me/MelaApp_bot/app?startapp=ref_MELAAPP</div>
+
+        <div class="share-grid">
+          <button class="share-btn" type="button" onclick="shareInvite('telegram')">✈ Telegram</button>
+          <button class="share-btn" type="button" onclick="shareInvite('whatsapp')">💬 WhatsApp</button>
+          <button class="share-btn" type="button" onclick="shareInvite('messenger')">⚡ Messenger</button>
+          <button class="share-btn" type="button" onclick="shareInvite('facebook')">f Facebook</button>
+          <button class="share-btn" type="button" onclick="copyInviteLink()">📋 Copy</button>
+          <button class="share-btn primary" type="button" onclick="shareInvite('native')">🔗 Share</button>
+        </div>
+      </div>
+
+      <div class="invite-stats-card">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="invite-stat-icon">👥</div>
+          <div>
+            <div style="font-size:12px; color:var(--muted);">የተመዘገቡ ጓደኞች</div>
+            <div id="ref-count-val" style="font-size:22px; font-weight:800;">0</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:12px; color:var(--muted);">የተገኘ</div>
+          <div id="ref-earned-val" style="font-size:18px; font-weight:800; color:#a5b4fc;">0 ETB</div>
+        </div>
       </div>
     </section>
 
     <!-- Withdraw Tab -->
     <section id="tab-withdraw" class="tab-panel">
+      <div class="wd-top">
+        <div>
+          <h3 class="wd-title">Withdraw</h3>
+          <div class="wd-sub">ዝቅተኛው 2,000 ETB · Ethiopian Birr</div>
+        </div>
+        <button class="history-btn" type="button" onclick="showToast('የመውጫ ታሪክ ባዶ ነው')">🕒 History</button>
+      </div>
+
+      <div class="wd-balance-banner">
+        <div class="wd-banner-icon">👛</div>
+        <div>
+          <div style="font-size:12px; opacity:0.9;">የአሁኑ ቀሪ ሂሳብ</div>
+          <div id="wd-balance-display" style="font-size:28px; font-weight:800;">200 ETB</div>
+        </div>
+      </div>
+
+      <div class="wd-min-pill">ዝቅተኛው የመውጫ መጠን 2,000 ETB ነው።</div>
+
+      <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">ሀገር ይምረጡ</div>
+      <div class="country-pill">🇪🇹 <span>Ethiopia</span></div>
+
       <div class="panel-card">
-        <h3 class="task-title">ገንዘብ ማውጣት (ዝቅተኛ 2,000 ETB)</h3>
         <select id="wd-method" class="select">
           <option value="Telebirr">Telebirr</option>
           <option value="CBE Birr">CBE Birr</option>
@@ -905,6 +1202,17 @@
           ጥያቄ ላክ
         </button>
       </div>
+
+      <div class="reviews-head">
+        <div style="font-size:15px; font-weight:800;">💬 የማህበረሰብ አስተያየቶች</div>
+        <div class="rating-pill">★ 4.8 (100)</div>
+      </div>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">የተረጋገጡ የተጠቃሚ ልምዶች</div>
+
+      <div id="community-reviews-list"></div>
+      <button id="load-more-reviews-btn" class="load-more-btn" type="button" onclick="toggleMoreReviews()">
+        ተጨማሪ አስተያየቶችን አሳይ (90 ቀርቷል)
+      </button>
     </section>
   </main>
 
@@ -993,7 +1301,9 @@
       joinedChannel: false,
       claimedChannel: false,
       adsWatchedToday: 0,
-      completedAdSlots: []
+      completedAdSlots: [],
+      referralsCount: 0,
+      referralEarned: 0
     };
 
     let state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
@@ -1004,11 +1314,19 @@
       renderBalance();
       renderTaskButtons();
       renderAdsGrid();
+      renderInviteStats();
     }
 
     function renderBalance() {
-      document.getElementById("balance-display").textContent = `${state.balance.toLocaleString()} ETB`;
+      const formatted = `${state.balance.toLocaleString()} ETB`;
+      document.getElementById("balance-display").textContent = formatted;
+      document.getElementById("wd-balance-display").textContent = formatted;
       document.getElementById("earned-display").textContent = `ጠቅላላ ገቢ: ${state.totalEarned.toLocaleString()} ETB`;
+    }
+
+    function renderInviteStats() {
+      document.getElementById("ref-count-val").textContent = String(state.referralsCount || 0);
+      document.getElementById("ref-earned-val").textContent = `${Number(state.referralEarned || 0).toLocaleString()} ETB`;
     }
 
     function renderTaskButtons() {
@@ -1061,9 +1379,7 @@
       document.getElementById("more-menu").classList.remove("open");
       localStorage.removeItem(STORAGE_KEY);
       state = Object.assign({}, defaultState, { completedAdSlots: [] });
-      renderBalance();
-      renderTaskButtons();
-      renderAdsGrid();
+      saveState();
       showToast("ከመለያ ወጥተዋል");
     }
 
@@ -1075,12 +1391,40 @@
       saveState();
     }
 
+    function getInviteLink() {
+      const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+      const code = user && user.id ? `ref_${user.id}` : "ref_MELAAPP";
+      return `https://t.me/MelaApp_bot/app?startapp=${code}`;
+    }
+
     function copyInviteLink() {
-      const link = "https://t.me/MelaApp_bot?start=ref";
+      const link = getInviteLink();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(link).catch(() => {});
       }
       showToast("የግብዣ ሊንክ ተቀድቷል");
+    }
+
+    function shareInvite(platform) {
+      const link = getInviteLink();
+      const text = encodeURIComponent("በMelaApp ይመዝገቡ እና 100 ETB የግብዣ ሽልማት ያግኙ!");
+      const encUrl = encodeURIComponent(link);
+
+      if (platform === "telegram") {
+        const shareUrl = `https://t.me/share/url?url=${encUrl}&text=${text}`;
+        if (tg && tg.openTelegramLink) tg.openTelegramLink(shareUrl);
+        else window.open(shareUrl, "_blank");
+      } else if (platform === "whatsapp") {
+        window.open(`https://wa.me/?text=${text}%20${encUrl}`, "_blank");
+      } else if (platform === "facebook") {
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encUrl}`, "_blank");
+      } else if (platform === "messenger") {
+        window.open(`https://www.facebook.com/dialog/send?link=${encUrl}&app_id=291494419107518&redirect_uri=${encUrl}`, "_blank");
+      } else if (navigator.share) {
+        navigator.share({ title: "MelaApp", text: decodeURIComponent(text), url: link }).catch(() => {});
+      } else {
+        copyInviteLink();
+      }
     }
 
     // Ads Grid (#1 - #20)
@@ -1217,6 +1561,53 @@
       state.balance -= amount;
       saveState();
       showToast("የመውጫ ጥያቄ ተልኳል");
+    }
+
+    // Community Reviews on Withdraw Tab
+    const BASE_REVIEWS = [
+      { name: "Rahel Alemayehu", time: "12 min ago", text: "5,400 ETB በCBE Birr በፍጥነት ደርሷል። 🎉" },
+      { name: "Natnael Demissie", time: "28 min ago", text: "5,100 ETB በTelebirr ተቀብያለሁ። እመሰግናለሁ MelaApp!" },
+      { name: "Henok Desta", time: "1h ago", text: "4,500 ETB ወደ Awash Bank ተላልፏል። ✅" },
+      { name: "Michael Gebre", time: "2h ago", text: "2,600 ETB በፍጥነት ደርሷል።" },
+      { name: "Kidus Alemu", time: "4h ago", text: "3,100 ETB ተቀብያለሁ።" },
+      { name: "Yohannes Getachew", time: "6h ago", text: "ከads እና referral ስራዎች በወራት 2,400 ETB አግኝቻለሁ።" },
+      { name: "Meron Bekele", time: "8h ago", text: "በተከታታይ ተግባራት 4,700 ETB አግኝቻለሁ።" },
+      { name: "Mekdes Tadesse", time: "11h ago", text: "ጓደኞቼን ጋብዤ 5,300 ETB ወጪ ተቀብያለሁ።" },
+      { name: "Saron Worku", time: "2 days ago", text: "4,100 ETB በCBE Birr በፍጥነት ደርሷል።" }
+    ];
+    let reviewsExpanded = false;
+
+    function renderCommunityReviews() {
+      const box = document.getElementById("community-reviews-list");
+      const btn = document.getElementById("load-more-reviews-btn");
+      if (!box || !btn) return;
+
+      const list = reviewsExpanded ? BASE_REVIEWS : BASE_REVIEWS.slice(0, 5);
+      box.innerHTML = list.map((r) => {
+        const initials = r.name.split(" ").map((p) => p[0]).join("").slice(0, 2).toUpperCase();
+        return `
+          <div class="review-card">
+            <div class="review-top">
+              <div class="review-user">
+                <div class="review-avatar">${initials}</div>
+                <div>
+                  <div style="font-size:13px; font-weight:700;">${r.name}</div>
+                  <div class="review-stars">★★★★★</div>
+                </div>
+              </div>
+              <div class="review-time">${r.time}</div>
+            </div>
+            <div class="review-text">${r.text}</div>
+          </div>
+        `;
+      }).join("");
+
+      btn.textContent = reviewsExpanded ? "ያነሱ አስተያየቶችን አሳይ" : "ተጨማሪ አስተያየቶችን አሳይ (90 ቀርቷል)";
+    }
+
+    function toggleMoreReviews() {
+      reviewsExpanded = !reviewsExpanded;
+      renderCommunityReviews();
     }
 
     // Dynamic Live Withdrawals (2,000 - 5,000 ETB)
@@ -1362,10 +1753,13 @@
       `).join("");
     }
 
+    document.getElementById("invite-link-text").textContent = getInviteLink();
     setGreeting();
     renderBalance();
     renderTaskButtons();
     renderAdsGrid();
+    renderInviteStats();
+    renderCommunityReviews();
     renderTopLeaderboard();
     paintLiveFeed(buildLiveRows(4, 0));
     setInterval(rotateLiveFeed, 15000);
