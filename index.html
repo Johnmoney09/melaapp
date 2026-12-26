@@ -1083,7 +1083,6 @@
         </button>
       </div>
 
-      <!-- 1. Ads Content -->
       <div id="earn-panel-ads" class="earn-subpanel active">
         <div class="section-title" style="margin-top:0;">
           <span>ተግባራት (Ads)</span>
@@ -1092,7 +1091,6 @@
         <div id="ads-grid" class="ads-grid"></div>
       </div>
 
-      <!-- 2. Task Content -->
       <div id="earn-panel-task" class="earn-subpanel">
         <div class="section-title" style="margin-top:0;">
           <span>ተግባራት (Task)</span>
@@ -1226,31 +1224,22 @@
       <div class="terms-card">
         <h4>1. Acceptance of terms</h4>
         <p>By accessing or using MelaApp, you agree to be bound by these terms and conditions. If you do not agree with any part of these terms, please stop using the platform immediately.</p>
-
         <h4>2. Eligibility</h4>
         <p>You must be at least 18 years old to use our services. By participating, you confirm that the information you provide is accurate and that you are legally allowed to use this platform.</p>
-
         <h4>3. Use of content</h4>
         <p>All content available on MelaApp, including graphics, logos, task cards, and digital resources, belongs to MelaApp or its licensors. Redistribution or unauthorized reproduction is strictly prohibited.</p>
-
         <h4>4. Platform changes</h4>
         <p>MelaApp reserves the right to modify, suspend, or remove any feature, reward rate, task, or section of the platform at any time, with or without notice.</p>
-
         <h4>5. User conduct</h4>
         <p>You agree to use the platform responsibly and not engage in fraudulent, abusive, or disruptive activity. Bots, automated scripts, multiple accounts, or attempts to manipulate rewards are strictly prohibited.</p>
-
         <h4>6. Account security</h4>
         <p>You are responsible for safeguarding your Telegram account and withdrawal details. Please report suspicious activity immediately through official channels.</p>
-
         <h4>7. Account suspension or closure</h4>
         <p>We reserve the right to suspend, freeze, or close any account that violates these terms or compromises the integrity of MelaApp and its users.</p>
-
         <h4>8. Disclaimer of warranty</h4>
         <p>The platform and its content are provided "as is" and "as available". MelaApp makes no express or implied warranty regarding uninterrupted availability or payout timing.</p>
-
         <h4>9. Updates to these terms</h4>
         <p>These terms and conditions may be updated from time to time. Continued use of MelaApp after updates indicates your acceptance of the revised terms.</p>
-
         <h4>10. Contact</h4>
         <p>For any questions or concerns about these terms, please contact us through our official support channel (@Melaapp1).</p>
       </div>
@@ -1280,6 +1269,11 @@
   </nav>
 
   <script>
+    function seeded(n) {
+      const x = Math.sin(n * 9301 + 49297) * 233280;
+      return x - Math.floor(x);
+    }
+
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) {
       tg.ready();
@@ -1546,24 +1540,15 @@
     function submitWithdraw() {
       const account = document.getElementById("wd-account").value.trim();
       const amount = Number(document.getElementById("wd-amount").value);
-      if (!account) {
-        showToast("እባክዎ ሂሳብ ወይም ስልክ ያስገቡ");
-        return;
-      }
-      if (!amount || amount < 2000 || amount > 5000) {
-        showToast("መጠኑ ከ 2,000 እስከ 5,000 ETB መሆን አለበት");
-        return;
-      }
-      if (state.balance < amount) {
-        showToast("በቂ ቀሪ ሂሳብ የለዎትም");
-        return;
-      }
+      if (!account) return showToast("እባክዎ ሂሳብ ወይም ስልክ ያስገቡ");
+      if (!amount || amount < 2000 || amount > 5000) return showToast("መጠኑ ከ 2,000 እስከ 5,000 ETB መሆን አለበት");
+      if (state.balance < amount) return showToast("በቂ ቀሪ ሂሳብ የለዎትም");
       state.balance -= amount;
       saveState();
       showToast("የመውጫ ጥያቄ ተልኳል");
     }
 
-    // Community Reviews on Withdraw Tab (100 total, loads +20 per click)
+    // Community Reviews (100 total, shows 10 initially, +20 per click, then "ያነሱ አስተያየቶችን አሳይ")
     const REVIEW_FIRST_NAMES = [
       "Rahel", "Natnael", "Henok", "Michael", "Kidus", "Yohannes", "Meron",
       "Mekdes", "Saron", "Bereket", "Samuel", "Eyerusalem", "Selamawit", "Hana",
@@ -1593,14 +1578,10 @@
     ];
 
     const ALL_REVIEWS = Array.from({ length: 100 }, (_, i) => {
-      const r1 = seeded(i * 19 + 3);
-      const r2 = seeded(i * 23 + 7);
-      const r3 = seeded(i * 31 + 11);
-      const r4 = seeded(i * 37 + 13);
-      const fn = REVIEW_FIRST_NAMES[Math.floor(r1 * REVIEW_FIRST_NAMES.length)];
-      const ln = REVIEW_LAST_NAMES[Math.floor(r2 * REVIEW_LAST_NAMES.length)];
-      const method = REVIEW_METHODS[Math.floor(r3 * REVIEW_METHODS.length)];
-      const amount = (20 + Math.floor(r4 * 60)) * 100; // 2,000 - 7,900 ETB
+      const fn = REVIEW_FIRST_NAMES[Math.floor(seeded(i * 19 + 3) * REVIEW_FIRST_NAMES.length)];
+      const ln = REVIEW_LAST_NAMES[Math.floor(seeded(i * 23 + 7) * REVIEW_LAST_NAMES.length)];
+      const method = REVIEW_METHODS[Math.floor(seeded(i * 31 + 11) * REVIEW_METHODS.length)];
+      const amount = (20 + Math.floor(seeded(i * 37 + 13) * 60)) * 100;
       const time = REVIEW_TIMES[i % REVIEW_TIMES.length];
       const text = REVIEW_TEMPLATES[i % REVIEW_TEMPLATES.length](amount, method);
       return { name: `${fn} ${ln}`, time, text };
@@ -1634,54 +1615,15 @@
       }).join("");
 
       const remaining = ALL_REVIEWS.length - visibleReviewsCount;
-      if (remaining > 0) {
-        btn.textContent = `ተጨማሪ አስተያየቶችን አሳይ (${remaining} ቀርቷል)`;
-      } else {
-        btn.textContent = "ያነሱ አስተያየቶችን አሳይ";
-      }
+      btn.textContent = remaining > 0
+        ? `ተጨማሪ አስተያየቶችን አሳይ (${remaining} ቀርቷል)`
+        : "ያነሱ አስተያየቶችን አሳይ";
     }
 
     function toggleMoreReviews() {
-      if (visibleReviewsCount < ALL_REVIEWS.length) {
-        visibleReviewsCount = Math.min(ALL_REVIEWS.length, visibleReviewsCount + 20);
-      } else {
-        visibleReviewsCount = 10;
-      }
-      renderCommunityReviews();
-    }
-    
-    let reviewsExpanded = false;
-
-    function renderCommunityReviews() {
-      const box = document.getElementById("community-reviews-list");
-      const btn = document.getElementById("load-more-reviews-btn");
-      if (!box || !btn) return;
-
-      const list = reviewsExpanded ? BASE_REVIEWS : BASE_REVIEWS.slice(0, 5);
-      box.innerHTML = list.map((r) => {
-        const initials = r.name.split(" ").map((p) => p[0]).join("").slice(0, 2).toUpperCase();
-        return `
-          <div class="review-card">
-            <div class="review-top">
-              <div class="review-user">
-                <div class="review-avatar">${initials}</div>
-                <div>
-                  <div style="font-size:13px; font-weight:700;">${r.name}</div>
-                  <div class="review-stars">★★★★★</div>
-                </div>
-              </div>
-              <div class="review-time">${r.time}</div>
-            </div>
-            <div class="review-text">${r.text}</div>
-          </div>
-        `;
-      }).join("");
-
-      btn.textContent = reviewsExpanded ? "ያነሱ አስተያየቶችን አሳይ" : "ተጨማሪ አስተያየቶችን አሳይ (90 ቀርቷል)";
-    }
-
-    function toggleMoreReviews() {
-      reviewsExpanded = !reviewsExpanded;
+      visibleReviewsCount = visibleReviewsCount < ALL_REVIEWS.length
+        ? Math.min(ALL_REVIEWS.length, visibleReviewsCount + 20)
+        : 10;
       renderCommunityReviews();
     }
 
@@ -1697,11 +1639,6 @@
     ];
     const LIVE_METHODS = ["CBE Birr", "M-Pesa Ethiopia", "Awash Bank", "Telebirr"];
     let liveTick = 0;
-
-    function seeded(n) {
-      const x = Math.sin(n * 9301 + 49297) * 233280;
-      return x - Math.floor(x);
-    }
 
     function buildLiveRows(count = 4, offset = 0) {
       const bucket = Math.floor(Date.now() / 15000) + offset;
@@ -1749,9 +1686,7 @@
 
     function rotateLiveFeed() {
       const el = document.getElementById("live-withdrawals-list");
-      if (el) {
-        el.querySelectorAll(".live-item").forEach((item) => item.classList.add("updating"));
-      }
+      if (el) el.querySelectorAll(".live-item").forEach((item) => item.classList.add("updating"));
       liveTick += 1;
       setTimeout(() => paintLiveFeed(buildLiveRows(4, liveTick)), 180);
     }
@@ -1787,8 +1722,7 @@
       if (!text) return "***";
       const hasAt = text.startsWith("@");
       const clean = hasAt ? text.slice(1) : text;
-      const head = clean.slice(0, keepStart);
-      return `${hasAt ? "@" : ""}${head}***`;
+      return `${hasAt ? "@" : ""}${clean.slice(0, keepStart)}***`;
     }
 
     function renderTopLeaderboard() {
