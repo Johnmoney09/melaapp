@@ -8,10 +8,9 @@
   <style>
     :root {
       --bg-1: #0b1020;
-      --bg-2: #121833;
-      --card: rgba(30, 36, 66, 0.85);
-      --card-soft: rgba(43, 50, 88, 0.65);
-      --border: rgba(255, 255, 255, 0.08);
+      --card: rgba(30, 36, 66, 0.88);
+      --card-soft: rgba(43, 50, 88, 0.68);
+      --border: rgba(255, 255, 255, 0.09);
       --text: #f8fafc;
       --muted: #b6c0d8;
       --purple-1: #6d5dfc;
@@ -32,13 +31,69 @@
       background: radial-gradient(circle at top, #1b2247 0%, var(--bg-1) 55%, #070a14 100%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 86px;
+      padding-bottom: 88px;
     }
 
     .app {
       max-width: 460px;
       margin: 0 auto;
       padding: 14px 14px 24px;
+    }
+
+    /* Top Header */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--purple-1), var(--purple-2));
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-greeting {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rules-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* Balance Card */
@@ -85,10 +140,11 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 16px;
+      margin-bottom: 12px;
     }
 
     .task-title {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       margin: 0 0 6px;
     }
@@ -240,15 +296,30 @@
     /* Secondary Tabs */
     .tab-panel {
       display: none;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-top: 14px;
+      margin-top: 6px;
     }
 
     .tab-panel.active {
       display: block;
+    }
+
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .ads-badge {
+      display: inline-block;
+      background: rgba(22, 163, 244, 0.18);
+      color: #7dd3fc;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
 
     .input, .select {
@@ -321,12 +392,24 @@
   <div id="toast" class="toast"></div>
 
   <main class="app">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-wrap">
+        <div class="brand-logo">M</div>
+        <div style="min-width:0;">
+          <div class="brand-title">MelaApp</div>
+          <div id="user-greeting" class="brand-greeting">ሰላም Digital Jon</div>
+        </div>
+      </div>
+      <button class="rules-btn" type="button" onclick="openRules()">ሕጎች</button>
+    </header>
+
     <!-- Home Tab -->
     <div id="tab-home">
       <section class="balance-card">
         <div class="balance-label">ጠቅላላ ቀሪ ሂሳብ</div>
-        <div id="balance-display" class="balance-amount">300 ETB</div>
-        <div id="earned-display" class="balance-sub">ጠቅላላ ገቢ: 300 ETB</div>
+        <div id="balance-display" class="balance-amount">200 ETB</div>
+        <div id="earned-display" class="balance-sub">ጠቅላላ ገቢ: 200 ETB</div>
       </section>
 
       <div class="section-title">
@@ -354,52 +437,75 @@
       <section id="live-withdrawals-list" class="live-list"></section>
     </div>
 
-    <!-- Earn Tab -->
+    <!-- Earn Tab (Ads Task) -->
     <section id="tab-earn" class="tab-panel">
-      <h3>ተጨማሪ ተግባራት</h3>
-      <p style="color: var(--muted); font-size: 13px;">
-        ዕለታዊ ተግባራትን በማጠናቀቅ ቀሪ ሂሳብዎን ያሳድጉ።
-      </p>
-      <button class="btn btn-join" style="width:100%;" type="button" onclick="openChannel()">
-        @Melaapp1 ክፈት ↗
-      </button>
+      <div class="section-title" style="margin-top:0;">
+        <span>Ads Task</span>
+        <span id="ads-count-badge" style="font-size:12px; color:var(--muted);">0/5 ዛሬ</span>
+      </div>
+
+      <div class="panel-card">
+        <span class="ads-badge">SPONSORED AD</span>
+        <h3 class="task-title">ማስታወቂያ ይመልከቱ እና ያግኙ</h3>
+        <p class="task-reward" style="margin-bottom:12px;">
+          እያንዳንዱን ማስታወቂያ ለ 5 ሰከንድ ሲመለከቱ <strong>+50 ETB</strong> ያገኛሉ።
+        </p>
+        <div id="ad-timer-box" style="font-size:13px; color:#86efac; margin-bottom:12px; display:none;"></div>
+        <button id="watch-ad-btn" class="btn btn-join" style="width:100%;" type="button" onclick="startAdsTask()">
+          Ads Task ጀምር (+50 ETB)
+        </button>
+      </div>
+
+      <div class="panel-card">
+        <h3 class="task-title">የTelegram ቻናል ተግባር</h3>
+        <p class="task-reward" style="margin-bottom:12px;">@Melaapp1 ን ይቀላቀሉ (+100 ETB)</p>
+        <button class="btn btn-claim ready" style="width:100%;" type="button" onclick="openChannel()">
+          ቻናል ክፈት ↗
+        </button>
+      </div>
     </section>
 
     <!-- Top Tab -->
     <section id="tab-top" class="tab-panel">
-      <h3>ከፍተኛ ተጠቃሚዎች</h3>
-      <p style="color: var(--muted); font-size: 13px;">
-        1. Yohannes G. — 4,800 ETB<br />
-        2. Hana T. — 4,200 ETB<br />
-        3. Natnael D. — 3,900 ETB
-      </p>
+      <div class="panel-card">
+        <h3 class="task-title">ከፍተኛ ተጠቃሚዎች</h3>
+        <p class="task-reward" style="margin-bottom:0; line-height:1.9;">
+          1. Yohannes G. — 4,800 ETB<br />
+          2. Hana T. — 4,200 ETB<br />
+          3. Natnael D. — 3,900 ETB
+        </p>
+      </div>
     </section>
 
     <!-- Invite Tab -->
     <section id="tab-invite" class="tab-panel">
-      <h3>ጓደኞችን ይጋብዙ</h3>
-      <p style="color: var(--muted); font-size: 13px;">
-        የግብዣ ሊንክዎን ያጋሩ፦ <code>https://t.me/MelaApp_bot?start=ref</code>
-      </p>
-      <button class="btn btn-join" style="width:100%;" type="button" onclick="showToast('የግብዣ ሊንክ ተቀድቷል')">
-        ሊንክ ቅዳ
-      </button>
+      <div class="panel-card">
+        <h3 class="task-title">ጓደኞችን ይጋብዙ</h3>
+        <p class="task-reward">
+          የግብዣ ሊንክዎን ያጋሩ፦ <code>https://t.me/MelaApp_bot?start=ref</code>
+        </p>
+        <button class="btn btn-join" style="width:100%;" type="button" onclick="copyInviteLink()">
+          ሊንክ ቅዳ
+        </button>
+      </div>
     </section>
 
     <!-- Withdraw Tab -->
     <section id="tab-withdraw" class="tab-panel">
-      <h3>ገንዘብ ማውጣት (ዝቅተኛ 2,000 ETB)</h3>
-      <select id="wd-method" class="select">
-        <option value="Telebirr">Telebirr</option>
-        <option value="CBE Birr">CBE Birr</option>
-        <option value="M-Pesa Ethiopia">M-Pesa Ethiopia</option>
-        <option value="Awash Bank">Awash Bank</option>
-      </select>
-      <input id="wd-account" class="input" type="text" placeholder="ስልክ ቁጥር ወይም የባንክ ሂሳብ" />
-      <input id="wd-amount" class="input" type="number" min="2000" max="5000" step="100" placeholder="መጠን (2,000 - 5,000 ETB)" />
-      <button class="btn btn-claim ready" style="width:100%;" type="button" onclick="submitWithdraw()">
-        ጥያቄ ላክ
-      </button>
+      <div class="panel-card">
+        <h3 class="task-title">ገንዘብ ማውጣት (ዝቅተኛ 2,000 ETB)</h3>
+        <select id="wd-method" class="select">
+          <option value="Telebirr">Telebirr</option>
+          <option value="CBE Birr">CBE Birr</option>
+          <option value="M-Pesa Ethiopia">M-Pesa Ethiopia</option>
+          <option value="Awash Bank">Awash Bank</option>
+        </select>
+        <input id="wd-account" class="input" type="text" placeholder="ስልክ ቁጥር ወይም የባንክ ሂሳብ" />
+        <input id="wd-amount" class="input" type="number" min="2000" max="5000" step="100" placeholder="መጠን (2,000 - 5,000 ETB)" />
+        <button class="btn btn-claim ready" style="width:100%;" type="button" onclick="submitWithdraw()">
+          ጥያቄ ላክ
+        </button>
+      </div>
     </section>
   </main>
 
@@ -418,12 +524,21 @@
       tg.expand();
     }
 
-    const STORAGE_KEY = "melaapp_state_v1";
+    function setGreeting() {
+      const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+      const fullName = user
+        ? [user.first_name, user.last_name].filter(Boolean).join(" ").trim()
+        : "Digital Jon";
+      document.getElementById("user-greeting").textContent = `ሰላም ${fullName || "Digital Jon"}`;
+    }
+
+    const STORAGE_KEY = "melaapp_state_v2";
     const defaultState = {
-      balance: 300,
-      totalEarned: 300,
+      balance: 200,
+      totalEarned: 200,
       joinedChannel: false,
-      claimedChannel: false
+      claimedChannel: false,
+      adsWatchedToday: 0
     };
 
     let state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
@@ -432,6 +547,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderBalance();
       renderTaskButtons();
+      renderAdsStatus();
     }
 
     function renderBalance() {
@@ -456,6 +572,16 @@
       }
     }
 
+    function renderAdsStatus() {
+      const maxAds = 5;
+      document.getElementById("ads-count-badge").textContent = `${state.adsWatchedToday}/${maxAds} ዛሬ`;
+      const btn = document.getElementById("watch-ad-btn");
+      if (state.adsWatchedToday >= maxAds) {
+        btn.textContent = "የዛሬ Ads Task ተጠናቋል ✓";
+        btn.disabled = true;
+      }
+    }
+
     function showToast(msg) {
       const toast = document.getElementById("toast");
       toast.textContent = msg;
@@ -463,15 +589,54 @@
       setTimeout(() => toast.classList.remove("show"), 2400);
     }
 
+    function openRules() {
+      const msg = "የMelaApp ሕጎች፦ ተግባራትን በትክክል ያጠናቅቁ። ዝቅተኛ የገንዘብ ማውጣት ገደብ 2,000 ETB ነው።";
+      if (tg && tg.showAlert) tg.showAlert(msg);
+      else showToast(msg);
+    }
+
     function openChannel() {
       const url = "https://t.me/Melaapp1";
-      if (tg && tg.openTelegramLink) {
-        tg.openTelegramLink(url);
-      } else {
-        window.open(url, "_blank");
-      }
+      if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
+      else window.open(url, "_blank");
       state.joinedChannel = true;
       saveState();
+    }
+
+    function copyInviteLink() {
+      const link = "https://t.me/MelaApp_bot?start=ref";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).catch(() => {});
+      }
+      showToast("የግብዣ ሊንክ ተቀድቷል");
+    }
+
+    let adTimerInterval = null;
+    function startAdsTask() {
+      if (state.adsWatchedToday >= 5 || adTimerInterval) return;
+      const btn = document.getElementById("watch-ad-btn");
+      const box = document.getElementById("ad-timer-box");
+      let left = 5;
+      btn.disabled = true;
+      box.style.display = "block";
+      box.textContent = `ማስታወቂያ እየታየ ነው... ${left}s`;
+
+      adTimerInterval = setInterval(() => {
+        left -= 1;
+        if (left > 0) {
+          box.textContent = `ማስታወቂያ እየታየ ነው... ${left}s`;
+        } else {
+          clearInterval(adTimerInterval);
+          adTimerInterval = null;
+          box.style.display = "none";
+          state.adsWatchedToday += 1;
+          state.balance += 50;
+          state.totalEarned += 50;
+          btn.disabled = state.adsWatchedToday >= 5;
+          saveState();
+          showToast("+50 ETB Ads Task ሽልማት ተጨምሯል!");
+        }
+      }, 1000);
     }
 
     document.getElementById("join-btn").addEventListener("click", openChannel);
@@ -594,8 +759,10 @@
       setTimeout(() => paintLiveFeed(buildLiveRows(4, liveTick)), 180);
     }
 
+    setGreeting();
     renderBalance();
     renderTaskButtons();
+    renderAdsStatus();
     paintLiveFeed(buildLiveRows(4, 0));
     setInterval(rotateLiveFeed, 15000);
   </script>
