@@ -386,6 +386,43 @@
     .toast.show {
       transform: translateX(-50%) translateY(0);
     }
+        /* Earn Sub-tabs (1. Ads / 2. Task) */
+    .earn-subtabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(18, 22, 44, 0.7);
+      border: 1px solid var(--border);
+      padding: 6px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .subtab-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .subtab-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--purple-1), var(--purple-2));
+    }
+
+    .earn-subpanel {
+      display: none;
+    }
+
+    .earn-subpanel.active {
+      display: block;
+    }
+
   </style>
 </head>
 <body>
@@ -758,6 +795,15 @@
       liveTick += 1;
       setTimeout(() => paintLiveFeed(buildLiveRows(4, liveTick)), 180);
     }
+    
+   function switchEarnSubtab(type) {
+      const isAds = type === "ads";
+      document.getElementById("subtab-ads-btn").classList.toggle("active", isAds);
+      document.getElementById("subtab-task-btn").classList.toggle("active", !isAds);
+      document.getElementById("earn-panel-ads").classList.toggle("active", isAds);
+      document.getElementById("earn-panel-task").classList.toggle("active", !isAds);
+    }
+
 
     setGreeting();
     renderBalance();
