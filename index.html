@@ -1,273 +1,603 @@
-<section class="live-withdrawals-card" aria-label="የቀጥታ መውጫዎች">
-  <div class="live-header">
-    <h3 class="live-title">የቀጥታ መውጫዎች</h3>
-    <span class="live-badge">
-      <span class="live-dot" aria-hidden="true"></span>
-      LIVE
-    </span>
-  </div>
-
-  <div id="live-withdrawals-list" class="live-list"></div>
-</section>
-
-<style>
-  .live-withdrawals-card {
-    margin-top: 16px;
-    padding: 14px;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  .live-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-  }
-
-  .live-title {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 700;
-    color: #ffffff;
-  }
-
-  .live-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: #22c55e;
-  }
-
-  .live-dot {
-    position: relative;
-    width: 9px;
-    height: 9px;
-    border-radius: 999px;
-    background: #22c55e;
-    box-shadow: 0 0 8px rgba(34, 197, 94, 0.95);
-    animation: melaLiveBlink 1.25s ease-in-out infinite;
-  }
-
-  .live-dot::after {
-    content: "";
-    position: absolute;
-    inset: -4px;
-    border-radius: 999px;
-    border: 2px solid rgba(34, 197, 94, 0.65);
-    animation: melaLivePulse 1.25s ease-out infinite;
-  }
-
-  @keyframes melaLiveBlink {
-    0%, 100% {
-      opacity: 1;
-      transform: scale(1);
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MelaApp</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg-1: #0b1020;
+      --bg-2: #121833;
+      --card: rgba(30, 36, 66, 0.85);
+      --card-soft: rgba(43, 50, 88, 0.65);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --muted: #b6c0d8;
+      --purple-1: #6d5dfc;
+      --purple-2: #8f47f8;
+      --cyan: #16a3f4;
+      --green: #22c55e;
+      --pink-bg: rgba(236, 72, 153, 0.18);
     }
-    50% {
-      opacity: 0.35;
-      transform: scale(0.82);
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
-  }
 
-  @keyframes melaLivePulse {
-    0% {
-      opacity: 0.85;
-      transform: scale(0.75);
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Ethiopic", Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1b2247 0%, var(--bg-1) 55%, #070a14 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 86px;
     }
-    100% {
-      opacity: 0;
-      transform: scale(1.85);
+
+    .app {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
     }
-  }
 
-  .live-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
+    /* Balance Card */
+    .balance-card {
+      background: linear-gradient(135deg, var(--purple-1), var(--purple-2));
+      border-radius: 22px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(109, 93, 252, 0.35);
+    }
 
-  .live-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    transition: opacity 0.25s ease, transform 0.25s ease;
-  }
+    .balance-label {
+      font-size: 13px;
+      opacity: 0.92;
+      margin-bottom: 8px;
+    }
 
-  .live-item.is-updating {
-    opacity: 0.45;
-    transform: translateY(3px);
-  }
+    .balance-amount {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
 
-  .live-avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    display: grid;
-    place-items: center;
-    background: rgba(236, 72, 153, 0.18);
-    font-size: 18px;
-    flex-shrink: 0;
-  }
+    .balance-sub {
+      margin-top: 10px;
+      font-size: 13px;
+      opacity: 0.9;
+    }
 
-  .live-meta {
-    flex: 1;
-    min-width: 0;
-  }
+    /* Section Title */
+    .section-title {
+      margin: 20px 2px 10px;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-  .live-name {
-    font-size: 14px;
-    font-weight: 700;
-    color: #f8fafc;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+    /* Task Card */
+    .task-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
 
-  .live-sub {
-    margin-top: 2px;
-    font-size: 12px;
-    color: #cbd5e1;
-  }
+    .task-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
 
-  .live-amount {
-    font-size: 14px;
-    font-weight: 700;
-    color: #ffffff;
-    white-space: nowrap;
-  }
-</style>
+    .task-reward {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
 
-<script>
-  (function () {
+    .task-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-join {
+      background: var(--cyan);
+    }
+
+    .btn-claim {
+      background: #47368e;
+    }
+
+    .btn-claim.ready {
+      background: var(--green);
+    }
+
+    .task-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Live Withdrawals */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: 0.06em;
+    }
+
+    .live-dot {
+      position: relative;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.95);
+      animation: liveBlink 1.15s ease-in-out infinite;
+    }
+
+    .live-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(34, 197, 94, 0.7);
+      animation: livePulse 1.15s ease-out infinite;
+    }
+
+    @keyframes liveBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.25; transform: scale(0.8); }
+    }
+
+    @keyframes livePulse {
+      0% { opacity: 0.85; transform: scale(0.75); }
+      100% { opacity: 0; transform: scale(1.9); }
+    }
+
+    .live-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .live-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .live-item.updating {
+      opacity: 0.45;
+      transform: translateY(3px);
+    }
+
+    .live-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--pink-bg);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .live-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .live-name {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .live-sub {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .live-amount {
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Secondary Tabs */
+    .tab-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(18, 22, 44, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 2px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: #fff;
+      background: rgba(109, 93, 252, 0.26);
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #16a34a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 50;
+      transition: transform 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <main class="app">
+    <!-- Home Tab -->
+    <div id="tab-home">
+      <section class="balance-card">
+        <div class="balance-label">ጠቅላላ ቀሪ ሂሳብ</div>
+        <div id="balance-display" class="balance-amount">300 ETB</div>
+        <div id="earned-display" class="balance-sub">ጠቅላላ ገቢ: 300 ETB</div>
+      </section>
+
+      <div class="section-title">
+        <span>የማህበራዊ ተግባራት · 100 ETB ያግኙ</span>
+      </div>
+
+      <section class="task-card">
+        <h2 class="task-title">የTelegram ቻናል ይቀላቀሉ</h2>
+        <div class="task-reward">+100 ETB · አንድ ጊዜ ብቻ</div>
+        <div class="task-actions">
+          <button id="join-btn" class="btn btn-join" type="button">ክፈት ↗</button>
+          <button id="claim-btn" class="btn btn-claim" type="button">ተቀብለዋል ✓</button>
+        </div>
+        <div class="task-note">መጀመሪያ ቻናሉን ይቀላቀሉ፤ ከዚያ ሽልማትዎን ይቀበሉ።</div>
+      </section>
+
+      <div class="section-title">
+        <span>የቀጥታ መውጫዎች</span>
+        <span class="live-badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          LIVE
+        </span>
+      </div>
+
+      <section id="live-withdrawals-list" class="live-list"></section>
+    </div>
+
+    <!-- Earn Tab -->
+    <section id="tab-earn" class="tab-panel">
+      <h3>ተጨማሪ ተግባራት</h3>
+      <p style="color: var(--muted); font-size: 13px;">
+        ዕለታዊ ተግባራትን በማጠናቀቅ ቀሪ ሂሳብዎን ያሳድጉ።
+      </p>
+      <button class="btn btn-join" style="width:100%;" type="button" onclick="openChannel()">
+        @Melaapp1 ክፈት ↗
+      </button>
+    </section>
+
+    <!-- Top Tab -->
+    <section id="tab-top" class="tab-panel">
+      <h3>ከፍተኛ ተጠቃሚዎች</h3>
+      <p style="color: var(--muted); font-size: 13px;">
+        1. Yohannes G. — 4,800 ETB<br />
+        2. Hana T. — 4,200 ETB<br />
+        3. Natnael D. — 3,900 ETB
+      </p>
+    </section>
+
+    <!-- Invite Tab -->
+    <section id="tab-invite" class="tab-panel">
+      <h3>ጓደኞችን ይጋብዙ</h3>
+      <p style="color: var(--muted); font-size: 13px;">
+        የግብዣ ሊንክዎን ያጋሩ፦ <code>https://t.me/MelaApp_bot?start=ref</code>
+      </p>
+      <button class="btn btn-join" style="width:100%;" type="button" onclick="showToast('የግብዣ ሊንክ ተቀድቷል')">
+        ሊንክ ቅዳ
+      </button>
+    </section>
+
+    <!-- Withdraw Tab -->
+    <section id="tab-withdraw" class="tab-panel">
+      <h3>ገንዘብ ማውጣት (ዝቅተኛ 2,000 ETB)</h3>
+      <select id="wd-method" class="select">
+        <option value="Telebirr">Telebirr</option>
+        <option value="CBE Birr">CBE Birr</option>
+        <option value="M-Pesa Ethiopia">M-Pesa Ethiopia</option>
+        <option value="Awash Bank">Awash Bank</option>
+      </select>
+      <input id="wd-account" class="input" type="text" placeholder="ስልክ ቁጥር ወይም የባንክ ሂሳብ" />
+      <input id="wd-amount" class="input" type="number" min="2000" max="5000" step="100" placeholder="መጠን (2,000 - 5,000 ETB)" />
+      <button class="btn btn-claim ready" style="width:100%;" type="button" onclick="submitWithdraw()">
+        ጥያቄ ላክ
+      </button>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="ዋና ምናሌ">
+    <button class="nav-btn active" data-tab="home" type="button">🏠<span>መነሻ</span></button>
+    <button class="nav-btn" data-tab="earn" type="button">⚡<span>Earn</span></button>
+    <button class="nav-btn" data-tab="top" type="button">🏆<span>Top</span></button>
+    <button class="nav-btn" data-tab="invite" type="button">👥<span>ጋብዝ</span></button>
+    <button class="nav-btn" data-tab="withdraw" type="button">💳<span>Withdraw</span></button>
+  </nav>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const STORAGE_KEY = "melaapp_state_v1";
+    const defaultState = {
+      balance: 300,
+      totalEarned: 300,
+      joinedChannel: false,
+      claimedChannel: false
+    };
+
+    let state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderBalance();
+      renderTaskButtons();
+    }
+
+    function renderBalance() {
+      document.getElementById("balance-display").textContent = `${state.balance.toLocaleString()} ETB`;
+      document.getElementById("earned-display").textContent = `ጠቅላላ ገቢ: ${state.totalEarned.toLocaleString()} ETB`;
+    }
+
+    function renderTaskButtons() {
+      const claimBtn = document.getElementById("claim-btn");
+      if (state.claimedChannel) {
+        claimBtn.textContent = "ተቀብለዋል ✓";
+        claimBtn.classList.remove("ready");
+        claimBtn.disabled = true;
+      } else if (state.joinedChannel) {
+        claimBtn.textContent = "ሽልማት ውሰድ";
+        claimBtn.classList.add("ready");
+        claimBtn.disabled = false;
+      } else {
+        claimBtn.textContent = "ተቀብለዋል ✓";
+        claimBtn.classList.remove("ready");
+        claimBtn.disabled = false;
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function openChannel() {
+      const url = "https://t.me/Melaapp1";
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
+      state.joinedChannel = true;
+      saveState();
+    }
+
+    document.getElementById("join-btn").addEventListener("click", openChannel);
+
+    document.getElementById("claim-btn").addEventListener("click", () => {
+      if (state.claimedChannel) return;
+      if (!state.joinedChannel) {
+        showToast("መጀመሪያ @Melaapp1 ቻናል ይቀላቀሉ");
+        return;
+      }
+      state.claimedChannel = true;
+      state.balance += 100;
+      state.totalEarned += 100;
+      saveState();
+      showToast("+100 ETB ተጨምሯል!");
+    });
+
+    // Bottom Navigation
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        document.getElementById("tab-home").style.display = tab === "home" ? "block" : "none";
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === `tab-${tab}`);
+        });
+      });
+    });
+
+    function submitWithdraw() {
+      const account = document.getElementById("wd-account").value.trim();
+      const amount = Number(document.getElementById("wd-amount").value);
+      if (!account) {
+        showToast("እባክዎ ሂሳብ ወይም ስልክ ያስገቡ");
+        return;
+      }
+      if (!amount || amount < 2000 || amount > 5000) {
+        showToast("መጠኑ ከ 2,000 እስከ 5,000 ETB መሆን አለበት");
+        return;
+      }
+      if (state.balance < amount) {
+        showToast("በቂ ቀሪ ሂሳብ የለዎትም");
+        return;
+      }
+      state.balance -= amount;
+      saveState();
+      showToast("የመውጫ ጥያቄ ተልኳል");
+    }
+
+    // Dynamic Live Withdrawals (2,000 - 5,000 ETB)
     const LIVE_FIRST_NAMES = [
-      "Yohannes", "Hana", "Natnael", "Fitsum", "Selam", "Dawit", "Bethelhem",
-      "Bereket", "Meron", "Abel", "Tigist", "Samuel", "Rahel", "Eyob", "Hiwot",
-      "Biniyam", "Kidist", "Nahom", "Tsion", "Yonas", "Liya", "Henok", "Mekdes",
-      "Robel", "Eden", "Kirubel", "Mahlet", "Surafel", "Saron", "Elias", "Abel",
-      "Mulugeta", "Feven", "Bruk", "Kalkidan", "Yared", "Marta", "Girma", "Ruth"
+      "Yohannes", "Hana", "Natnael", "Fitsum", "Bruk", "Abel", "Surafel",
+      "Selamawit", "Dawit", "Bethelhem", "Bereket", "Meron", "Tigist", "Samuel",
+      "Rahel", "Eyob", "Hiwot", "Biniyam", "Kidist", "Nahom", "Tsion", "Yonas"
     ];
-
     const LIVE_LAST_NAMES = [
-      "Getachew", "Tesfaye", "Demissie", "Tadesse", "Alemu", "Bekele", "Kebede",
-      "Haile", "Mekonnen", "Abebe", "Desta", "Girma", "Wolde", "Assefa", "Kassa",
-      "Negussie", "Worku", "Berhe", "Gebre", "Hailu"
+      "Getachew", "Tesfaye", "Demissie", "Tadesse", "Haile", "Kebede",
+      "Bekele", "Alemu", "Girma", "Mekonnen", "Abebe", "Desta", "Wolde"
     ];
+    const LIVE_METHODS = ["CBE Birr", "M-Pesa Ethiopia", "Awash Bank", "Telebirr"];
+    let liveTick = 0;
 
-    const LIVE_METHODS = [
-      "Telebirr",
-      "CBE Birr",
-      "M-Pesa Ethiopia",
-      "Awash Bank"
-    ];
-
-    let liveCycle = 0;
-
-    function seededRandom(seed) {
-      const x = Math.sin(seed * 9301 + 49297) * 233280;
+    function seeded(n) {
+      const x = Math.sin(n * 9301 + 49297) * 233280;
       return x - Math.floor(x);
     }
 
-    function generateLiveWithdrawals(count = 5, cycle = 0) {
-      const bucket = Math.floor(Date.now() / 12000) + cycle;
-      const usedNames = new Set();
-      const items = [];
+    function buildLiveRows(count = 4, offset = 0) {
+      const bucket = Math.floor(Date.now() / 15000) + offset;
+      const used = new Set();
+      const rows = [];
 
       for (let i = 0; i < count; i++) {
-        const r1 = seededRandom(bucket * 31 + i * 7 + 1);
-        const r2 = seededRandom(bucket * 37 + i * 11 + 2);
-        const r3 = seededRandom(bucket * 41 + i * 13 + 3);
-        const r4 = seededRandom(bucket * 43 + i * 17 + 4);
+        const r1 = seeded(bucket * 29 + i * 7 + 1);
+        const r2 = seeded(bucket * 37 + i * 11 + 2);
+        const r3 = seeded(bucket * 41 + i * 13 + 3);
+        const r4 = seeded(bucket * 43 + i * 17 + 4);
 
-        let fullName = "";
+        let name = "";
         let guard = 0;
         do {
           const fn = LIVE_FIRST_NAMES[Math.floor(r1 * LIVE_FIRST_NAMES.length + guard) % LIVE_FIRST_NAMES.length];
           const ln = LIVE_LAST_NAMES[Math.floor(r2 * LIVE_LAST_NAMES.length + guard * 3) % LIVE_LAST_NAMES.length];
-          fullName = `${fn} ${ln}`;
+          name = `${fn} ${ln}`;
           guard++;
-        } while (usedNames.has(fullName) && guard < 25);
-        usedNames.add(fullName);
+        } while (used.has(name) && guard < 20);
+        used.add(name);
 
         const method = LIVE_METHODS[Math.floor(r3 * LIVE_METHODS.length)];
         const amount = (20 + Math.floor(r4 * 31)) * 100; // 2,000 - 5,000 ETB
-        const minsAgo = Math.max(1, i * 2 + Math.floor(r1 * 2) + 1);
-
-        items.push({
-          name: fullName,
-          method,
-          amount: amount.toLocaleString("en-US") + " ETB",
-          timeText: `${minsAgo} ደቂቃ በፊት`
-        });
+        const mins = Math.max(1, i * 2 + Math.floor(r1 * 3) + 1);
+        rows.push({ name, method, amount, mins });
       }
-
-      return items;
+      return rows;
     }
 
-    async function fetchSupabaseWithdrawals() {
-      const client = window.supabaseClient || window.sb || null;
-      if (!client || typeof client.from !== "function") return null;
-
-      try {
-        const { data, error } = await client
-          .from("withdrawals")
-          .select("full_name, method, amount, created_at")
-          .eq("status", "approved")
-          .order("created_at", { ascending: false })
-          .limit(5);
-
-        if (error || !Array.isArray(data) || data.length === 0) return null;
-
-        return data.map((row, idx) => ({
-          name: row.full_name || "Mela User",
-          method: row.method || LIVE_METHODS[idx % LIVE_METHODS.length],
-          amount: Number(row.amount || 2000).toLocaleString("en-US") + " ETB",
-          timeText: `${Math.max(1, (idx + 1) * 2)} ደቂቃ በፊት`
-        }));
-      } catch (_) {
-        return null;
-      }
-    }
-
-    function paintRows(rows) {
-      const container = document.getElementById("live-withdrawals-list");
-      if (!container) return;
-
-      container.innerHTML = rows.map((row) => `
+    function paintLiveFeed(rows) {
+      const el = document.getElementById("live-withdrawals-list");
+      if (!el) return;
+      el.innerHTML = rows.map((r) => `
         <div class="live-item">
           <div class="live-avatar">👛</div>
           <div class="live-meta">
-            <div class="live-name">${row.name}</div>
-            <div class="live-sub">በ ${row.method} · ወጪ አድርጓል · ${row.timeText}</div>
+            <div class="live-name">${r.name}</div>
+            <div class="live-sub">በ ${r.method} · ወጪ አድርጓል · ${r.mins} ደቂቃ በፊት</div>
           </div>
-          <div class="live-amount">${row.amount}</div>
+          <div class="live-amount">${r.amount.toLocaleString()} ETB</div>
         </div>
       `).join("");
     }
 
-    async function refreshLiveWithdrawals() {
-      const container = document.getElementById("live-withdrawals-list");
-      if (!container) return;
-
-      container.querySelectorAll(".live-item").forEach((el) => el.classList.add("is-updating"));
-
-      const realRows = await fetchSupabaseWithdrawals();
-      const rows = realRows || generateLiveWithdrawals(5, liveCycle++);
-
-      setTimeout(() => {
-        paintRows(rows);
-      }, 180);
+    function rotateLiveFeed() {
+      const el = document.getElementById("live-withdrawals-list");
+      if (el) {
+        el.querySelectorAll(".live-item").forEach((item) => item.classList.add("updating"));
+      }
+      liveTick += 1;
+      setTimeout(() => paintLiveFeed(buildLiveRows(4, liveTick)), 180);
     }
 
-    paintRows(generateLiveWithdrawals(5, 0));
-    setInterval(refreshLiveWithdrawals, 12000);
-  })();
-</script>
+    renderBalance();
+    renderTaskButtons();
+    paintLiveFeed(buildLiveRows(4, 0));
+    setInterval(rotateLiveFeed, 15000);
+  </script>
+</body>
+</html>
