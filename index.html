@@ -386,7 +386,8 @@
     .toast.show {
       transform: translateX(-50%) translateY(0);
     }
-        /* Earn Sub-tabs (1. Ads / 2. Task) */
+
+    /* Earn Sub-tabs (1. Ads / 2. Task) */
     .earn-subtabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -423,6 +424,165 @@
       display: block;
     }
 
+    /* Top Leaderboard Podium & Rows */
+    .top-header-card {
+      margin-bottom: 14px;
+    }
+
+    .top-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .podium-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr 1fr;
+      align-items: end;
+      gap: 8px;
+      margin: 14px 0 8px;
+    }
+
+    .podium-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .podium-crown {
+      font-size: 16px;
+      margin-bottom: 4px;
+      color: #facc15;
+    }
+
+    .podium-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple-1), var(--purple-2));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      margin-bottom: 6px;
+    }
+
+    .podium-col.rank-1 .podium-avatar {
+      width: 58px;
+      height: 58px;
+      border-color: #facc15;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.35);
+    }
+
+    .podium-name {
+      font-size: 12px;
+      font-weight: 700;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .podium-amount {
+      font-size: 11px;
+      color: #a5b4fc;
+      margin: 2px 0 6px;
+      font-weight: 700;
+    }
+
+    .podium-base {
+      width: 100%;
+      border-radius: 12px 12px 6px 6px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+
+    .podium-col.rank-1 .podium-base {
+      height: 78px;
+      background: linear-gradient(180deg, rgba(109, 93, 252, 0.55), rgba(30, 36, 66, 0.9));
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+
+    .podium-col.rank-2 .podium-base {
+      height: 58px;
+    }
+
+    .podium-col.rank-3 .podium-base {
+      height: 46px;
+    }
+
+    .leader-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .leader-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .leader-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .leader-rank {
+      width: 22px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .leader-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(109, 93, 252, 0.28);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .leader-name {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .leader-handle {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .leader-amount {
+      font-size: 13px;
+      font-weight: 800;
+      color: #c4b5fd;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
@@ -474,44 +634,70 @@
       <section id="live-withdrawals-list" class="live-list"></section>
     </div>
 
-    <!-- Earn Tab (Ads Task) -->
+    <!-- Earn Tab (1. Ads | 2. Task) -->
     <section id="tab-earn" class="tab-panel">
-      <div class="section-title" style="margin-top:0;">
-        <span>Ads Task</span>
-        <span id="ads-count-badge" style="font-size:12px; color:var(--muted);">0/5 ዛሬ</span>
-      </div>
-
-      <div class="panel-card">
-        <span class="ads-badge">SPONSORED AD</span>
-        <h3 class="task-title">ማስታወቂያ ይመልከቱ እና ያግኙ</h3>
-        <p class="task-reward" style="margin-bottom:12px;">
-          እያንዳንዱን ማስታወቂያ ለ 5 ሰከንድ ሲመለከቱ <strong>+50 ETB</strong> ያገኛሉ።
-        </p>
-        <div id="ad-timer-box" style="font-size:13px; color:#86efac; margin-bottom:12px; display:none;"></div>
-        <button id="watch-ad-btn" class="btn btn-join" style="width:100%;" type="button" onclick="startAdsTask()">
-          Ads Task ጀምር (+50 ETB)
+      <div class="earn-subtabs" role="tablist" aria-label="የEarn አማራጮች">
+        <button id="subtab-ads-btn" class="subtab-btn active" type="button" onclick="switchEarnSubtab('ads')">
+          1. Ads
+        </button>
+        <button id="subtab-task-btn" class="subtab-btn" type="button" onclick="switchEarnSubtab('task')">
+          2. Task
         </button>
       </div>
 
-      <div class="panel-card">
-        <h3 class="task-title">የTelegram ቻናል ተግባር</h3>
-        <p class="task-reward" style="margin-bottom:12px;">@Melaapp1 ን ይቀላቀሉ (+100 ETB)</p>
-        <button class="btn btn-claim ready" style="width:100%;" type="button" onclick="openChannel()">
-          ቻናል ክፈት ↗
-        </button>
+      <!-- 1. Ads Content -->
+      <div id="earn-panel-ads" class="earn-subpanel active">
+        <div class="section-title" style="margin-top:0;">
+          <span>Ads Task</span>
+          <span id="ads-count-badge" style="font-size:12px; color:var(--muted);">0/5 ዛሬ</span>
+        </div>
+
+        <div class="panel-card">
+          <span class="ads-badge">SPONSORED AD</span>
+          <h3 class="task-title">ማስታወቂያ ይመልከቱ እና ያግኙ</h3>
+          <p class="task-reward" style="margin-bottom:12px;">
+            እያንዳንዱን ማስታወቂያ ለ 5 ሰከንድ ሲመለከቱ <strong>+50 ETB</strong> ያገኛሉ።
+          </p>
+          <div id="ad-timer-box" style="font-size:13px; color:#86efac; margin-bottom:12px; display:none;"></div>
+          <button id="watch-ad-btn" class="btn btn-join" style="width:100%;" type="button" onclick="startAdsTask()">
+            Ads Task ጀምር (+50 ETB)
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Task Content -->
+      <div id="earn-panel-task" class="earn-subpanel">
+        <div class="section-title" style="margin-top:0;">
+          <span>ተግባራት (Task)</span>
+        </div>
+
+        <div class="panel-card">
+          <h3 class="task-title">የTelegram ቻናል ተግባር</h3>
+          <p class="task-reward" style="margin-bottom:12px;">@Melaapp1 ን ይቀላቀሉ (+100 ETB)</p>
+          <button class="btn btn-claim ready" style="width:100%;" type="button" onclick="openChannel()">
+            ቻናል ክፈት ↗
+          </button>
+        </div>
+
+        <div class="panel-card">
+          <h3 class="task-title">ጓደኞችን ይጋብዙ</h3>
+          <p class="task-reward" style="margin-bottom:12px;">በሊንክዎ የሚገባ ጓደኛ ተጨማሪ ሽልማት ያስገኛል።</p>
+          <button class="btn btn-join" style="width:100%;" type="button" onclick="copyInviteLink()">
+            የግብዣ ሊንክ ቅዳ
+          </button>
+        </div>
       </div>
     </section>
 
     <!-- Top Tab -->
     <section id="tab-top" class="tab-panel">
-      <div class="panel-card">
-        <h3 class="task-title">ከፍተኛ ተጠቃሚዎች</h3>
-        <p class="task-reward" style="margin-bottom:0; line-height:1.9;">
-          1. Yohannes G. — 4,800 ETB<br />
-          2. Hana T. — 4,200 ETB<br />
-          3. Natnael D. — 3,900 ETB
-        </p>
+      <div class="panel-card top-header-card">
+        <h3 class="task-title" style="margin:0;">🏆 ከፍተኛ ገቢ ያላቸው</h3>
+        <div class="top-subtitle">በዚህ ሳምንት ከፍተኛ ገቢ ያስመዘገቡ ተጠቃሚዎች</div>
+        <div id="top-podium" class="podium-grid"></div>
       </div>
+
+      <div id="top-leaderboard-list" class="leader-list"></div>
     </section>
 
     <!-- Invite Tab -->
@@ -795,8 +981,8 @@
       liveTick += 1;
       setTimeout(() => paintLiveFeed(buildLiveRows(4, liveTick)), 180);
     }
-    
-   function switchEarnSubtab(type) {
+
+    function switchEarnSubtab(type) {
       const isAds = type === "ads";
       document.getElementById("subtab-ads-btn").classList.toggle("active", isAds);
       document.getElementById("subtab-task-btn").classList.toggle("active", !isAds);
@@ -804,11 +990,75 @@
       document.getElementById("earn-panel-task").classList.toggle("active", !isAds);
     }
 
+    // Top Leaderboard Podium + Masked List
+    const TOP_USERS = [
+      { name: "Yohannes G.", handle: "@yoh_mela", amount: 4950 },
+      { name: "Hana T.", handle: "@hana_et", amount: 4600 },
+      { name: "Natnael D.", handle: "@nati_25", amount: 4350 },
+      { name: "Fitsum T.", handle: "@fits_m", amount: 3900 },
+      { name: "Selam K.", handle: "@selam_w", amount: 3650 },
+      { name: "Dawit B.", handle: "@dawi_et", amount: 3400 },
+      { name: "Bethelhem A.", handle: "@beth_9", amount: 3150 },
+      { name: "Bereket G.", handle: "@bere_k", amount: 2950 },
+      { name: "Meron H.", handle: "@mero_n", amount: 2800 },
+      { name: "Abel M.", handle: "@abel_t", amount: 2650 },
+      { name: "Tigist W.", handle: "@tigi_e", amount: 2500 },
+      { name: "Samuel A.", handle: "@sam_et", amount: 2400 },
+      { name: "Rahel D.", handle: "@rahe_l", amount: 2300 },
+      { name: "Eyob K.", handle: "@eyob_m", amount: 2200 },
+      { name: "Hiwot B.", handle: "@hiwo_t", amount: 2100 }
+    ];
+
+    function maskText(text, keepStart = 3) {
+      if (!text) return "***";
+      const hasAt = text.startsWith("@");
+      const clean = hasAt ? text.slice(1) : text;
+      const head = clean.slice(0, keepStart);
+      return `${hasAt ? "@" : ""}${head}***`;
+    }
+
+    function renderTopLeaderboard() {
+      const podiumEl = document.getElementById("top-podium");
+      const listEl = document.getElementById("top-leaderboard-list");
+      if (!podiumEl || !listEl) return;
+
+      const top3 = TOP_USERS.slice(0, 3);
+      const podiumOrder = [
+        { user: top3[1], rank: 2, icon: "🥈" },
+        { user: top3[0], rank: 1, icon: "👑" },
+        { user: top3[2], rank: 3, icon: "🥉" }
+      ];
+
+      podiumEl.innerHTML = podiumOrder.map(({ user, rank, icon }) => `
+        <div class="podium-col rank-${rank}">
+          <div class="podium-crown">${icon}</div>
+          <div class="podium-avatar">${user.name.slice(0, 1)}</div>
+          <div class="podium-name">${maskText(user.name, 3)}</div>
+          <div class="podium-amount">${user.amount.toLocaleString()} ETB</div>
+          <div class="podium-base">#${rank}</div>
+        </div>
+      `).join("");
+
+      listEl.innerHTML = TOP_USERS.map((user, idx) => `
+        <div class="leader-row">
+          <div class="leader-left">
+            <div class="leader-rank">${idx + 1}</div>
+            <div class="leader-avatar">${user.name.slice(0, 1)}</div>
+            <div style="min-width:0;">
+              <div class="leader-name">${maskText(user.name, 3)}</div>
+              <div class="leader-handle">${maskText(user.handle, 3)}</div>
+            </div>
+          </div>
+          <div class="leader-amount">${user.amount.toLocaleString()} ETB</div>
+        </div>
+      `).join("");
+    }
 
     setGreeting();
     renderBalance();
     renderTaskButtons();
     renderAdsStatus();
+    renderTopLeaderboard();
     paintLiveFeed(buildLiveRows(4, 0));
     setInterval(rotateLiveFeed, 15000);
   </script>
