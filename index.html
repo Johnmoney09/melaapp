@@ -142,8 +142,8 @@
       color: #fca5a5;
     }
 
-    /* Terms Modal / Screen */
-    .terms-modal {
+    /* Fullscreen Modals (Terms & Admin) */
+    .fullscreen-modal {
       position: fixed;
       inset: 0;
       background: #0b1020;
@@ -154,11 +154,11 @@
       margin: 0 auto;
     }
 
-    .terms-modal.open {
+    .fullscreen-modal.open {
       display: flex;
     }
 
-    .terms-topbar {
+    .modal-topbar {
       display: flex;
       align-items: center;
       gap: 12px;
@@ -178,15 +178,16 @@
       cursor: pointer;
     }
 
-    .terms-title {
+    .modal-title {
       font-size: 17px;
       font-weight: 800;
     }
 
-    .terms-body {
+    .modal-body {
       flex: 1;
       overflow-y: auto;
       padding: 14px;
+      padding-bottom: 36px;
     }
 
     .terms-card {
@@ -289,6 +290,11 @@
       transform: scale(0.97);
     }
 
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     .btn-join {
       background: var(--cyan);
     }
@@ -299,6 +305,13 @@
 
     .btn-claim.ready {
       background: var(--green);
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      padding: 8px 11px;
+      font-size: 12px;
+      border-radius: 10px;
     }
 
     .task-note {
@@ -740,7 +753,7 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Earn Sub-tabs (1. Ads / 2. Task) */
+    /* Earn Sub-tabs */
     .earn-subtabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -761,7 +774,6 @@
       color: var(--muted);
       background: transparent;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .subtab-btn.active {
@@ -793,10 +805,8 @@
       text-align: center;
       color: var(--text);
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease;
     }
 
-    .ad-slot:active { transform: scale(0.97); }
     .ad-slot.done { opacity: 0.72; border-color: rgba(34, 197, 94, 0.35); cursor: default; }
     .ad-slot.locked { opacity: 0.48; cursor: not-allowed; }
     .ad-slot.active {
@@ -850,17 +860,9 @@
       transition: width 0.4s linear;
     }
 
-    /* Top Leaderboard Podium & Rows */
-    .top-header-card {
-      margin-bottom: 14px;
-    }
-
-    .top-subtitle {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
+    /* Top Leaderboard */
+    .top-header-card { margin-bottom: 14px; }
+    .top-subtitle { font-size: 12px; color: var(--muted); margin-top: 4px; }
     .podium-grid {
       display: grid;
       grid-template-columns: 1fr 1.12fr 1fr;
@@ -868,146 +870,66 @@
       gap: 8px;
       margin: 14px 0 8px;
     }
-
-    .podium-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .podium-crown {
-      font-size: 16px;
-      margin-bottom: 4px;
-      color: #facc15;
-    }
-
+    .podium-col { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .podium-crown { font-size: 16px; margin-bottom: 4px; color: #facc15; }
     .podium-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
+      width: 48px; height: 48px; border-radius: 50%;
       background: linear-gradient(135deg, var(--purple-1), var(--purple-2));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 16px;
-      color: #fff;
-      border: 2px solid rgba(255, 255, 255, 0.22);
-      margin-bottom: 6px;
+      display: grid; place-items: center; font-weight: 800; font-size: 16px; color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.22); margin-bottom: 6px;
     }
-
-    .podium-col.rank-1 .podium-avatar {
-      width: 58px;
-      height: 58px;
-      border-color: #facc15;
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.35);
-    }
-
-    .podium-name {
-      font-size: 12px;
-      font-weight: 700;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .podium-amount {
-      font-size: 11px;
-      color: #a5b4fc;
-      margin: 2px 0 6px;
-      font-weight: 700;
-    }
-
+    .podium-col.rank-1 .podium-avatar { width: 58px; height: 58px; border-color: #facc15; }
+    .podium-name { font-size: 12px; font-weight: 700; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .podium-amount { font-size: 11px; color: #a5b4fc; margin: 2px 0 6px; font-weight: 700; }
     .podium-base {
-      width: 100%;
-      border-radius: 12px 12px 6px 6px;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 14px;
-      color: #e2e8f0;
+      width: 100%; border-radius: 12px 12px 6px 6px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      display: grid; place-items: center; font-weight: 800; font-size: 14px;
     }
+    .podium-col.rank-1 .podium-base { height: 78px; background: linear-gradient(180deg, rgba(109, 93, 252, 0.55), rgba(30, 36, 66, 0.9)); border-color: rgba(250, 204, 21, 0.45); }
+    .podium-col.rank-2 .podium-base { height: 58px; }
+    .podium-col.rank-3 .podium-base { height: 46px; }
 
-    .podium-col.rank-1 .podium-base {
-      height: 78px;
-      background: linear-gradient(180deg, rgba(109, 93, 252, 0.55), rgba(30, 36, 66, 0.9));
-      border-color: rgba(250, 204, 21, 0.45);
-    }
-
-    .podium-col.rank-2 .podium-base {
-      height: 58px;
-    }
-
-    .podium-col.rank-3 .podium-base {
-      height: 46px;
-    }
-
-    .leader-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .leader-list { display: flex; flex-direction: column; gap: 8px; }
     .leader-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--border);
+    }
+    .leader-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .leader-rank { width: 22px; font-size: 12px; font-weight: 800; color: var(--muted); text-align: center; }
+    .leader-avatar { width: 34px; height: 34px; border-radius: 50%; background: rgba(109, 93, 252, 0.28); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+    .leader-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .leader-handle { font-size: 11px; color: var(--muted); }
+    .leader-amount { font-size: 13px; font-weight: 800; color: #c4b5fd; white-space: nowrap; }
+
+    /* Admin helpers */
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .admin-row-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 10px 12px;
-      border-radius: 14px;
-      background: var(--card);
+      border-radius: 12px;
+      background: var(--card-soft);
       border: 1px solid var(--border);
-    }
-
-    .leader-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .leader-rank {
-      width: 22px;
+      margin-bottom: 8px;
       font-size: 12px;
-      font-weight: 800;
-      color: var(--muted);
-      text-align: center;
-      flex-shrink: 0;
     }
-
-    .leader-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(109, 93, 252, 0.28);
-      display: grid;
-      place-items: center;
-      font-size: 13px;
+    .yt-timer-pill {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
       font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .leader-name {
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .leader-handle {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .leader-amount {
-      font-size: 13px;
-      font-weight: 800;
-      color: #c4b5fd;
-      white-space: nowrap;
+      background: rgba(22, 163, 244, 0.18);
+      color: #7dd3fc;
     }
   </style>
 </head>
@@ -1028,6 +950,10 @@
       <button id="more-btn" class="more-btn" type="button" aria-label="ተጨማሪ አማራጮች" onclick="toggleMoreMenu(event)">⋮</button>
 
       <div id="more-menu" class="more-menu" role="menu">
+        <button id="admin-menu-btn" class="menu-item" type="button" role="menuitem" style="display:none;" onclick="openAdminModal()">
+          <span>🛠</span>
+          <span>Admin Panel</span>
+        </button>
         <button class="menu-item" type="button" role="menuitem" onclick="openTerms()">
           <span>📄</span>
           <span>Terms &amp; Conditions</span>
@@ -1089,6 +1015,11 @@
           <span id="ads-count-badge" style="font-size:12px; color:var(--muted);">0/20 ተጠናቋል</span>
         </div>
         <div id="ads-grid" class="ads-grid"></div>
+
+        <div class="section-title">
+          <span>ተጨማሪ Ads (Admin)</span>
+        </div>
+        <div id="custom-ads-list"></div>
       </div>
 
       <div id="earn-panel-task" class="earn-subpanel">
@@ -1096,13 +1027,8 @@
           <span>ተግባራት (Task)</span>
         </div>
 
-        <div class="panel-card">
-          <h3 class="task-title">የTelegram ቻናል ተግባር</h3>
-          <p class="task-reward" style="margin-bottom:12px;">@Melaapp1 ን ይቀላቀሉ (+100 ETB)</p>
-          <button class="btn btn-claim ready" style="width:100%;" type="button" onclick="openChannel()">
-            ቻናል ክፈት ↗
-          </button>
-        </div>
+        <div id="custom-tg-tasks-list"></div>
+        <div id="custom-yt-tasks-list"></div>
 
         <div class="panel-card">
           <h3 class="task-title">ጓደኞችን ይጋብዙ</h3>
@@ -1214,34 +1140,74 @@
     </section>
   </main>
 
-  <!-- Terms & Conditions Full Screen Modal -->
-  <div id="terms-modal" class="terms-modal" role="dialog" aria-modal="true" aria-label="Terms & Conditions">
-    <div class="terms-topbar">
-      <button class="back-btn" type="button" aria-label="ተመለስ" onclick="closeTerms()">←</button>
-      <div class="terms-title">Terms &amp; Conditions</div>
+  <!-- Admin Panel Modal -->
+  <div id="admin-modal" class="fullscreen-modal" role="dialog" aria-modal="true" aria-label="Admin Panel">
+    <div class="modal-topbar">
+      <button class="back-btn" type="button" aria-label="ተመለስ" onclick="closeAdminModal()">←</button>
+      <div class="modal-title">🛠 Admin Panel</div>
     </div>
-    <div class="terms-body">
+    <div class="modal-body">
+      <div class="admin-tabs">
+        <button id="adm-tab-ads" class="subtab-btn active" type="button" onclick="switchAdminTab('ads')">Ads</button>
+        <button id="adm-tab-tg" class="subtab-btn" type="button" onclick="switchAdminTab('tg')">Telegram</button>
+        <button id="adm-tab-yt" class="subtab-btn" type="button" onclick="switchAdminTab('yt')">YouTube</button>
+      </div>
+
+      <!-- Admin Ads -->
+      <div id="adm-panel-ads" class="earn-subpanel active">
+        <div class="panel-card">
+          <h3 class="task-title">አዲስ Ads ጨምር</h3>
+          <input id="adm-ad-title" class="input" type="text" placeholder="የAd ርዕስ (ምሳሌ: Promo Ad)" />
+          <input id="adm-ad-url" class="input" type="url" placeholder="Direct Link (https://...)" />
+          <input id="adm-ad-sec" class="input" type="number" min="5" max="120" value="15" placeholder="ሰከንድ (ምሳሌ: 15)" />
+          <input id="adm-ad-reward" class="input" type="number" min="1" max="1000" value="10" placeholder="ሽልማት ETB" />
+          <button class="btn btn-claim ready" style="width:100%;" type="button" onclick="addCustomAd()">Ad ጨምር</button>
+        </div>
+        <div id="adm-ads-list"></div>
+      </div>
+
+      <!-- Admin Telegram -->
+      <div id="adm-panel-tg" class="earn-subpanel">
+        <div class="panel-card">
+          <h3 class="task-title">አዲስ Telegram Task ጨምር</h3>
+          <input id="adm-tg-title" class="input" type="text" placeholder="ርዕስ (ምሳሌ: 2. Telegram ቻናል)" />
+          <input id="adm-tg-handle" class="input" type="text" placeholder="@channel ወይም https://t.me/..." />
+          <input id="adm-tg-reward" class="input" type="number" min="1" max="2000" value="100" placeholder="ሽልማት ETB" />
+          <button class="btn btn-claim ready" style="width:100%;" type="button" onclick="addCustomTgTask()">Telegram Task ጨምር</button>
+        </div>
+        <div id="adm-tg-list"></div>
+      </div>
+
+      <!-- Admin YouTube -->
+      <div id="adm-panel-yt" class="earn-subpanel">
+        <div class="panel-card">
+          <h3 class="task-title">አዲስ YouTube Task ጨምር</h3>
+          <input id="adm-yt-title" class="input" type="text" placeholder="ርዕስ (ምሳሌ: የYouTube ቪዲዮ ተመልከት)" />
+          <input id="adm-yt-input" class="input" type="text" placeholder="ሊንክ ወይም ሊንክ | ሰከንድ (ምሳሌ: https://youtu.be/abc | 30)" />
+          <input id="adm-yt-reward" class="input" type="number" min="1" max="2000" value="50" placeholder="ሽልማት ETB" />
+          <button class="btn btn-claim ready" style="width:100%;" type="button" onclick="addCustomYtTask()">YouTube Task ጨምር</button>
+        </div>
+        <div id="adm-yt-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms & Conditions Full Screen Modal -->
+  <div id="terms-modal" class="fullscreen-modal" role="dialog" aria-modal="true" aria-label="Terms & Conditions">
+    <div class="modal-topbar">
+      <button class="back-btn" type="button" aria-label="ተመለስ" onclick="closeTerms()">←</button>
+      <div class="modal-title">Terms &amp; Conditions</div>
+    </div>
+    <div class="modal-body">
       <div class="terms-card">
         <h4>1. Acceptance of terms</h4>
-        <p>By accessing or using MelaApp, you agree to be bound by these terms and conditions. If you do not agree with any part of these terms, please stop using the platform immediately.</p>
+        <p>By accessing or using MelaApp, you agree to be bound by these terms and conditions.</p>
         <h4>2. Eligibility</h4>
-        <p>You must be at least 18 years old to use our services. By participating, you confirm that the information you provide is accurate and that you are legally allowed to use this platform.</p>
-        <h4>3. Use of content</h4>
-        <p>All content available on MelaApp, including graphics, logos, task cards, and digital resources, belongs to MelaApp or its licensors. Redistribution or unauthorized reproduction is strictly prohibited.</p>
-        <h4>4. Platform changes</h4>
-        <p>MelaApp reserves the right to modify, suspend, or remove any feature, reward rate, task, or section of the platform at any time, with or without notice.</p>
-        <h4>5. User conduct</h4>
-        <p>You agree to use the platform responsibly and not engage in fraudulent, abusive, or disruptive activity. Bots, automated scripts, multiple accounts, or attempts to manipulate rewards are strictly prohibited.</p>
-        <h4>6. Account security</h4>
-        <p>You are responsible for safeguarding your Telegram account and withdrawal details. Please report suspicious activity immediately through official channels.</p>
-        <h4>7. Account suspension or closure</h4>
-        <p>We reserve the right to suspend, freeze, or close any account that violates these terms or compromises the integrity of MelaApp and its users.</p>
-        <h4>8. Disclaimer of warranty</h4>
-        <p>The platform and its content are provided "as is" and "as available". MelaApp makes no express or implied warranty regarding uninterrupted availability or payout timing.</p>
-        <h4>9. Updates to these terms</h4>
-        <p>These terms and conditions may be updated from time to time. Continued use of MelaApp after updates indicates your acceptance of the revised terms.</p>
-        <h4>10. Contact</h4>
-        <p>For any questions or concerns about these terms, please contact us through our official support channel (@Melaapp1).</p>
+        <p>You must be at least 18 years old to use our services.</p>
+        <h4>3. Conduct &amp; Security</h4>
+        <p>Bots, automated scripts, or attempts to manipulate rewards are prohibited.</p>
+        <h4>4. Contact</h4>
+        <p>Support channel: @Melaapp1.</p>
       </div>
     </div>
   </div>
@@ -1250,9 +1216,7 @@
     <div class="ad-modal-card">
       <div style="font-size:42px;">▶️</div>
       <h3 id="ad-modal-title" class="task-title" style="margin-top:8px;">Ad #1 በሂደት ላይ ነው</h3>
-      <p class="task-reward" style="margin-bottom:6px;">
-        ሽልማቱን ለማግኘት የማስታወቂያውን ሂደት ይጨርሱ።
-      </p>
+      <p class="task-reward" style="margin-bottom:6px;">ሽልማቱን ለማግኘት የማስታወቂያውን ሂደት ይጨርሱ።</p>
       <div class="ad-progress-wrap">
         <div id="ad-progress-bar" class="ad-progress-bar"></div>
       </div>
@@ -1269,6 +1233,10 @@
   </nav>
 
   <script>
+    // Admin config: add your Telegram numeric user IDs here
+    const ADMIN_IDS = [8331551327];
+    const ALLOW_BROWSER_ADMIN_PREVIEW = false;
+
     function seeded(n) {
       const x = Math.sin(n * 9301 + 49297) * 233280;
       return x - Math.floor(x);
@@ -1280,15 +1248,29 @@
       tg.expand();
     }
 
+    function getTgUser() {
+      return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+    }
+
+    function isAdminUser() {
+      const u = getTgUser();
+      if (u && ADMIN_IDS.includes(Number(u.id))) return true;
+      if (!u && ALLOW_BROWSER_ADMIN_PREVIEW) return true;
+      return false;
+    }
+
     function setGreeting() {
-      const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+      const user = getTgUser();
       const fullName = user
         ? [user.first_name, user.last_name].filter(Boolean).join(" ").trim()
         : "Digital Jon";
       document.getElementById("user-greeting").textContent = `ሰላም ${fullName || "Digital Jon"}`;
+      document.getElementById("admin-menu-btn").style.display = isAdminUser() ? "flex" : "none";
     }
 
     const STORAGE_KEY = "melaapp_state_v3";
+    const ADMIN_KEY = "melaapp_admin_tasks_v1";
+
     const defaultState = {
       balance: 200,
       totalEarned: 200,
@@ -1297,18 +1279,46 @@
       adsWatchedToday: 0,
       completedAdSlots: [],
       referralsCount: 0,
-      referralEarned: 0
+      referralEarned: 0,
+      completedCustomAds: [],
+      tgTaskProgress: {},
+      ytTaskProgress: {}
+    };
+
+    const defaultAdminTasks = {
+      customAds: [],
+      customTelegramTasks: [],
+      customYoutubeTasks: []
     };
 
     let state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
     state.completedAdSlots = Array.isArray(state.completedAdSlots) ? state.completedAdSlots : [];
+    state.completedCustomAds = Array.isArray(state.completedCustomAds) ? state.completedCustomAds : [];
+    state.tgTaskProgress = state.tgTaskProgress || {};
+    state.ytTaskProgress = state.ytTaskProgress || {};
+
+    let adminTasks = Object.assign({}, defaultAdminTasks, JSON.parse(localStorage.getItem(ADMIN_KEY) || "{}"));
+    adminTasks.customAds = Array.isArray(adminTasks.customAds) ? adminTasks.customAds : [];
+    adminTasks.customTelegramTasks = Array.isArray(adminTasks.customTelegramTasks) ? adminTasks.customTelegramTasks : [];
+    adminTasks.customYoutubeTasks = Array.isArray(adminTasks.customYoutubeTasks) ? adminTasks.customYoutubeTasks : [];
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderBalance();
       renderTaskButtons();
       renderAdsGrid();
+      renderCustomAds();
+      renderCustomTgTasks();
+      renderCustomYtTasks();
       renderInviteStats();
+    }
+
+    function saveAdminTasks() {
+      localStorage.setItem(ADMIN_KEY, JSON.stringify(adminTasks));
+      renderCustomAds();
+      renderCustomTgTasks();
+      renderCustomYtTasks();
+      renderAdminLists();
     }
 
     function renderBalance() {
@@ -1355,47 +1365,60 @@
     document.addEventListener("click", (e) => {
       const menu = document.getElementById("more-menu");
       const btn = document.getElementById("more-btn");
-      if (menu && !menu.contains(e.target) && e.target !== btn) {
-        menu.classList.remove("open");
-      }
+      if (menu && !menu.contains(e.target) && e.target !== btn) menu.classList.remove("open");
     });
 
     function openTerms() {
       document.getElementById("more-menu").classList.remove("open");
       document.getElementById("terms-modal").classList.add("open");
     }
+    function closeTerms() { document.getElementById("terms-modal").classList.remove("open"); }
 
-    function closeTerms() {
-      document.getElementById("terms-modal").classList.remove("open");
+    function openAdminModal() {
+      if (!isAdminUser()) return showToast("ለAdmin ብቻ የተፈቀደ ነው");
+      document.getElementById("more-menu").classList.remove("open");
+      renderAdminLists();
+      document.getElementById("admin-modal").classList.add("open");
+    }
+    function closeAdminModal() { document.getElementById("admin-modal").classList.remove("open"); }
+
+    function switchAdminTab(tab) {
+      ["ads", "tg", "yt"].forEach((k) => {
+        document.getElementById(`adm-tab-${k}`).classList.toggle("active", k === tab);
+        document.getElementById(`adm-panel-${k}`).classList.toggle("active", k === tab);
+      });
     }
 
     function logoutApp() {
       document.getElementById("more-menu").classList.remove("open");
       localStorage.removeItem(STORAGE_KEY);
-      state = Object.assign({}, defaultState, { completedAdSlots: [] });
+      state = Object.assign({}, defaultState, { completedAdSlots: [], completedCustomAds: [], tgTaskProgress: {}, ytTaskProgress: {} });
       saveState();
       showToast("ከመለያ ወጥተዋል");
     }
 
-    function openChannel() {
-      const url = "https://t.me/Melaapp1";
-      if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
+    function openExternalUrl(url, isTelegram = false) {
+      if (!url) return;
+      if (isTelegram && tg && tg.openTelegramLink) tg.openTelegramLink(url);
+      else if (tg && tg.openLink) tg.openLink(url);
       else window.open(url, "_blank");
+    }
+
+    function openChannel() {
+      openExternalUrl("https://t.me/Melaapp1", true);
       state.joinedChannel = true;
       saveState();
     }
 
     function getInviteLink() {
-      const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+      const user = getTgUser();
       const code = user && user.id ? `ref_${user.id}` : "ref_MELAAPP";
       return `https://t.me/MelaApp_bot/app?startapp=${code}`;
     }
 
     function copyInviteLink() {
       const link = getInviteLink();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(link).catch(() => {});
-      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).catch(() => {});
       showToast("የግብዣ ሊንክ ተቀድቷል");
     }
 
@@ -1404,28 +1427,18 @@
       const text = encodeURIComponent("በMelaApp ይመዝገቡ እና 100 ETB የግብዣ ሽልማት ያግኙ!");
       const encUrl = encodeURIComponent(link);
 
-      if (platform === "telegram") {
-        const shareUrl = `https://t.me/share/url?url=${encUrl}&text=${text}`;
-        if (tg && tg.openTelegramLink) tg.openTelegramLink(shareUrl);
-        else window.open(shareUrl, "_blank");
-      } else if (platform === "whatsapp") {
-        window.open(`https://wa.me/?text=${text}%20${encUrl}`, "_blank");
-      } else if (platform === "facebook") {
-        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encUrl}`, "_blank");
-      } else if (platform === "messenger") {
-        window.open(`https://www.facebook.com/dialog/send?link=${encUrl}&app_id=291494419107518&redirect_uri=${encUrl}`, "_blank");
-      } else if (navigator.share) {
-        navigator.share({ title: "MelaApp", text: decodeURIComponent(text), url: link }).catch(() => {});
-      } else {
-        copyInviteLink();
-      }
+      if (platform === "telegram") openExternalUrl(`https://t.me/share/url?url=${encUrl}&text=${text}`, true);
+      else if (platform === "whatsapp") window.open(`https://wa.me/?text=${text}%20${encUrl}`, "_blank");
+      else if (platform === "facebook") window.open(`https://www.facebook.com/sharer/sharer.php?u=${encUrl}`, "_blank");
+      else if (platform === "messenger") window.open(`https://www.facebook.com/dialog/send?link=${encUrl}&app_id=291494419107518&redirect_uri=${encUrl}`, "_blank");
+      else if (navigator.share) navigator.share({ title: "MelaApp", text: decodeURIComponent(text), url: link }).catch(() => {});
+      else copyInviteLink();
     }
 
-    // Ads Grid (#1 - #20)
+    // Built-in Ads (#1 - #20)
     const TOTAL_AD_SLOTS = 20;
     const AD_DURATION_SEC = 15;
     const AD_REWARD_ETB = 5;
-    const AD_DIRECT_LINKS = [];
     let adRunning = false;
 
     function renderAdsGrid() {
@@ -1439,19 +1452,9 @@
 
       grid.innerHTML = Array.from({ length: TOTAL_AD_SLOTS }, (_, i) => {
         const num = i + 1;
-        let cls = "ad-slot locked";
-        let icon = "🔒";
-        let label = "ተቆልፏል";
-
-        if (doneSet.has(num)) {
-          cls = "ad-slot done";
-          icon = "✓";
-          label = "ተጠናቋል";
-        } else if (num === nextSlot) {
-          cls = "ad-slot active";
-          icon = "▶️";
-          label = "Ad ይመልከቱ";
-        }
+        let cls = "ad-slot locked", icon = "🔒", label = "ተቆልፏል";
+        if (doneSet.has(num)) { cls = "ad-slot done"; icon = "✓"; label = "ተጠናቋል"; }
+        else if (num === nextSlot) { cls = "ad-slot active"; icon = "▶️"; label = "Ad ይመልከቱ"; }
 
         return `
           <button class="${cls}" type="button" onclick="handleAdSlotClick(${num}, ${num === nextSlot}, ${doneSet.has(num)})">
@@ -1463,15 +1466,9 @@
       }).join("");
     }
 
-    function handleAdSlotClick(slotNum, isActive, isDone) {
-      if (isDone) return showToast(`Ad #${slotNum} ተጠናቋል`);
-      if (!isActive || adRunning) return showToast("ቅደም ተከተሉን ይከተሉ");
-
-      if (AD_DIRECT_LINKS.length > 0) {
-        const link = AD_DIRECT_LINKS[(slotNum - 1) % AD_DIRECT_LINKS.length];
-        if (tg && tg.openLink) tg.openLink(link);
-        else window.open(link, "_blank");
-      }
+    function runCountdownModal(titleText, durationSec, url, isTelegram, onDone) {
+      if (adRunning) return showToast("ሌላ ማስታወቂያ በሂደት ላይ ነው");
+      if (url) openExternalUrl(url, isTelegram);
 
       adRunning = true;
       const modal = document.getElementById("ad-modal");
@@ -1479,15 +1476,16 @@
       const timerEl = document.getElementById("ad-modal-timer");
       const bar = document.getElementById("ad-progress-bar");
 
-      let left = AD_DURATION_SEC;
-      title.textContent = `Ad #${slotNum} በሂደት ላይ ነው`;
+      let left = Math.max(5, Number(durationSec) || 15);
+      const total = left;
+      title.textContent = titleText;
       timerEl.textContent = `${left} s ቀርቷል`;
       bar.style.width = "0%";
       modal.classList.add("show");
 
       const iv = setInterval(() => {
         left -= 1;
-        const pct = Math.round(((AD_DURATION_SEC - left) / AD_DURATION_SEC) * 100);
+        const pct = Math.round(((total - left) / total) * 100);
         bar.style.width = `${pct}%`;
         timerEl.textContent = `${Math.max(0, left)} s ቀርቷል`;
 
@@ -1495,27 +1493,242 @@
           clearInterval(iv);
           modal.classList.remove("show");
           adRunning = false;
-
-          if (!state.completedAdSlots.includes(slotNum)) {
-            state.completedAdSlots.push(slotNum);
-            state.adsWatchedToday = state.completedAdSlots.length;
-            state.balance += AD_REWARD_ETB;
-            state.totalEarned += AD_REWARD_ETB;
-            saveState();
-            showToast(`ሽልማቱ ተጨምሯል! (+${AD_REWARD_ETB} ETB)`);
-          }
+          onDone();
         }
       }, 1000);
     }
 
-    document.getElementById("join-btn").addEventListener("click", openChannel);
+    function handleAdSlotClick(slotNum, isActive, isDone) {
+      if (isDone) return showToast(`Ad #${slotNum} ተጠናቋል`);
+      if (!isActive || adRunning) return showToast("ቅደም ተከተሉን ይከተሉ");
 
+      runCountdownModal(`Ad #${slotNum} በሂደት ላይ ነው`, AD_DURATION_SEC, "", false, () => {
+        if (!state.completedAdSlots.includes(slotNum)) {
+          state.completedAdSlots.push(slotNum);
+          state.adsWatchedToday = state.completedAdSlots.length;
+          state.balance += AD_REWARD_ETB;
+          state.totalEarned += AD_REWARD_ETB;
+          saveState();
+          showToast(`ሽልማቱ ተጨምሯል! (+${AD_REWARD_ETB} ETB)`);
+        }
+      });
+    }
+
+    // Admin CRUD
+    function addCustomAd() {
+      const title = document.getElementById("adm-ad-title").value.trim() || "Promo Ad";
+      const url = document.getElementById("adm-ad-url").value.trim();
+      const duration = Math.max(5, Number(document.getElementById("adm-ad-sec").value) || 15);
+      const reward = Math.max(1, Number(document.getElementById("adm-ad-reward").value) || 10);
+      if (!url) return showToast("የAd ሊንክ ያስገቡ");
+      adminTasks.customAds.push({ id: `ad_${Date.now()}`, title, url, duration, reward });
+      document.getElementById("adm-ad-title").value = "";
+      document.getElementById("adm-ad-url").value = "";
+      saveAdminTasks();
+      showToast("አዲስ Ad ተጨምሯል");
+    }
+
+    function addCustomTgTask() {
+      const title = document.getElementById("adm-tg-title").value.trim() || "Telegram ቻናል";
+      let handle = document.getElementById("adm-tg-handle").value.trim();
+      const reward = Math.max(1, Number(document.getElementById("adm-tg-reward").value) || 100);
+      if (!handle) return showToast("@channel ወይም ሊንክ ያስገቡ");
+      if (handle.startsWith("@")) handle = `https://t.me/${handle.slice(1)}`;
+      adminTasks.customTelegramTasks.push({ id: `tg_${Date.now()}`, title, url: handle, reward });
+      document.getElementById("adm-tg-title").value = "";
+      document.getElementById("adm-tg-handle").value = "";
+      saveAdminTasks();
+      showToast("አዲስ Telegram Task ተጨምሯል");
+    }
+
+    function parseYoutubeInput(raw) {
+      const parts = String(raw || "").split("|");
+      const url = (parts[0] || "").trim();
+      const sec = Math.max(5, Number((parts[1] || "").trim()) || 25);
+      return { url, sec };
+    }
+
+    function addCustomYtTask() {
+      const title = document.getElementById("adm-yt-title").value.trim() || "YouTube ቪዲዮ ተመልከት";
+      const rawInput = document.getElementById("adm-yt-input").value.trim();
+      const reward = Math.max(1, Number(document.getElementById("adm-yt-reward").value) || 50);
+      const parsed = parseYoutubeInput(rawInput);
+      if (!parsed.url) return showToast("የYouTube ሊንክ ያስገቡ");
+      adminTasks.customYoutubeTasks.push({ id: `yt_${Date.now()}`, title, url: parsed.url, duration: parsed.sec, reward });
+      document.getElementById("adm-yt-title").value = "";
+      document.getElementById("adm-yt-input").value = "";
+      saveAdminTasks();
+      showToast("አዲስ YouTube Task ተጨምሯል");
+    }
+
+    function deleteAdminItem(type, id) {
+      if (type === "ad") adminTasks.customAds = adminTasks.customAds.filter((x) => x.id !== id);
+      if (type === "tg") adminTasks.customTelegramTasks = adminTasks.customTelegramTasks.filter((x) => x.id !== id);
+      if (type === "yt") adminTasks.customYoutubeTasks = adminTasks.customYoutubeTasks.filter((x) => x.id !== id);
+      saveAdminTasks();
+      showToast("ተሰርዟል");
+    }
+
+    function renderAdminLists() {
+      document.getElementById("adm-ads-list").innerHTML = adminTasks.customAds.map((x) => `
+        <div class="admin-row-item">
+          <div><b>${x.title}</b> · ${x.duration}s · +${x.reward} ETB</div>
+          <button class="btn-danger" type="button" onclick="deleteAdminItem('ad','${x.id}')">Delete</button>
+        </div>
+      `).join("") || `<div class="task-note">ምንም custom Ad የለም።</div>`;
+
+      document.getElementById("adm-tg-list").innerHTML = adminTasks.customTelegramTasks.map((x) => `
+        <div class="admin-row-item">
+          <div><b>${x.title}</b> · +${x.reward} ETB</div>
+          <button class="btn-danger" type="button" onclick="deleteAdminItem('tg','${x.id}')">Delete</button>
+        </div>
+      `).join("") || `<div class="task-note">ምንም custom Telegram Task የለም።</div>`;
+
+      document.getElementById("adm-yt-list").innerHTML = adminTasks.customYoutubeTasks.map((x) => `
+        <div class="admin-row-item">
+          <div><b>${x.title}</b> · ${x.duration}s · +${x.reward} ETB</div>
+          <button class="btn-danger" type="button" onclick="deleteAdminItem('yt','${x.id}')">Delete</button>
+        </div>
+      `).join("") || `<div class="task-note">ምንም custom YouTube Task የለም።</div>`;
+    }
+
+    // Custom Ads Render
+    function renderCustomAds() {
+      const box = document.getElementById("custom-ads-list");
+      if (!box) return;
+      box.innerHTML = adminTasks.customAds.map((ad) => {
+        const done = state.completedCustomAds.includes(ad.id);
+        return `
+          <div class="panel-card">
+            <h3 class="task-title">${ad.title}</h3>
+            <div class="task-reward">+${ad.reward} ETB · ${ad.duration}s</div>
+            <button class="btn ${done ? "btn-claim" : "btn-join"}" style="width:100%;" type="button" ${done ? "disabled" : ""} onclick="startCustomAd('${ad.id}')">
+              ${done ? "ተጠናቋል ✓" : "Ad ይመልከቱ ↗"}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function startCustomAd(id) {
+      const ad = adminTasks.customAds.find((x) => x.id === id);
+      if (!ad || state.completedCustomAds.includes(id)) return;
+      runCountdownModal(ad.title, ad.duration, ad.url, false, () => {
+        state.completedCustomAds.push(id);
+        state.balance += ad.reward;
+        state.totalEarned += ad.reward;
+        saveState();
+        showToast(`+${ad.reward} ETB ተጨምሯል!`);
+      });
+    }
+
+    // Custom Telegram Tasks Render (Open -> Claim -> Claimed)
+    function renderCustomTgTasks() {
+      const box = document.getElementById("custom-tg-tasks-list");
+      if (!box) return;
+      box.innerHTML = adminTasks.customTelegramTasks.map((t) => {
+        const p = state.tgTaskProgress[t.id] || { opened: false, claimed: false };
+        const claimText = p.claimed ? "ተቀብለዋል ✓" : "ተቀበል";
+        const claimCls = p.claimed ? "btn btn-claim" : (p.opened ? "btn btn-claim ready" : "btn btn-claim");
+        return `
+          <div class="panel-card">
+            <h3 class="task-title">${t.title}</h3>
+            <div class="task-reward">+${t.reward} ETB · Telegram ቻናል</div>
+            <div class="task-actions">
+              <button class="btn btn-join" type="button" onclick="openCustomTg('${t.id}')">ቻናል ክፈት ↗</button>
+              <button class="${claimCls}" type="button" ${p.claimed ? "disabled" : ""} onclick="claimCustomTg('${t.id}')">${claimText}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openCustomTg(id) {
+      const t = adminTasks.customTelegramTasks.find((x) => x.id === id);
+      if (!t) return;
+      openExternalUrl(t.url, true);
+      state.tgTaskProgress[id] = Object.assign({ opened: false, claimed: false }, state.tgTaskProgress[id], { opened: true });
+      saveState();
+    }
+
+    function claimCustomTg(id) {
+      const t = adminTasks.customTelegramTasks.find((x) => x.id === id);
+      const p = state.tgTaskProgress[id] || { opened: false, claimed: false };
+      if (!t || p.claimed) return;
+      if (!p.opened) return showToast("መጀመሪያ ቻናሉን ይቀላቀሉ");
+      state.tgTaskProgress[id] = Object.assign({}, p, { claimed: true });
+      state.balance += t.reward;
+      state.totalEarned += t.reward;
+      saveState();
+      showToast(`+${t.reward} ETB ተጨምሯል!`);
+    }
+
+    // Custom YouTube Tasks Render (Watch countdown -> Claim unlocks)
+    const activeYtIntervals = {};
+
+    function renderCustomYtTasks() {
+      const box = document.getElementById("custom-yt-tasks-list");
+      if (!box) return;
+      box.innerHTML = adminTasks.customYoutubeTasks.map((t) => {
+        const p = state.ytTaskProgress[t.id] || { watching: false, watched: false, claimed: false, left: t.duration };
+        const canClaim = p.watched && !p.claimed;
+        const claimLabel = p.claimed ? "ተቀብለዋል ✓" : (p.watched ? "Claim" : `${p.left}s ይጠብቁ`);
+        return `
+          <div class="panel-card">
+            <h3 class="task-title">${t.title}</h3>
+            <div class="yt-timer-pill">⏱ ${t.duration}s Watch Required · +${t.reward} ETB</div>
+            <div class="task-actions">
+              <button class="btn btn-join" type="button" onclick="openCustomYt('${t.id}')">ቪዲዮ ክፈት ↗</button>
+              <button class="btn ${canClaim ? "btn-claim ready" : "btn-claim"}" type="button" ${canClaim ? "" : "disabled"} onclick="claimCustomYt('${t.id}')">${claimLabel}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openCustomYt(id) {
+      const t = adminTasks.customYoutubeTasks.find((x) => x.id === id);
+      if (!t) return;
+      openExternalUrl(t.url, false);
+
+      const cur = state.ytTaskProgress[id] || { watching: false, watched: false, claimed: false, left: t.duration };
+      if (cur.watched || cur.claimed || activeYtIntervals[id]) return;
+
+      cur.watching = true;
+      cur.left = t.duration;
+      state.ytTaskProgress[id] = cur;
+      saveState();
+
+      activeYtIntervals[id] = setInterval(() => {
+        const item = state.ytTaskProgress[id];
+        if (!item) return clearInterval(activeYtIntervals[id]);
+        item.left = Math.max(0, item.left - 1);
+        if (item.left === 0) {
+          item.watching = false;
+          item.watched = true;
+          clearInterval(activeYtIntervals[id]);
+          delete activeYtIntervals[id];
+          showToast("ቪዲዮው ተጠናቋል! Claim ይችላሉ");
+        }
+        saveState();
+      }, 1000);
+    }
+
+    function claimCustomYt(id) {
+      const t = adminTasks.customYoutubeTasks.find((x) => x.id === id);
+      const p = state.ytTaskProgress[id];
+      if (!t || !p || !p.watched || p.claimed) return;
+      p.claimed = true;
+      state.balance += t.reward;
+      state.totalEarned += t.reward;
+      saveState();
+      showToast(`+${t.reward} ETB ተጨምሯል!`);
+    }
+
+    document.getElementById("join-btn").addEventListener("click", openChannel);
     document.getElementById("claim-btn").addEventListener("click", () => {
       if (state.claimedChannel) return;
-      if (!state.joinedChannel) {
-        showToast("መጀመሪያ @Melaapp1 ቻናል ይቀላቀሉ");
-        return;
-      }
+      if (!state.joinedChannel) return showToast("መጀመሪያ @Melaapp1 ቻናል ይቀላቀሉ");
       state.claimedChannel = true;
       state.balance += 100;
       state.totalEarned += 100;
@@ -1523,13 +1736,11 @@
       showToast("+100 ETB ተጨምሯል!");
     });
 
-    // Bottom Navigation
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const tab = btn.dataset.tab;
         document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-
         document.getElementById("tab-home").style.display = tab === "home" ? "block" : "none";
         document.querySelectorAll(".tab-panel").forEach((panel) => {
           panel.classList.toggle("active", panel.id === `tab-${tab}`);
@@ -1548,125 +1759,54 @@
       showToast("የመውጫ ጥያቄ ተልኳል");
     }
 
-    // Community Reviews (100 total, shows 10 initially, +20 per click, then "ያነሱ አስተያየቶችን አሳይ")
-    const REVIEW_FIRST_NAMES = [
-      "Rahel", "Natnael", "Henok", "Michael", "Kidus", "Yohannes", "Meron",
-      "Mekdes", "Saron", "Bereket", "Samuel", "Eyerusalem", "Selamawit", "Hana",
-      "Daniel", "Marta", "Birtukan", "Bethlehem", "Abebe", "Eden", "Ruth",
-      "Dawit", "Fitsum", "Tigist", "Nahom", "Tsion", "Yonas", "Biniyam", "Hiwot"
-    ];
-    const REVIEW_LAST_NAMES = [
-      "Alemayehu", "Demissie", "Desta", "Gebre", "Alemu", "Getachew", "Bekele",
-      "Tadesse", "Worku", "Assefa", "Mekonnen", "Abate", "Tesfaye", "Girma",
-      "Haile", "Kebede", "Wolde", "Kassa", "Negash", "Tefera"
-    ];
-    const REVIEW_METHODS = [
-      "CBE Birr", "Telebirr", "Awash Bank", "M-Pesa Ethiopia",
-      "Bank of Abyssinia", "Dashen Bank", "Amole", "HelloCash"
-    ];
-    const REVIEW_TIMES = [
-      "12 min ago", "28 min ago", "1h ago", "2h ago", "4h ago",
-      "6h ago", "8h ago", "11h ago", "yesterday", "2 days ago"
-    ];
-    const REVIEW_TEMPLATES = [
-      (amt, m) => `${amt.toLocaleString()} ETB በ${m} በፍጥነት ደርሷል። 🎉`,
-      (amt, m) => `${amt.toLocaleString()} ETB በ${m} ተቀብያለሁ። እመሰግናለሁ MelaApp!`,
-      (amt, m) => `${amt.toLocaleString()} ETB ወደ ${m} ተላልፏል። ✅`,
-      (amt, m) => `ከads እና referral ስራዎች ${amt.toLocaleString()} ETB አግኝቻለሁ።`,
-      (amt, m) => `ጓደኞቼን ጋብዤ ${amt.toLocaleString()} ETB ወጪ ተቀብያለሁ።`,
-      (amt, m) => `በ${m} ${amt.toLocaleString()} ETB ያለምንም ችግር ደርሶኛል።`
-    ];
-
+    // Community Reviews (100 total, 10 initially, +20 per click)
+    const REVIEW_FIRST_NAMES = ["Rahel", "Natnael", "Henok", "Michael", "Kidus", "Yohannes", "Meron", "Mekdes", "Saron", "Bereket", "Samuel", "Hana", "Daniel", "Marta"];
+    const REVIEW_LAST_NAMES = ["Alemayehu", "Demissie", "Desta", "Gebre", "Alemu", "Getachew", "Bekele", "Tadesse", "Worku", "Assefa", "Tesfaye", "Girma"];
+    const REVIEW_METHODS = ["CBE Birr", "Telebirr", "Awash Bank", "M-Pesa Ethiopia", "Dashen Bank"];
+    const REVIEW_TIMES = ["12 min ago", "28 min ago", "1h ago", "2h ago", "4h ago", "6h ago", "8h ago", "11h ago", "yesterday", "2 days ago"];
     const ALL_REVIEWS = Array.from({ length: 100 }, (_, i) => {
       const fn = REVIEW_FIRST_NAMES[Math.floor(seeded(i * 19 + 3) * REVIEW_FIRST_NAMES.length)];
       const ln = REVIEW_LAST_NAMES[Math.floor(seeded(i * 23 + 7) * REVIEW_LAST_NAMES.length)];
       const method = REVIEW_METHODS[Math.floor(seeded(i * 31 + 11) * REVIEW_METHODS.length)];
       const amount = (20 + Math.floor(seeded(i * 37 + 13) * 60)) * 100;
-      const time = REVIEW_TIMES[i % REVIEW_TIMES.length];
-      const text = REVIEW_TEMPLATES[i % REVIEW_TEMPLATES.length](amount, method);
-      return { name: `${fn} ${ln}`, time, text };
+      return { name: `${fn} ${ln}`, time: REVIEW_TIMES[i % REVIEW_TIMES.length], text: `${amount.toLocaleString()} ETB በ${method} በፍጥነት ደርሷል። 🎉` };
     });
-
     let visibleReviewsCount = 10;
 
     function renderCommunityReviews() {
       const box = document.getElementById("community-reviews-list");
       const btn = document.getElementById("load-more-reviews-btn");
       if (!box || !btn) return;
-
       const list = ALL_REVIEWS.slice(0, visibleReviewsCount);
       box.innerHTML = list.map((r) => {
         const initials = r.name.split(" ").map((p) => p[0]).join("").slice(0, 2).toUpperCase();
-        return `
-          <div class="review-card">
-            <div class="review-top">
-              <div class="review-user">
-                <div class="review-avatar">${initials}</div>
-                <div>
-                  <div style="font-size:13px; font-weight:700;">${r.name}</div>
-                  <div class="review-stars">★★★★★</div>
-                </div>
-              </div>
-              <div class="review-time">${r.time}</div>
-            </div>
-            <div class="review-text">${r.text}</div>
-          </div>
-        `;
+        return `<div class="review-card"><div class="review-top"><div class="review-user"><div class="review-avatar">${initials}</div><div><div style="font-size:13px;font-weight:700;">${r.name}</div><div class="review-stars">★★★★★</div></div></div><div class="review-time">${r.time}</div></div><div class="review-text">${r.text}</div></div>`;
       }).join("");
-
-      const remaining = ALL_REVIEWS.length - visibleReviewsCount;
-      btn.textContent = remaining > 0
-        ? `ተጨማሪ አስተያየቶችን አሳይ (${remaining} ቀርቷል)`
-        : "ያነሱ አስተያየቶችን አሳይ";
+      const rem = ALL_REVIEWS.length - visibleReviewsCount;
+      btn.textContent = rem > 0 ? `ተጨማሪ አስተያየቶችን አሳይ (${rem} ቀርቷል)` : "ያነሱ አስተያየቶችን አሳይ";
     }
 
     function toggleMoreReviews() {
-      visibleReviewsCount = visibleReviewsCount < ALL_REVIEWS.length
-        ? Math.min(ALL_REVIEWS.length, visibleReviewsCount + 20)
-        : 10;
+      visibleReviewsCount = visibleReviewsCount < ALL_REVIEWS.length ? Math.min(ALL_REVIEWS.length, visibleReviewsCount + 20) : 10;
       renderCommunityReviews();
     }
 
     // Dynamic Live Withdrawals (2,000 - 5,000 ETB)
-    const LIVE_FIRST_NAMES = [
-      "Yohannes", "Hana", "Natnael", "Fitsum", "Bruk", "Abel", "Surafel",
-      "Selamawit", "Dawit", "Bethelhem", "Bereket", "Meron", "Tigist", "Samuel",
-      "Rahel", "Eyob", "Hiwot", "Biniyam", "Kidist", "Nahom", "Tsion", "Yonas"
-    ];
-    const LIVE_LAST_NAMES = [
-      "Getachew", "Tesfaye", "Demissie", "Tadesse", "Haile", "Kebede",
-      "Bekele", "Alemu", "Girma", "Mekonnen", "Abebe", "Desta", "Wolde"
-    ];
+    const LIVE_FIRST_NAMES = ["Yohannes", "Hana", "Natnael", "Fitsum", "Bruk", "Abel", "Selamawit", "Dawit", "Bethelhem", "Bereket", "Meron", "Tigist","Samuel",
+      "Rahel", "Eyob", "Hiwot", "Biniyam", "Kidist", "Nahom", "Tsion", "Yonas"];
+    const LIVE_LAST_NAMES = ["Getachew", "Tesfaye", "Demissie", "Tadesse", "Haile", "Kebede", "Bekele", "Alemu", "Girma", "Mekonnen", "Abebe", "Desta", "Wolde"];
     const LIVE_METHODS = ["CBE Birr", "M-Pesa Ethiopia", "Awash Bank", "Telebirr"];
     let liveTick = 0;
 
     function buildLiveRows(count = 4, offset = 0) {
       const bucket = Math.floor(Date.now() / 15000) + offset;
-      const used = new Set();
-      const rows = [];
-
-      for (let i = 0; i < count; i++) {
-        const r1 = seeded(bucket * 29 + i * 7 + 1);
-        const r2 = seeded(bucket * 37 + i * 11 + 2);
-        const r3 = seeded(bucket * 41 + i * 13 + 3);
-        const r4 = seeded(bucket * 43 + i * 17 + 4);
-
-        let name = "";
-        let guard = 0;
-        do {
-          const fn = LIVE_FIRST_NAMES[Math.floor(r1 * LIVE_FIRST_NAMES.length + guard) % LIVE_FIRST_NAMES.length];
-          const ln = LIVE_LAST_NAMES[Math.floor(r2 * LIVE_LAST_NAMES.length + guard * 3) % LIVE_LAST_NAMES.length];
-          name = `${fn} ${ln}`;
-          guard++;
-        } while (used.has(name) && guard < 20);
-        used.add(name);
-
-        const method = LIVE_METHODS[Math.floor(r3 * LIVE_METHODS.length)];
-        const amount = (20 + Math.floor(r4 * 31)) * 100;
-        const mins = Math.max(1, i * 2 + Math.floor(r1 * 3) + 1);
-        rows.push({ name, method, amount, mins });
-      }
-      return rows;
+      return Array.from({ length: count }, (_, i) => {
+        const fn = LIVE_FIRST_NAMES[Math.floor(seeded(bucket * 29 + i * 7 + 1) * LIVE_FIRST_NAMES.length)];
+        const ln = LIVE_LAST_NAMES[Math.floor(seeded(bucket * 37 + i * 11 + 2) * LIVE_LAST_NAMES.length)];
+        const method = LIVE_METHODS[Math.floor(seeded(bucket * 41 + i * 13 + 3) * LIVE_METHODS.length)];
+        const amount = (20 + Math.floor(seeded(bucket * 43 + i * 17 + 4) * 31)) * 100;
+        return { name: `${fn} ${ln}`, method, amount, mins: i * 2 + 1 };
+      });
     }
 
     function paintLiveFeed(rows) {
@@ -1675,10 +1815,7 @@
       el.innerHTML = rows.map((r) => `
         <div class="live-item">
           <div class="live-avatar">👛</div>
-          <div class="live-meta">
-            <div class="live-name">${r.name}</div>
-            <div class="live-sub">በ ${r.method} · ወጪ አድርጓል · ${r.mins} ደቂቃ በፊት</div>
-          </div>
+          <div class="live-meta"><div class="live-name">${r.name}</div><div class="live-sub">በ ${r.method} · ወጪ አድርጓል · ${r.mins} ደቂቃ በፊት</div></div>
           <div class="live-amount">${r.amount.toLocaleString()} ETB</div>
         </div>
       `).join("");
@@ -1699,7 +1836,6 @@
       document.getElementById("earn-panel-task").classList.toggle("active", !isAds);
     }
 
-    // Top Leaderboard Podium + Masked List
     const TOP_USERS = [
       { name: "Yohannes G.", handle: "@yoh_mela", amount: 4950 },
       { name: "Hana T.", handle: "@hana_et", amount: 4600 },
@@ -1710,7 +1846,7 @@
       { name: "Bethelhem A.", handle: "@beth_9", amount: 3150 },
       { name: "Bereket G.", handle: "@bere_k", amount: 2950 },
       { name: "Meron H.", handle: "@mero_n", amount: 2800 },
-      { name: "Abel M.", handle: "@abel_t", amount: 2650 },
+      { name: "Abel M.", handle: "@abel_t", amount: 2650 }
       { name: "Tigist W.", handle: "@tigi_e", amount: 2500 },
       { name: "Samuel A.", handle: "@sam_et", amount: 2400 },
       { name: "Rahel D.", handle: "@rahe_l", amount: 2300 },
@@ -1729,15 +1865,13 @@
       const podiumEl = document.getElementById("top-podium");
       const listEl = document.getElementById("top-leaderboard-list");
       if (!podiumEl || !listEl) return;
-
       const top3 = TOP_USERS.slice(0, 3);
-      const podiumOrder = [
+      const order = [
         { user: top3[1], rank: 2, icon: "🥈" },
         { user: top3[0], rank: 1, icon: "👑" },
         { user: top3[2], rank: 3, icon: "🥉" }
       ];
-
-      podiumEl.innerHTML = podiumOrder.map(({ user, rank, icon }) => `
+      podiumEl.innerHTML = order.map(({ user, rank, icon }) => `
         <div class="podium-col rank-${rank}">
           <div class="podium-crown">${icon}</div>
           <div class="podium-avatar">${user.name.slice(0, 1)}</div>
@@ -1746,18 +1880,10 @@
           <div class="podium-base">#${rank}</div>
         </div>
       `).join("");
-
-      listEl.innerHTML = TOP_USERS.map((user, idx) => `
+      listEl.innerHTML = TOP_USERS.map((u, idx) => `
         <div class="leader-row">
-          <div class="leader-left">
-            <div class="leader-rank">${idx + 1}</div>
-            <div class="leader-avatar">${user.name.slice(0, 1)}</div>
-            <div style="min-width:0;">
-              <div class="leader-name">${maskText(user.name, 3)}</div>
-              <div class="leader-handle">${maskText(user.handle, 3)}</div>
-            </div>
-          </div>
-          <div class="leader-amount">${user.amount.toLocaleString()} ETB</div>
+          <div class="leader-left"><div class="leader-rank">${idx + 1}</div><div class="leader-avatar">${u.name.slice(0, 1)}</div><div style="min-width:0;"><div class="leader-name">${maskText(u.name, 3)}</div><div class="leader-handle">${maskText(u.handle, 3)}</div></div></div>
+          <div class="leader-amount">${u.amount.toLocaleString()} ETB</div>
         </div>
       `).join("");
     }
@@ -1767,6 +1893,9 @@
     renderBalance();
     renderTaskButtons();
     renderAdsGrid();
+    renderCustomAds();
+    renderCustomTgTasks();
+    renderCustomYtTasks();
     renderInviteStats();
     renderCommunityReviews();
     renderTopLeaderboard();
