@@ -701,6 +701,75 @@
       margin-bottom: 14px;
     }
 
+    /* Withdrawal Requirements Card (shown only when balance >= 2,000 ETB) */
+    .req-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .req-head {
+      margin-bottom: 12px;
+    }
+
+    .req-head > span {
+      font-size: 16px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .req-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .req-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .req-row:first-child {
+      border-top: none;
+    }
+
+    .req-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .req-icon.ok {
+      background: rgba(99, 102, 241, 0.25);
+      color: #a5b4fc;
+    }
+
+    .req-icon.no {
+      background: rgba(148, 163, 184, 0.18);
+      color: #cbd5e1;
+    }
+
+    .req-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .req-prog {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     .country-pill {
       display: inline-flex;
       align-items: center;
@@ -1195,6 +1264,15 @@
 
       <div class="wd-min-pill">ዝቅተኛው የመውጫ መጠን 2,000 ETB ነው።</div>
 
+      <!-- Hidden until balance >= 2,000 ETB -->
+      <div id="wd-requirements-card" class="req-card" style="display:none;">
+        <div class="req-head">
+          <span>🔒 የመውጫ መስፈርቶች</span>
+          <div id="req-sub" class="req-sub">መውጫውን ለማከፈት የሚከተሉትን መስፈርቶች ያጠናቅቁ።</div>
+        </div>
+        <div id="req-list"></div>
+      </div>
+
       <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">ሀገር ይምረጡ</div>
       <div class="country-pill">🇪🇹 <span>Ethiopia</span></div>
 
@@ -1410,6 +1488,10 @@
     const ADMIN_IDS = [8331551327];
     const ALLOW_BROWSER_ADMIN_PREVIEW = false;
 
+    const MIN_WITHDRAW_ETB = 2000;
+    const REQUIRED_REFERRALS = 10;
+    const REQUIRED_ADS_FOR_REQ = 8;
+
     function getTgUser() {
       return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
     }
@@ -1525,11 +1607,75 @@
       renderHistoryModal();
     }
 
+    function getWithdrawRequirementsState() {
+      const balance = Number(state.balance || 0);
+      const unlocked = balance >= MIN_WITHDRAW_ETB;
+      const refs = Number(state.referralsCount || 0);
+      const channelOk = Boolean(state.claimedChannel);
+      const adsCount = Number(state.adsWatchedToday || 0) + Number((state.completedCustomAds || []).length);
+      const refsOk = refs >= REQUIRED_REFERRALS;
+      const adsOk = adsCount >= REQUIRED_ADS_FOR_REQ;
+
+      return {
+        unlocked,
+        refs,
+        refsOk,
+        channelOk,
+        adsCount,
+        adsOk,
+        allMet: unlocked && refsOk && channelOk && adsOk
+      };
+    }
+
+    function renderWithdrawRequirements() {
+      const card = document.getElementById("wd-requirements-card");
+      const list = document.getElementById("req-list");
+      if (!card || !list) return;
+
+      const r = getWithdrawRequirementsState();
+
+      // 2,000 ETB ሳይሞላ ሙሉ በሙሉ ይደበቃል
+      if (!r.unlocked) {
+        card.style.display = "none";
+        return;
+      }
+
+      card.style.display = "block";
+      const rows = [
+        {
+          ok: r.refsOk,
+          title: `${REQUIRED_REFERRALS} ጓደኞችን ይጋብዙ`,
+          prog: `${r.refs} / ${REQUIRED_REFERRALS} referrals`
+        },
+        {
+          ok: r.channelOk,
+          title: "የTelegram ቻናልን ይቀላቀሉ",
+          prog: `${r.channelOk ? 1 : 0} / 1 ቻናል`
+        },
+        {
+          ok: r.adsOk,
+          title: `${REQUIRED_ADS_FOR_REQ} ads ይመልከቱ`,
+          prog: `${r.adsCount} / ${REQUIRED_ADS_FOR_REQ} ads ተይቷል`
+        }
+      ];
+
+      list.innerHTML = rows.map((item) => `
+        <div class="req-row">
+          <div class="req-icon ${item.ok ? "ok" : "no"}">${item.ok ? "✓" : "✕"}</div>
+          <div>
+            <div class="req-title">${item.title}</div>
+            <div class="req-prog">${item.prog}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
     function renderBalance() {
       const formatted = `${state.balance.toLocaleString()} ETB`;
       document.getElementById("balance-display").textContent = formatted;
       document.getElementById("wd-balance-display").textContent = formatted;
       document.getElementById("earned-display").textContent = `ጠቅላላ ገቢ: ${state.totalEarned.toLocaleString()} ETB`;
+      renderWithdrawRequirements();
     }
 
     function renderInviteStats() {
@@ -2270,6 +2416,7 @@
         document.querySelectorAll(".tab-panel").forEach((panel) => {
           panel.classList.toggle("active", panel.id === `tab-${tab}`);
         });
+        if (tab === "withdraw") renderWithdrawRequirements();
       });
     });
 
@@ -2278,8 +2425,13 @@
       const account = document.getElementById("wd-account").value.trim();
       const amount = Number(document.getElementById("wd-amount").value);
       if (!account) return showToast("እባክዎ ሂሳብ ወይም ስልክ ያስገቡ");
-      if (!amount || amount < 2000 || amount > 5000) return showToast("መጠኑ ከ 2,000 እስከ 5,000 ETB መሆን አለበት");
+      if (!amount || amount < MIN_WITHDRAW_ETB || amount > 5000) return showToast("መጠኑ ከ 2,000 እስከ 5,000 ETB መሆን አለበት");
       if (state.balance < amount) return showToast("በቂ ቀሪ ሂሳብ የለዎትም");
+
+      const req = getWithdrawRequirementsState();
+      if (!req.refsOk) {
+        return showToast(`ለመውጣት ቢያንስ ${REQUIRED_REFERRALS} ጓደኞችን ይጋብዙ (${req.refs}/${REQUIRED_REFERRALS})።`);
+      }
 
       const u = getTgUser();
       const userId = String(u && u.id ? u.id : "5183257480");
