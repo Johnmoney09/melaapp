@@ -7,17 +7,20 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-1: #0b1020;
-      --card: rgba(30, 36, 66, 0.88);
-      --card-soft: rgba(43, 50, 88, 0.68);
-      --border: rgba(255, 255, 255, 0.09);
+      --bg-1: #160c2e;
+      --bg-2: #2b1654;
+      --bg-3: #0b0717;
+      --card: rgba(41, 24, 79, 0.88);
+      --card-soft: rgba(61, 37, 112, 0.72);
+      --border: rgba(233, 213, 255, 0.14);
       --text: #f8fafc;
-      --muted: #b6c0d8;
-      --purple-1: #6d5dfc;
-      --purple-2: #8f47f8;
+      --muted: #d2c5eb;
+      --purple-1: #6d28d9;
+      --purple-2: #9333ea;
+      --gold: #facc15;
       --cyan: #16a3f4;
       --green: #22c55e;
-      --pink-bg: rgba(236, 72, 153, 0.18);
+      --pink-bg: rgba(236, 72, 153, 0.2);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -25,7 +28,7 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Noto Sans Ethiopic", Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1b2247 0%, var(--bg-1) 55%, #070a14 100%);
+      background: radial-gradient(circle at top, var(--bg-2) 0%, var(--bg-1) 52%, var(--bg-3) 100%);
       color: var(--text);
       min-height: 100vh;
       padding-bottom: 88px;
@@ -40,15 +43,15 @@
     .brand-greeting { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .more-btn { width: 38px; height: 38px; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 12px; font-size: 20px; font-weight: 800; display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
 
-    .more-menu { position: absolute; top: 48px; right: 0; width: 225px; background: #171d38; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; padding: 6px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55); display: none; z-index: 45; }
+    .more-menu { position: absolute; top: 48px; right: 0; width: 225px; background: #221342; border: 1px solid var(--border); border-radius: 14px; padding: 6px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6); display: none; z-index: 45; }
     .more-menu.open { display: block; }
     .menu-item { width: 100%; background: transparent; border: none; color: var(--text); padding: 11px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer; }
     .menu-item:hover { background: rgba(255, 255, 255, 0.08); }
     .menu-item.danger { color: #fca5a5; }
 
-    .terms-modal { position: fixed; inset: 0; background: #0b1020; z-index: 75; display: none; flex-direction: column; max-width: 460px; margin: 0 auto; }
+    .terms-modal { position: fixed; inset: 0; background: radial-gradient(circle at top, var(--bg-2) 0%, var(--bg-1) 55%, var(--bg-3) 100%); z-index: 75; display: none; flex-direction: column; max-width: 460px; margin: 0 auto; }
     .terms-modal.open { display: flex; }
-    .terms-topbar { display: flex; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid var(--border); background: rgba(18, 22, 44, 0.96); }
+    .terms-topbar { display: flex; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid var(--border); background: rgba(25, 13, 52, 0.96); }
     .back-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 18px; cursor: pointer; }
     .terms-title { font-size: 17px; font-weight: 800; }
     .terms-body { flex: 1; overflow-y: auto; padding: 14px; padding-bottom: 36px; }
@@ -65,10 +68,10 @@
     .status-approved { background: rgba(34, 197, 94, 0.2); color: #86efac; }
     .status-rejected { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
 
-    .balance-card { background: linear-gradient(135deg, var(--purple-1), var(--purple-2)); border-radius: 22px; padding: 24px 18px; text-align: center; box-shadow: 0 14px 32px rgba(109, 93, 252, 0.35); }
+    .balance-card { background: linear-gradient(135deg, #5b21b6, #9333ea); border: 1px solid rgba(250, 204, 21, 0.25); border-radius: 22px; padding: 24px 18px; text-align: center; box-shadow: 0 14px 32px rgba(88, 28, 135, 0.48); }
     .balance-label { font-size: 13px; opacity: 0.92; margin-bottom: 8px; }
     .balance-amount { font-size: 40px; font-weight: 800; letter-spacing: 0.5px; line-height: 1.1; }
-    .balance-sub { margin-top: 10px; font-size: 13px; opacity: 0.9; }
+    .balance-sub { margin-top: 10px; font-size: 13px; opacity: 0.92; }
 
     .section-title { margin: 20px 2px 10px; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
 
@@ -79,13 +82,13 @@
 
     .btn { border: none; border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 700; color: #fff; cursor: pointer; transition: transform 0.12s ease, opacity 0.15s ease; }
     .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.52; cursor: not-allowed; }
     .btn-join { background: var(--cyan); }
-    .btn-claim { background: #47368e; }
+    .btn-claim { background: #4c1d95; }
     .btn-claim.ready { background: var(--green); }
     .task-note { margin-top: 12px; font-size: 12px; color: var(--muted); }
 
-    .task-row-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .task-row-card { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
     .task-row-card:last-child { margin-bottom: 0; }
     .task-row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .task-row-title { font-size: 14px; font-weight: 800; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
@@ -101,8 +104,7 @@
     @keyframes livePulse { 0% { opacity: 0.85; transform: scale(0.75); } 100% { opacity: 0; transform: scale(1.9); } }
 
     .live-list { display: flex; flex-direction: column; gap: 10px; }
-    .live-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--border); transition: opacity 0.25s ease, transform 0.25s ease; }
-    .live-item.updating { opacity: 0.45; transform: translateY(3px); }
+    .live-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--border); }
     .live-avatar { width: 40px; height: 40px; border-radius: 12px; background: var(--pink-bg); display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
     .live-meta { flex: 1; min-width: 0; }
     .live-name { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -114,13 +116,12 @@
     .panel-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
     .input, .select { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-soft); color: var(--text); font-size: 14px; margin-bottom: 10px; }
 
-    /* Derash Parallel 2 Rounds */
     .derash-parallel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    .round-box { background: rgba(15, 21, 44, 0.72); border: 1px solid var(--border); border-radius: 14px; padding: 10px; }
+    .round-box { background: rgba(20, 10, 46, 0.78); border: 1px solid var(--border); border-radius: 14px; padding: 10px; }
     .round-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; margin-bottom: 8px; }
     .derash-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
     .num-card {
-      background: linear-gradient(135deg, rgba(109, 93, 252, 0.35), rgba(22, 163, 244, 0.25));
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.42), rgba(22, 163, 244, 0.25));
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 9px;
       padding: 9px 2px;
@@ -135,34 +136,32 @@
     .num-card.taken { filter: blur(2px); opacity: 0.38; cursor: not-allowed; background: rgba(148, 163, 184, 0.2); }
 
     .taken-list-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 7px 9px; border-radius: 10px; background: var(--card-soft); border: 1px solid var(--border); font-size: 11px; margin-bottom: 6px; }
+    .pay-info-box { background: rgba(17, 9, 38, 0.85); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 12px; margin-bottom: 10px; line-height: 1.55; }
 
-    .pay-info-box { background: rgba(13, 19, 40, 0.85); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 12px; margin-bottom: 10px; line-height: 1.55; }
-
-    /* Spin Wheel */
     .wheel-wrap { position: relative; width: 260px; height: 260px; margin: 12px auto 14px; display: grid; place-items: center; }
-    .wheel-pointer { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 24px solid #facc15; z-index: 5; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)); }
-    #derash-wheel { width: 260px; height: 260px; border-radius: 50%; border: 4px solid rgba(255,255,255,0.28); transition: transform 4.2s cubic-bezier(0.14, 0.86, 0.22, 1); }
+    .wheel-pointer { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 24px solid var(--gold); z-index: 5; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)); }
+    #derash-wheel { width: 260px; height: 260px; border-radius: 50%; border: 4px solid rgba(250, 204, 21, 0.38); transition: transform 4.2s cubic-bezier(0.14, 0.86, 0.22, 1); }
 
     .spin-meta-row { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 12px; }
     .spin-pill { flex: 1; background: var(--card-soft); border: 1px solid var(--border); border-radius: 10px; padding: 8px; font-weight: 700; }
 
     .invite-hero-title { font-size: 24px; font-weight: 800; margin: 4px 0 6px; }
     .invite-hero-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-    .invite-reward-card { background: linear-gradient(135deg, var(--purple-1), var(--purple-2)); border-radius: 20px; padding: 20px 18px; margin-bottom: 14px; box-shadow: 0 12px 28px rgba(109, 93, 252, 0.32); }
+    .invite-reward-card { background: linear-gradient(135deg, #5b21b6, #9333ea); border-radius: 20px; padding: 20px 18px; margin-bottom: 14px; box-shadow: 0 12px 28px rgba(88, 28, 135, 0.42); }
     .invite-reward-label { font-size: 12px; opacity: 0.9; margin-bottom: 6px; }
     .invite-reward-val { font-size: 32px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
-    .invite-link-box { background: rgba(11, 16, 32, 0.72); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 12px; color: #cbd5e1; word-break: break-all; margin: 8px 0 14px; }
+    .invite-link-box { background: rgba(17, 9, 38, 0.78); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 12px; color: #e9d5ff; word-break: break-all; margin: 8px 0 14px; }
     .share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .share-btn { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 12px 10px; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+    .share-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 12px 10px; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
     .share-btn.primary { background: linear-gradient(135deg, var(--purple-1), var(--purple-2)); border: none; }
     .invite-stats-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .invite-stat-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(109, 93, 252, 0.25); display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
+    .invite-stat-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(147, 51, 234, 0.3); display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
 
     .wd-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .wd-title { font-size: 24px; font-weight: 800; margin: 0; }
     .wd-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
     .history-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .wd-balance-banner { background: linear-gradient(135deg, var(--purple-1), var(--purple-2)); border-radius: 20px; padding: 18px; display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+    .wd-balance-banner { background: linear-gradient(135deg, #5b21b6, #9333ea); border-radius: 20px; padding: 18px; display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
     .wd-banner-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(255, 255, 255, 0.16); display: grid; place-items: center; font-size: 20px; }
     .wd-min-pill { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
 
@@ -170,54 +169,43 @@
     .req-head { margin-bottom: 12px; }
     .req-head > span { font-size: 16px; font-weight: 800; display: block; }
     .req-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .req-row { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .req-row { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
     .req-row:first-child { border-top: none; }
     .req-icon { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
-    .req-icon.ok { background: rgba(99, 102, 241, 0.25); color: #a5b4fc; }
-    .req-icon.no { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
+    .req-icon.ok { background: rgba(34, 197, 94, 0.25); color: #86efac; }
+    .req-icon.no { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
     .req-title { font-size: 14px; font-weight: 700; }
     .req-prog { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
     .country-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
     .reviews-head { display: flex; align-items: center; justify-content: space-between; margin: 8px 2px 4px; }
-    .rating-pill { background: rgba(109, 93, 252, 0.25); color: #c4b5fd; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; }
+    .rating-pill { background: rgba(147, 51, 234, 0.32); color: #e9d5ff; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; }
     .review-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 13px 14px; margin-bottom: 9px; }
     .review-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .review-user { display: flex; align-items: center; gap: 10px; }
     .review-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--purple-1), var(--purple-2)); display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
-    .review-stars { color: #818cf8; font-size: 11px; letter-spacing: 1px; }
+    .review-stars { color: var(--gold); font-size: 11px; letter-spacing: 1px; }
     .review-time { font-size: 11px; color: var(--muted); white-space: nowrap; }
-    .review-text { margin-top: 8px; font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+    .review-text { margin-top: 8px; font-size: 12px; color: #e9d5ff; line-height: 1.45; }
     .load-more-btn { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
 
-    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(18, 22, 44, 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(7, 1fr); padding: 6px 2px calc(6px + env(safe-area-inset-bottom)); z-index: 20; }
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(23, 12, 48, 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(7, 1fr); padding: 6px 2px calc(6px + env(safe-area-inset-bottom)); z-index: 20; }
     .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9px; font-weight: 600; padding: 6px 1px; border-radius: 10px; cursor: pointer; }
-    .nav-btn.active { color: #fff; background: rgba(109, 93, 252, 0.26); }
+    .nav-btn.active { color: var(--gold); background: rgba(147, 51, 234, 0.28); }
 
     .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-80px); background: #16a34a; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 90; transition: transform 0.25s ease; max-width: 92vw; text-align: center; }
     .toast.show { transform: translateX(-50%) translateY(0); }
 
-    .earn-subtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: rgba(18, 22, 44, 0.7); border: 1px solid var(--border); padding: 6px; border-radius: 14px; margin-bottom: 14px; }
-    .subtab-btn { border: none; border-radius: 10px; padding: 10px 8px; font-size: 13px; font-weight: 700; color: var(--muted); background: transparent; cursor: pointer; }
+    .subtab-btn { border: none; border-radius: 10px; padding: 10px 8px; font-size: 12px; font-weight: 700; color: var(--muted); background: rgba(255,255,255,0.04); cursor: pointer; }
     .subtab-btn.active { color: #fff; background: linear-gradient(135deg, var(--purple-1), var(--purple-2)); }
     .earn-subpanel { display: none; }
     .earn-subpanel.active { display: block; }
 
-    .ads-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
-    .ad-slot { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 12px; text-align: center; color: var(--text); cursor: pointer; }
-    .ad-slot.done { opacity: 0.72; border-color: rgba(34, 197, 94, 0.35); cursor: default; }
-    .ad-slot.locked { opacity: 0.48; cursor: not-allowed; }
-    .ad-slot.active { background: linear-gradient(135deg, var(--purple-1), var(--purple-2)); border-color: rgba(255, 255, 255, 0.28); box-shadow: 0 10px 24px rgba(109, 93, 252, 0.35); }
-    .ad-slot-num { font-size: 11px; color: var(--muted); text-align: left; margin-bottom: 6px; font-weight: 700; }
-    .ad-slot.active .ad-slot-num { color: rgba(255, 255, 255, 0.85); }
-    .ad-slot-icon { font-size: 24px; margin: 4px 0; }
-    .ad-slot-label { font-size: 13px; font-weight: 800; }
-
-    .ad-modal { position: fixed; inset: 0; background: rgba(7, 10, 20, 0.88); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 65; }
+    .ad-modal { position: fixed; inset: 0; background: rgba(11, 7, 23, 0.9); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 65; }
     .ad-modal.show { display: flex; }
     .ad-modal-card { width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px; text-align: center; }
     .ad-progress-wrap { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.12); border-radius: 999px; overflow: hidden; margin: 12px 0 8px; }
-    .ad-progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--purple-1), var(--green)); transition: width 0.35s linear; }
+    .ad-progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--purple-2), var(--green)); transition: width 0.35s linear; }
 
     .yt-player-wrap { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 14px; background: #000; border: 1px solid var(--border); margin: 10px 0 12px; }
     .yt-player-wrap iframe, .yt-player-wrap > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -226,32 +214,33 @@
     .top-subtitle { font-size: 12px; color: var(--muted); margin-top: 4px; }
     .podium-grid { display: grid; grid-template-columns: 1fr 1.12fr 1fr; align-items: end; gap: 8px; margin: 14px 0 8px; }
     .podium-col { display: flex; flex-direction: column; align-items: center; text-align: center; }
-    .podium-crown { font-size: 16px; margin-bottom: 4px; color: #facc15; }
+    .podium-crown { font-size: 16px; margin-bottom: 4px; color: var(--gold); }
     .podium-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--purple-1), var(--purple-2)); display: grid; place-items: center; font-weight: 800; font-size: 16px; color: #fff; border: 2px solid rgba(255, 255, 255, 0.22); margin-bottom: 6px; }
-    .podium-col.rank-1 .podium-avatar { width: 58px; height: 58px; border-color: #facc15; }
+    .podium-col.rank-1 .podium-avatar { width: 58px; height: 58px; border-color: var(--gold); }
     .podium-name { font-size: 12px; font-weight: 700; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .podium-amount { font-size: 11px; color: #a5b4fc; margin: 2px 0 6px; font-weight: 700; }
+    .podium-amount { font-size: 11px; color: #e9d5ff; margin: 2px 0 6px; font-weight: 700; }
     .podium-base { width: 100%; border-radius: 12px 12px 6px 6px; background: var(--card-soft); border: 1px solid var(--border); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
-    .podium-col.rank-1 .podium-base { height: 78px; background: linear-gradient(180deg, rgba(109, 93, 252, 0.55), rgba(30, 36, 66, 0.9)); border-color: rgba(250, 204, 21, 0.45); }
+    .podium-col.rank-1 .podium-base { height: 78px; background: linear-gradient(180deg, rgba(147, 51, 234, 0.65), rgba(41, 24, 79, 0.95)); border-color: rgba(250, 204, 21, 0.5); }
     .podium-col.rank-2 .podium-base { height: 58px; }
     .podium-col.rank-3 .podium-base { height: 46px; }
     .leader-list { display: flex; flex-direction: column; gap: 8px; }
     .leader-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); }
     .leader-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .leader-rank { width: 22px; font-size: 12px; font-weight: 800; color: var(--muted); text-align: center; }
-    .leader-avatar { width: 34px; height: 34px; border-radius: 50%; background: rgba(109, 93, 252, 0.28); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+    .leader-avatar { width: 34px; height: 34px; border-radius: 50%; background: rgba(147, 51, 234, 0.35); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
     .leader-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .leader-handle { font-size: 11px; color: var(--muted); }
-    .leader-amount { font-size: 13px; font-weight: 800; color: #c4b5fd; white-space: nowrap; }
+    .leader-amount { font-size: 13px; font-weight: 800; color: #e9d5ff; white-space: nowrap; }
 
     .admin-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin-bottom: 12px; }
     .admin-row-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--card-soft); border: 1px solid var(--border); margin-bottom: 8px; font-size: 12px; }
     .btn-danger { background: #dc2626; padding: 8px 11px; font-size: 12px; border-radius: 10px; color: #fff; border: none; font-weight: 700; cursor: pointer; }
+    .btn-clear-red { background: #dc2626; color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .stats-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .stats-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 8px; text-align: center; }
     .stats-num { font-size: 20px; font-weight: 800; color: #4ade80; }
     .stats-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
-    .wd-alert-pre { background: #0d1328; border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 12px; white-space: pre-wrap; margin: 0 0 10px; color: #e2e8f0; }
+    .wd-alert-pre { background: #110926; border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 12px; white-space: pre-wrap; margin: 0 0 10px; color: #e2e8f0; }
   </style>
 </head>
 <body>
@@ -287,8 +276,8 @@
       <div class="panel-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <div>
-            <h3 class="task-title" style="margin:0;">🎲 ደራሽ (1 - 30 · 2 ዙር Parallel)</h3>
-            <div class="task-reward" style="margin:3px 0 0;">1 ቁጥር = 50 ETB · 1ኛ ዙር እና 2ኛ ዙር ጎን ለጎን</div>
+            <h3 class="task-title" style="margin:0;">🎲 ደራሽ (1 - 30)</h3>
+            <div class="task-reward" style="margin:3px 0 0;">1 ቁጥር = 50 ETB · 🥇700 🥈400 🥉200 </div>
           </div>
           <span id="derash-count-badge" class="rating-pill">0/30 · 0/30</span>
         </div>
@@ -326,7 +315,7 @@
 
       <div class="panel-card">
         <div class="section-title" style="margin:0 0 10px;">
-          <span>📋 የተያዙ ቁጥሮች እና Username (1ኛ &amp; 2ኛ ዙር)</span>
+          <span>📋 የተያዙ ቁጥሮች እና Username </span>
         </div>
         <div class="derash-parallel-grid">
           <div class="round-box">
@@ -341,15 +330,15 @@
       </div>
     </section>
 
-    <!-- አሸናፊ Tab (Admin Only, 1 Spin Per Click, Max 3 Spins Per Round) -->
+    <!-- አሸናፊ Tab (Admin Only, Requires 30/30 Taken, 1 Spin Per Click, Max 3 Spins Per Round) -->
     <section id="tab-winners" class="tab-panel">
       <div class="panel-card" style="text-align:center;">
         <h3 class="task-title" style="margin:0;">🎡 Spin Wheel · አሸናፊ</h3>
-        <div id="spin-status-text" class="task-reward" style="margin:4px 0 8px;">Admin ብቻ Spin ያደርጋል · 3 ዙር ብቻ (700 / 400 / 200 ETB)</div>
+        <div id="spin-status-text" class="task-reward" style="margin:4px 0 8px;">30/30 ቁጥሮች ሲያልቁ ብቻ Admin Spin ያደርጋል</div>
 
         <select id="spin-round-select" class="select" onchange="onSpinRoundChange()">
-          <option value="r1">1ኛ ዙር Spin (3 ጊዜ ብቻ)</option>
-          <option value="r2">2ኛ ዙር Spin (3 ጊዜ ብቻ)</option>
+          <option value="r1">1ኛ ዙር Spin (30/30 ያስፈልጋል)</option>
+          <option value="r2">2ኛ ዙር Spin (30/30 ያስፈልጋል)</option>
         </select>
 
         <div class="spin-meta-row">
@@ -379,14 +368,14 @@
     <div id="tab-home">
       <section class="balance-card">
         <div class="balance-label">ጠቅላላ ቀሪ ሂሳብ</div>
-        <div id="balance-display" class="balance-amount">200 ETB</div>
-        <div id="earned-display" class="balance-sub">ጠቅላላ ገቢ: 200 ETB</div>
+        <div id="balance-display" class="balance-amount">0 ETB</div>
+        <div id="earned-display" class="balance-sub">ጠቅላላ ገቢ: 0 ETB</div>
       </section>
 
-      <div class="section-title"><span>የማህበራዊ ተግባራት · 100 ETB ያግኙ</span></div>
+      <div class="section-title"><span>የማህበራዊ ተግባራት · 5 ETB ያግኙ</span></div>
       <section class="task-card">
         <h2 class="task-title">የTelegram ቻናል ይቀላቀሉ</h2>
-        <div class="task-reward">+100 ETB · አንድ ጊዜ ብቻ</div>
+        <div class="task-reward">+5 ETB · አንድ ጊዜ ብቻ</div>
         <div class="task-actions">
           <button id="join-btn" class="btn btn-join" type="button">ክፈት ↗</button>
           <button id="claim-btn" class="btn btn-claim" type="button">ተቀብለዋል ✓</button>
@@ -401,36 +390,27 @@
       <section id="live-withdrawals-list" class="live-list"></section>
     </div>
 
-    <!-- Earn Tab -->
+    <!-- Earn Tab (3 Cards Directly: Ads, Telegram, YouTube) -->
     <section id="tab-earn" class="tab-panel">
-      <div class="earn-subtabs" role="tablist">
-        <button id="subtab-ads-btn" class="subtab-btn active" type="button" onclick="switchEarnSubtab('ads')">1. Ads</button>
-        <button id="subtab-task-btn" class="subtab-btn" type="button" onclick="switchEarnSubtab('task')">2. Task</button>
-      </div>
-
-      <div id="earn-panel-ads" class="earn-subpanel active">
-        <div class="section-title" style="margin-top:0;">
-          <span>ተግባራት (Ads)</span>
-          <span id="ads-count-badge" style="font-size:12px; color:var(--muted);">0/20 ተጠናቋል</span>
-        </div>
-        <div id="ads-grid" class="ads-grid"></div>
+      <div class="panel-card">
+        <div class="section-title" style="margin:0 0 10px;"><span>የAds ተግባር</span></div>
         <div id="custom-ads-list"></div>
       </div>
 
-      <div id="earn-panel-task" class="earn-subpanel">
-        <div class="panel-card">
-          <div class="section-title" style="margin:0 0 10px;"><span>የTelegram ተግባር</span></div>
-          <div id="custom-tg-tasks-list"></div>
-        </div>
-        <div class="panel-card">
-          <div class="section-title" style="margin:0 0 10px;"><span>የYouTube ተግባር</span></div>
-          <div id="custom-yt-tasks-list"></div>
-        </div>
-        <div class="panel-card">
-          <h3 class="task-title">ጓደኞችን ይጋብዙ</h3>
-          <p class="task-reward" style="margin-bottom:12px;">በሊንክዎ የሚገባ ጓደኛ ተጨማሪ ሽልማት ያስገኛል።</p>
-          <button class="btn btn-join" style="width:100%;" type="button" onclick="copyInviteLink()">የግብዣ ሊንክ ቅዳ</button>
-        </div>
+      <div class="panel-card">
+        <div class="section-title" style="margin:0 0 10px;"><span>የTelegram ተግባር</span></div>
+        <div id="custom-tg-tasks-list"></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="section-title" style="margin:0 0 10px;"><span>የYouTube ተግባር</span></div>
+        <div id="custom-yt-tasks-list"></div>
+      </div>
+
+      <div class="panel-card">
+        <h3 class="task-title">ጓደኞችን ይጋብዙ</h3>
+        <p class="task-reward" style="margin-bottom:12px;">ለእያንዳንዱ ጓደኛ +2 ETB ያግኙ።</p>
+        <button class="btn btn-join" style="width:100%;" type="button" onclick="copyInviteLink()">የግብዣ ሊንክ ቅዳ</button>
       </div>
     </section>
 
@@ -447,10 +427,10 @@
     <!-- Invite Tab -->
     <section id="tab-invite" class="tab-panel">
       <div class="invite-hero-title">ጋብዝ እና ያግኙ</div>
-      <div class="invite-hero-sub">ለሚመዘገቡ እያንዳንዱ ጓደኛ 100 ETB ያግኙ</div>
+      <div class="invite-hero-sub">ለሚመዘገቡ እያንዳንዱ ጓደኛ 2 ETB ያግኙ</div>
       <div class="invite-reward-card">
         <div class="invite-reward-label">የግብዣ ሽልማት</div>
-        <div class="invite-reward-val"><span>🎁</span><span>100 ETB</span></div>
+        <div class="invite-reward-val"><span>🎁</span><span>2 ETB</span></div>
       </div>
       <div class="panel-card">
         <div style="font-size:12px; color:var(--muted);">የግብዣ ሊንክ</div>
@@ -474,7 +454,7 @@
         </div>
         <div style="text-align:right;">
           <div style="font-size:12px; color:var(--muted);">የተገኘ</div>
-          <div id="ref-earned-val" style="font-size:18px; font-weight:800; color:#a5b4fc;">0 ETB</div>
+          <div id="ref-earned-val" style="font-size:18px; font-weight:800; color:#e9d5ff;">0 ETB</div>
         </div>
       </div>
     </section>
@@ -492,17 +472,19 @@
         <div class="wd-banner-icon">👛</div>
         <div>
           <div style="font-size:12px; opacity:0.9;">የአሁኑ ቀሪ ሂሳብ</div>
-          <div id="wd-balance-display" style="font-size:28px; font-weight:800;">200 ETB</div>
+          <div id="wd-balance-display" style="font-size:28px; font-weight:800;">0 ETB</div>
         </div>
       </div>
       <div class="wd-min-pill">ዝቅተኛው የመውጫ መጠን 2,000 ETB ነው።</div>
-      <div id="wd-requirements-card" class="req-card" style="display:none;">
+
+      <div id="wd-requirements-card" class="req-card">
         <div class="req-head">
           <span>🔒 የመውጫ መስፈርቶች</span>
           <div class="req-sub">መውጫውን ለማከፈት የሚከተሉትን መስፈርቶች ያጠናቅቁ።</div>
         </div>
         <div id="req-list"></div>
       </div>
+
       <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">ሀገር ይምረጡ</div>
       <div class="country-pill">🇪🇹 <span>Ethiopia</span></div>
       <div class="panel-card">
@@ -539,7 +521,8 @@
   <div id="admin-modal" class="terms-modal" role="dialog" aria-modal="true">
     <div class="terms-topbar">
       <button class="back-btn" type="button" onclick="closeAdminModal()">←</button>
-      <div class="terms-title">🛠 Admin Panel</div>
+      <div class="terms-title" style="flex:1;">🛠 Admin Panel</div>
+      <button class="btn-clear-red" type="button" onclick="clearAllCollectedIncome()">Clear</button>
     </div>
     <div class="terms-body">
       <div class="admin-tabs">
@@ -557,7 +540,7 @@
           <input id="adm-ad-title" class="input" type="text" placeholder="ርዕስ" />
           <input id="adm-ad-url" class="input" type="url" placeholder="Direct Link (https://...)" />
           <input id="adm-ad-sec" class="input" type="number" min="5" max="120" value="15" />
-          <input id="adm-ad-reward" class="input" type="number" min="1" max="1000" value="10" />
+          <input id="adm-ad-reward" class="input" type="number" min="1" max="1000" value="5" />
           <button class="btn btn-claim ready" style="width:100%;" type="button" onclick="addCustomAd()">Ad ጨምር</button>
         </div>
         <div id="adm-ads-list"></div>
@@ -568,7 +551,7 @@
           <h3 class="task-title">አዲስ Telegram Task ጨምር</h3>
           <input id="adm-tg-title" class="input" type="text" placeholder="ርዕስ" />
           <input id="adm-tg-handle" class="input" type="text" placeholder="@channel ወይም https://t.me/..." />
-          <input id="adm-tg-reward" class="input" type="number" min="1" max="2000" value="100" />
+          <input id="adm-tg-reward" class="input" type="number" min="1" max="2000" value="5" />
           <button class="btn btn-claim ready" style="width:100%;" type="button" onclick="addCustomTgTask()">Telegram Task ጨምር</button>
         </div>
         <div id="adm-tg-list"></div>
@@ -579,7 +562,7 @@
           <h3 class="task-title">አዲስ YouTube Task ጨምር</h3>
           <input id="adm-yt-title" class="input" type="text" placeholder="ርዕስ" />
           <input id="adm-yt-input" class="input" type="text" placeholder="ሊንክ ወይም ሊንክ | ሰከንድ" />
-          <input id="adm-yt-reward" class="input" type="number" min="1" max="2000" value="10" />
+          <input id="adm-yt-reward" class="input" type="number" min="1" max="2000" value="5" />
           <button class="btn btn-claim ready" style="width:100%;" type="button" onclick="addCustomYtTask()">YouTube Task ጨምር</button>
         </div>
         <div id="adm-yt-list"></div>
@@ -633,7 +616,7 @@
   <div id="ad-modal" class="ad-modal" aria-hidden="true">
     <div class="ad-modal-card">
       <div style="font-size:42px;">▶️</div>
-      <h3 id="ad-modal-title" class="task-title" style="margin-top:8px;">Ad #1 በሂደት ላይ ነው</h3>
+      <h3 id="ad-modal-title" class="task-title" style="margin-top:8px;">Ad በሂደት ላይ ነው</h3>
       <p class="task-reward" style="margin-bottom:6px;">ሽልማቱን ለማግኘት የማስታወቂያውን ሂደት ይጨርሱ።</p>
       <div class="ad-progress-wrap"><div id="ad-progress-bar" class="ad-progress-bar"></div></div>
       <div id="ad-modal-timer" style="font-size:13px; color:#86efac; font-weight:700;">15 s ቀርቷል</div>
@@ -675,10 +658,12 @@
 
     const ADMIN_IDS = [8331551327];
     const ALLOW_BROWSER_ADMIN_PREVIEW = false;
-    const BOT_WEBHOOK_URL = "";
+    const ADMIN_CLEAR_PASSWORD = String(06071216).padStart(8, "0"); // "06071216"
     const MIN_WITHDRAW_ETB = 2000;
-    const REQUIRED_REFERRALS = 10;
-    const REQUIRED_ADS_FOR_REQ = 8;
+    const REQUIRED_REFERRALS = 3;
+    const REQUIRED_ADS_FOR_REQ = 5;
+    const CHANNEL_REWARD_ETB = 5;
+    const INVITE_REWARD_ETB = 2;
 
     function getTgUser() {
       return tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
@@ -699,22 +684,22 @@
       if (admBtn) admBtn.style.display = isAdminUser() ? "flex" : "none";
     }
 
-    const STORAGE_KEY = "melaapp_state_v3";
+    const STORAGE_KEY = "melaapp_state_v4";
     const ADMIN_KEY = "melaapp_admin_tasks_v1";
     const WD_QUEUE_KEY = "melaapp_withdrawals_v1";
     const USERS_DIR_KEY = "melaapp_users_dir_v1";
     const DERASH_KEY = "melaapp_derash_v2";
 
     const defaultState = {
-      balance: 200, totalEarned: 200, joinedChannel: false, claimedChannel: false,
+      balance: 0, totalEarned: 0, joinedChannel: false, claimedChannel: false,
       adsWatchedToday: 0, completedAdSlots: [], referralsCount: 0, referralEarned: 0,
       completedCustomAds: [], tgTaskProgress: {}, ytTaskProgress: {}, withdrawHistory: []
     };
 
     const defaultAdminTasks = { customAds: [], customTelegramTasks: [], customYoutubeTasks: [] };
     const defaultUsersDir = [
-      { id: "8331551327", username: "@DigitalJON", name: "Digital Jon", adsWatched: 0, totalEarned: 200 },
-      { id: "5183257480", username: "@YONI_Lift", name: "Yoni Lift", adsWatched: 0, totalEarned: 200 }
+      { id: "8331551327", username: "@DigitalJON", name: "Digital Jon", adsWatched: 0, totalEarned: 0 },
+      { id: "5183257480", username: "@YONI_Lift", name: "Yoni Lift", adsWatched: 0, totalEarned: 0 }
     ];
 
     const defaultDerash = {
@@ -738,15 +723,29 @@
     if (!Array.isArray(usersDir) || usersDir.length === 0) usersDir = defaultUsersDir.slice();
 
     let derashState = JSON.parse(localStorage.getItem(DERASH_KEY) || "null");
-    if (!derashState || !derashState.rounds) {
-      derashState = JSON.parse(JSON.stringify(defaultDerash));
-    }
+    if (!derashState || !derashState.rounds) derashState = JSON.parse(JSON.stringify(defaultDerash));
     derashState.rounds.r1 = derashState.rounds.r1 || { entries: {}, spins: [] };
     derashState.rounds.r2 = derashState.rounds.r2 || { entries: {}, spins: [] };
     derashState.spinning = false;
 
     let selectedDerash = null;
     let currentWheelAngle = 0;
+
+    function clearAllCollectedIncome() {
+      if (!isAdminUser()) return showToast("ለAdmin ብቻ የተፈቀደ ነው");
+      const pwd = prompt("አጠቃላይ የተሰበሰበውን ገቢ ለማጥፋት Password ያስገቡ:");
+      if (pwd === null) return;
+      if (String(pwd).trim() !== ADMIN_CLEAR_PASSWORD) {
+        return showToast("❌ የተሳሳተ Password!");
+      }
+      state = Object.assign({}, defaultState, {
+        completedAdSlots: [], completedCustomAds: [], tgTaskProgress: {}, ytTaskProgress: {}, withdrawHistory: state.withdrawHistory
+      });
+      usersDir = usersDir.map((u) => Object.assign({}, u, { totalEarned: 0, adsWatched: 0 }));
+      localStorage.setItem(USERS_DIR_KEY, JSON.stringify(usersDir));
+      saveState();
+      showToast("🗑 አጠቃላይ የተሰበሰበው ገቢ ተሰርዟል!");
+    }
 
     function saveDerash() {
       localStorage.setItem(DERASH_KEY, JSON.stringify(derashState));
@@ -767,11 +766,11 @@
       ["r1", "r2"].forEach((round) => {
         const grid = document.getElementById(`derash-grid-${round}`);
         const badge = document.getElementById(`round${round === "r1" ? "1" : "2"}-badge`);
-        const entries = derashState.rounds[round].entries || {};
-        const approvedCount = Object.values(entries).filter((e) => e.status === "approved").length;
+        const approvedCount = getApprovedEntries(round).length;
         if (badge) badge.textContent = `${approvedCount}/30`;
         if (!grid) return;
 
+        const entries = derashState.rounds[round].entries || {};
         grid.innerHTML = Array.from({ length: 30 }, (_, i) => {
           const num = i + 1;
           const entry = entries[String(num)];
@@ -810,9 +809,7 @@
       if (!selectedDerash) return showToast("መጀመሪያ ቁጥር ይምረጡ");
       const { round, number } = selectedDerash;
       const key = String(number);
-      if (derashState.rounds[round].entries[key]) {
-        return showToast("ይህ ቁጥር ስለተያዘ ሌላ የዕድል ቁጥር ይምረጡ");
-      }
+      if (derashState.rounds[round].entries[key]) return showToast("ይህ ቁጥር ስለተያዘ ሌላ የዕድል ቁጥር ይምረጡ");
 
       const method = document.getElementById("derash-account-method").value;
       const usernameRaw = (document.getElementById("derash-username").value || "").trim() || "@User";
@@ -820,14 +817,10 @@
       const u = getTgUser();
 
       derashState.rounds[round].entries[key] = {
-        round,
-        number,
+        round, number,
         userId: u ? String(u.id) : "guest",
         username: usernameRaw.startsWith("@") || usernameRaw.startsWith("09") ? usernameRaw : `@${usernameRaw}`,
-        method,
-        note,
-        status: "pending",
-        createdAt: new Date().toLocaleString("am-ET")
+        method, note, status: "pending", createdAt: new Date().toLocaleString("am-ET")
       };
 
       selectedDerash = null;
@@ -841,22 +834,14 @@
       const key = String(num);
       const item = derashState.rounds[round].entries[key];
       if (!item) return;
-      if (decision === "approve") {
-        item.status = "approved";
-        showToast(`${round === "r1" ? "1ኛ" : "2ኛ"} ዙር #${num} ጸድቋል`);
-      } else {
-        delete derashState.rounds[round].entries[key];
-        showToast(`${round === "r1" ? "1ኛ" : "2ኛ"} ዙር #${num} ተቀባይነት አላገኘም`);
-      }
+      if (decision === "approve") { item.status = "approved"; showToast(`${round === "r1" ? "1ኛ" : "2ኛ"} ዙር #${num} ጸድቋል`); }
+      else { delete derashState.rounds[round].entries[key]; showToast(`${round === "r1" ? "1ኛ" : "2ኛ"} ዙር #${num} ተቀባይነት አላገኘም`); }
       saveDerash();
     }
 
     function resetDerashRound(round) {
       derashState.rounds[round] = { entries: {}, spins: [] };
-      if (selectedDerash && selectedDerash.round === round) {
-        selectedDerash = null;
-        document.getElementById("derash-reserve-card").style.display = "none";
-      }
+      if (selectedDerash && selectedDerash.round === round) { selectedDerash = null; document.getElementById("derash-reserve-card").style.display = "none"; }
       saveDerash();
       showToast(`${round === "r1" ? "1ኛ" : "2ኛ"} ዙር Reset ተደርጓል`);
     }
@@ -866,10 +851,7 @@
         const box = document.getElementById(`derash-taken-${round}`);
         if (!box) return;
         const list = Object.values(derashState.rounds[round].entries || {}).sort((a, b) => a.number - b.number);
-        if (!list.length) {
-          box.innerHTML = `<div class="task-note" style="margin:0;">የተያዘ የለም።</div>`;
-          return;
-        }
+        if (!list.length) { box.innerHTML = `<div class="task-note" style="margin:0;">የተያዘ የለም።</div>`; return; }
         box.innerHTML = list.map((e) => `
           <div class="taken-list-row">
             <span><b>#${e.number}</b> ${e.username}</span>
@@ -883,16 +865,9 @@
       const box = document.getElementById("adm-derash-list");
       if (!box) return;
       const items = [];
-      ["r1", "r2"].forEach((round) => {
-        Object.values(derashState.rounds[round].entries || {}).forEach((e) => items.push(e));
-      });
+      ["r1", "r2"].forEach((round) => Object.values(derashState.rounds[round].entries || {}).forEach((e) => items.push(e)));
       items.sort((a, b) => (a.round.localeCompare(b.round) || a.number - b.number));
-
-      if (!items.length) {
-        box.innerHTML = `<div class="panel-card"><div class="task-note" style="margin:0;">ምንም የደራሽ ጥያቄ የለም።</div></div>`;
-        return;
-      }
-
+      if (!items.length) { box.innerHTML = `<div class="panel-card"><div class="task-note" style="margin:0;">ምንም የደራሽ ጥያቄ የለም።</div></div>`; return; }
       box.innerHTML = items.map((e) => `
         <div class="panel-card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -915,16 +890,16 @@
       return sel ? sel.value : "r1";
     }
 
-    function onSpinRoundChange() {
-      renderSpinControls();
-      drawDerashWheel();
-    }
+    function onSpinRoundChange() { renderSpinControls(); drawDerashWheel(); }
 
     function renderSpinControls() {
       const round = getSelectedSpinRound();
       const roundData = derashState.rounds[round];
+      const approvedCount = getApprovedEntries(round).length;
+      const all30Taken = approvedCount >= 30;
       const spinCount = (roundData.spins || []).length;
       const admin = isAdminUser();
+      const label = round === "r1" ? "1ኛ ዙር" : "2ኛ ዙር";
 
       const countPill = document.getElementById("spin-count-pill");
       const prizePill = document.getElementById("spin-next-prize-pill");
@@ -935,25 +910,16 @@
       if (prizePill) prizePill.textContent = spinCount < 3 ? `ቀጣይ: ${SPIN_PRIZES[spinCount]} ETB` : "ዙር ተጠናቋል";
 
       if (btn) {
-        if (!admin) {
-          btn.disabled = true;
-          btn.textContent = "🔒 Spin ለAdmin ብቻ ነው";
-        } else if (spinCount >= 3) {
-          btn.disabled = true;
-          btn.textContent = "✓ በዚህ ዙር 3 Spin ተጠናቋል";
-        } else {
-          btn.disabled = derashState.spinning;
-          btn.textContent = `Spin (${spinCount + 1}/3 · ${SPIN_PRIZES[spinCount]} ETB)`;
-        }
+        if (!admin) { btn.disabled = true; btn.textContent = "🔒 Spin ለAdmin ብቻ ነው"; }
+        else if (!all30Taken) { btn.disabled = true; btn.textContent = `🔒 30/30 አልተያዘም (${approvedCount}/30)`; }
+        else if (spinCount >= 3) { btn.disabled = true; btn.textContent = "✓ በዚህ ዙር 3 Spin ተጠናቋል"; }
+        else { btn.disabled = derashState.spinning; btn.textContent = `Spin (${spinCount + 1}/3 · ${SPIN_PRIZES[spinCount]} ETB)`; }
       }
 
       if (statusEl) {
-        const label = round === "r1" ? "1ኛ ዙር" : "2ኛ ዙር";
-        if (spinCount >= 3) {
-          statusEl.textContent = `${label}: 3 ጊዜ Spin ተደርጓል — ተጨማሪ spin መደገም አይቻልም።`;
-        } else {
-          statusEl.textContent = `${label}: Admin ብቻ Spin ያደርጋል · ቀሪ Spin: ${3 - spinCount}/3`;
-        }
+        if (!all30Taken) statusEl.textContent = `${label}: ${approvedCount}/30 ተይዟል — 30/30 ሳያልቅ Admin ቢሆንም Spin ማድረግ አይቻልም።`;
+        else if (spinCount >= 3) statusEl.textContent = `${label}: 3 ጊዜ Spin ተደርጓል — ተጨማሪ spin መደገም አይቻልም።`;
+        else statusEl.textContent = `${label}: 30/30 ተይዟል! Admin Spin ማድረግ ይችላል · ቀሪ ${3 - spinCount}/3`;
       }
     }
 
@@ -963,92 +929,54 @@
       const ctx = canvas.getContext("2d");
       const round = getSelectedSpinRound();
       const entries = getApprovedEntries(round);
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
-      const r = cx - 4;
+      const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 4;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
       if (!entries.length) {
-        ctx.fillStyle = "#1e2442";
-        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#cbd5e1";
-        ctx.font = "bold 13px sans-serif";
-        ctx.textAlign = "center";
+        ctx.fillStyle = "#29184f"; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#e9d5ff"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center";
         ctx.fillText("የጸደቀ ቁጥር ሲኖር Wheel ይሞላል", cx, cy);
         return;
       }
 
       const slice = (Math.PI * 2) / entries.length;
-      const palette = ["#6d5dfc", "#16a3f4", "#8f47f8", "#0ea5e9", "#4f46e5", "#06b6d4"];
-
+      const palette = ["#6d28d9", "#9333ea", "#4c1d95", "#7e22ce", "#5b21b6", "#a855f7"];
       entries.forEach((e, idx) => {
-        const start = idx * slice;
-        const end = start + slice;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, r, start, end);
-        ctx.closePath();
-        ctx.fillStyle = palette[idx % palette.length];
-        ctx.fill();
-        ctx.strokeStyle = "rgba(255,255,255,0.22)";
-        ctx.stroke();
-
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(start + slice / 2);
-        ctx.fillStyle = "#fff";
-        ctx.font = "bold 11px sans-serif";
-        ctx.textAlign = "right";
-        ctx.fillText(`#${e.number} ${e.username.slice(0, 8)}`, r - 8, 4);
-        ctx.restore();
+        const start = idx * slice, end = start + slice;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, start, end); ctx.closePath();
+        ctx.fillStyle = palette[idx % palette.length]; ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.stroke();
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + slice / 2);
+        ctx.fillStyle = "#fff"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(`#${e.number} ${e.username.slice(0, 8)}`, r - 8, 4); ctx.restore();
       });
     }
 
     function spinOnceByAdmin() {
       if (!isAdminUser()) return showToast("Spin ማድረግ የሚችለው Admin ብቻ ነው");
       if (derashState.spinning) return;
-
       const round = getSelectedSpinRound();
+      const entries = getApprovedEntries(round);
+      if (entries.length < 30) return showToast(`30/30 ቁጥሮች ሳያልቁ Spin ማድረግ አይቻልም (${entries.length}/30)`);
       const roundData = derashState.rounds[round];
       const spins = roundData.spins || [];
-      if (spins.length >= 3) {
-        return showToast("በዚህ ዙር 3 ጊዜ Spin ተጠናቋል፤ ከዚህ በላይ መደገም የለበትም");
-      }
-
-      const entries = getApprovedEntries(round);
-      if (!entries.length) return showToast("በዚህ ዙር የጸደቀ ቁጥር የለም");
+      if (spins.length >= 3) return showToast("በዚህ ዙር 3 ጊዜ Spin ተጠናቋል");
 
       const wonNumbers = new Set(spins.map((s) => s.number));
       const pool = entries.filter((e) => !wonNumbers.has(e.number));
-      const candidates = pool.length ? pool : entries;
-      const winner = candidates[Math.floor(Math.random() * candidates.length)];
-
+      const winner = (pool.length ? pool : entries)[Math.floor(Math.random() * (pool.length ? pool.length : entries.length))];
       const idx = entries.findIndex((e) => e.number === winner.number);
       const sliceDeg = 360 / entries.length;
       const targetCenter = idx * sliceDeg + sliceDeg / 2;
       currentWheelAngle += 360 * 5 + (360 - (currentWheelAngle % 360) - targetCenter + 270) % 360;
 
-      derashState.spinning = true;
-      renderSpinControls();
-
-      const canvas = document.getElementById("derash-wheel");
-      canvas.style.transform = `rotate(${currentWheelAngle}deg)`;
-
-      const rank = spins.length + 1;
-      const amount = SPIN_PRIZES[spins.length];
+      derashState.spinning = true; renderSpinControls();
+      document.getElementById("derash-wheel").style.transform = `rotate(${currentWheelAngle}deg)`;
+      const rank = spins.length + 1, amount = SPIN_PRIZES[spins.length];
 
       setTimeout(() => {
-        roundData.spins.push({
-          round,
-          rank,
-          number: winner.number,
-          username: winner.username,
-          amount,
-          date: new Date().toLocaleString("am-ET")
-        });
-        derashState.spinning = false;
-        saveDerash();
+        roundData.spins.push({ round, rank, number: winner.number, username: winner.username, amount, date: new Date().toLocaleString("am-ET") });
+        derashState.spinning = false; saveDerash();
         showToast(`🏆 ${round === "r1" ? "1ኛ" : "2ኛ"} ዙር · ${rank}ኛ Spin: #${winner.number} (${winner.username}) - ${amount} ETB`);
       }, 4300);
     }
@@ -1057,13 +985,8 @@
       const box = document.getElementById("derash-winners-history");
       if (!box) return;
       const all = [];
-      ["r1", "r2"].forEach((round) => {
-        (derashState.rounds[round].spins || []).forEach((s) => all.push(s));
-      });
-      if (!all.length) {
-        box.innerHTML = `<div class="task-note" style="margin:0;">እስካሁን የደራሽ አሸናፊ የለም።</div>`;
-        return;
-      }
+      ["r1", "r2"].forEach((round) => (derashState.rounds[round].spins || []).forEach((s) => all.push(s)));
+      if (!all.length) { box.innerHTML = `<div class="task-note" style="margin:0;">እስካሁን የደራሽ አሸናፊ የለም።</div>`; return; }
       box.innerHTML = all.slice().reverse().map((w) => `
         <div class="taken-list-row">
           <span><b>${w.round === "r1" ? "1ኛ ዙር" : "2ኛ ዙር"} · ${w.rank}ኛ</b> · #${w.number} ${w.username}</span>
@@ -1079,15 +1002,14 @@
       const name = u ? [u.first_name, u.last_name].filter(Boolean).join(" ").trim() || "Digital Jon" : "Digital Jon";
       const idx = usersDir.findIndex((x) => String(x.id) === id);
       const entry = { id, username, name, adsWatched: Number(state.adsWatchedToday || 0) + Number(state.completedCustomAds.length || 0), totalEarned: Number(state.totalEarned || 0) };
-      if (idx >= 0) usersDir[idx] = entry;
-      else usersDir.unshift(entry);
+      if (idx >= 0) usersDir[idx] = entry; else usersDir.unshift(entry);
       localStorage.setItem(USERS_DIR_KEY, JSON.stringify(usersDir));
     }
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       syncCurrentUserToDir();
-      renderBalance(); renderTaskButtons(); renderAdsGrid(); renderCustomAds(); renderCustomTgTasks(); renderCustomYtTasks(); renderInviteStats(); renderAdminStats();
+      renderBalance(); renderTaskButtons(); renderCustomAds(); renderCustomTgTasks(); renderCustomYtTasks(); renderInviteStats(); renderAdminStats();
     }
 
     function saveAdminTasks() {
@@ -1102,20 +1024,16 @@
 
     function getWithdrawRequirementsState() {
       const balance = Number(state.balance || 0);
-      const unlocked = balance >= MIN_WITHDRAW_ETB;
       const refs = Number(state.referralsCount || 0);
       const channelOk = Boolean(state.claimedChannel);
       const adsCount = Number(state.adsWatchedToday || 0) + Number((state.completedCustomAds || []).length);
-      return { unlocked, refs, refsOk: refs >= REQUIRED_REFERRALS, channelOk, adsCount, adsOk: adsCount >= REQUIRED_ADS_FOR_REQ };
+      return { unlocked: balance >= MIN_WITHDRAW_ETB, refs, refsOk: refs >= REQUIRED_REFERRALS, channelOk, adsCount, adsOk: adsCount >= REQUIRED_ADS_FOR_REQ };
     }
 
     function renderWithdrawRequirements() {
-      const card = document.getElementById("wd-requirements-card");
       const list = document.getElementById("req-list");
-      if (!card || !list) return;
+      if (!list) return;
       const r = getWithdrawRequirementsState();
-      if (!r.unlocked) { card.style.display = "none"; return; }
-      card.style.display = "block";
       const rows = [
         { ok: r.refsOk, title: `${REQUIRED_REFERRALS} ጓደኞችን ይጋብዙ`, prog: `${r.refs} / ${REQUIRED_REFERRALS} referrals` },
         { ok: r.channelOk, title: "የTelegram ቻናልን ይቀላቀሉ", prog: `${r.channelOk ? 1 : 0} / 1 ቻናል` },
@@ -1151,15 +1069,13 @@
 
     function showToast(msg) {
       const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
+      toast.textContent = msg; toast.classList.add("show");
       setTimeout(() => toast.classList.remove("show"), 3200);
     }
 
     function toggleMoreMenu(e) { e.stopPropagation(); document.getElementById("more-menu").classList.toggle("open"); }
     document.addEventListener("click", (e) => {
-      const menu = document.getElementById("more-menu");
-      const btn = document.getElementById("more-btn");
+      const menu = document.getElementById("more-menu"), btn = document.getElementById("more-btn");
       if (menu && !menu.contains(e.target) && e.target !== btn) menu.classList.remove("open");
     });
 
@@ -1204,8 +1120,7 @@
       document.getElementById("more-menu").classList.remove("open");
       localStorage.removeItem(STORAGE_KEY);
       state = Object.assign({}, defaultState, { completedAdSlots: [], completedCustomAds: [], tgTaskProgress: {}, ytTaskProgress: {}, withdrawHistory: [] });
-      saveState();
-      showToast("ከመለያ ወጥተዋል");
+      saveState(); showToast("ከመለያ ወጥተዋል");
     }
 
     function openExternalUrl(url, isTelegram = false) {
@@ -1221,7 +1136,7 @@
 
     function shareInvite(platform) {
       const link = getInviteLink();
-      const text = encodeURIComponent("በMelaApp ይመዝገቡ እና 100 ETB የግብዣ ሽልማት ያግኙ!");
+      const text = encodeURIComponent(`በMelaApp ይመዝገቡ እና ${INVITE_REWARD_ETB} ETB የግብዣ ሽልማት ያግኙ!`);
       const encUrl = encodeURIComponent(link);
       if (platform === "telegram") openExternalUrl(`https://t.me/share/url?url=${encUrl}&text=${text}`, true);
       else if (platform === "whatsapp") window.open(`https://wa.me/?text=${text}%20${encUrl}`, "_blank");
@@ -1231,24 +1146,7 @@
       else copyInviteLink();
     }
 
-    const TOTAL_AD_SLOTS = 20, AD_DURATION_SEC = 15, AD_REWARD_ETB = 5;
     let adRunning = false;
-
-    function renderAdsGrid() {
-      const grid = document.getElementById("ads-grid"), badge = document.getElementById("ads-count-badge");
-      if (!grid || !badge) return;
-      const doneSet = new Set(state.completedAdSlots);
-      const nextSlot = Array.from({ length: TOTAL_AD_SLOTS }, (_, i) => i + 1).find((n) => !doneSet.has(n)) || null;
-      badge.textContent = `${doneSet.size}/${TOTAL_AD_SLOTS} ተጠናቋል`;
-      grid.innerHTML = Array.from({ length: TOTAL_AD_SLOTS }, (_, i) => {
-        const num = i + 1;
-        let cls = "ad-slot locked", icon = "🔒", label = "ተቆልፏል";
-        if (doneSet.has(num)) { cls = "ad-slot done"; icon = "✓"; label = "ተጠናቋል"; }
-        else if (num === nextSlot) { cls = "ad-slot active"; icon = "▶️"; label = "Ad ይመልከቱ"; }
-        return `<button class="${cls}" type="button" onclick="handleAdSlotClick(${num}, ${num === nextSlot}, ${doneSet.has(num)})"><div class="ad-slot-num">#${num}</div><div class="ad-slot-icon">${icon}</div><div class="ad-slot-label">${label}</div></button>`;
-      }).join("");
-    }
-
     function runCountdownModal(titleText, durationSec, url, isTelegram, onDone) {
       if (adRunning) return showToast("ሌላ ማስታወቂያ በሂደት ላይ ነው");
       if (url) openExternalUrl(url, isTelegram);
@@ -1258,30 +1156,16 @@
       const total = left;
       title.textContent = titleText; timerEl.textContent = `${left} s ቀርቷል`; bar.style.width = "0%"; modal.classList.add("show");
       const iv = setInterval(() => {
-        left -= 1;
-        bar.style.width = `${Math.round(((total - left) / total) * 100)}%`;
-        timerEl.textContent = `${Math.max(0, left)} s ቀርቷል`;
+        left -= 1; bar.style.width = `${Math.round(((total - left) / total) * 100)}%`; timerEl.textContent = `${Math.max(0, left)} s ቀርቷል`;
         if (left <= 0) { clearInterval(iv); modal.classList.remove("show"); adRunning = false; onDone(); }
       }, 1000);
-    }
-
-    function handleAdSlotClick(slotNum, isActive, isDone) {
-      if (isDone) return showToast(`Ad #${slotNum} ተጠናቋል`);
-      if (!isActive || adRunning) return showToast("ቅደም ተከተሉን ይከተሉ");
-      runCountdownModal(`Ad #${slotNum} በሂደት ላይ ነው`, AD_DURATION_SEC, "", false, () => {
-        if (!state.completedAdSlots.includes(slotNum)) {
-          state.completedAdSlots.push(slotNum); state.adsWatchedToday = state.completedAdSlots.length;
-          state.balance += AD_REWARD_ETB; state.totalEarned += AD_REWARD_ETB; saveState();
-          showToast(`ሽልማቱ ተጨምሯል! (+${AD_REWARD_ETB} ETB)`);
-        }
-      });
     }
 
     function addCustomAd() {
       const title = document.getElementById("adm-ad-title").value.trim() || "Promo Ad";
       const url = document.getElementById("adm-ad-url").value.trim();
       const duration = Math.max(5, Number(document.getElementById("adm-ad-sec").value) || 15);
-      const reward = Math.max(1, Number(document.getElementById("adm-ad-reward").value) || 10);
+      const reward = Math.max(1, Number(document.getElementById("adm-ad-reward").value) || 5);
       if (!url) return showToast("የAd ሊንክ ያስገቡ");
       adminTasks.customAds.push({ id: `ad_${Date.now()}`, title, url, duration, reward });
       document.getElementById("adm-ad-title").value = ""; document.getElementById("adm-ad-url").value = "";
@@ -1291,7 +1175,7 @@
     function addCustomTgTask() {
       const title = document.getElementById("adm-tg-title").value.trim() || "Telegram ቻናል";
       let handle = document.getElementById("adm-tg-handle").value.trim();
-      const reward = Math.max(1, Number(document.getElementById("adm-tg-reward").value) || 100);
+      const reward = Math.max(1, Number(document.getElementById("adm-tg-reward").value) || 5);
       if (!handle) return showToast("@channel ወይም ሊንክ ያስገቡ");
       if (handle.startsWith("@")) handle = `https://t.me/${handle.slice(1)}`;
       adminTasks.customTelegramTasks.push({ id: `tg_${Date.now()}`, title, url: handle, reward });
@@ -1303,9 +1187,9 @@
     function extractYtId(url) { const m = String(url || "").match(/(?:v=|\/|youtu\.be\/|shorts\/)([0-9A-Za-z_-]{11})/); return m ? m[1] : null; }
 
     function addCustomYtTask() {
-      const title = document.getElementById("adm-yt-title").value.trim() || "1.YouTube ተመልከት";
+      const title = document.getElementById("adm-yt-title").value.trim() || "YouTube ተመልከት";
       const parsed = parseYoutubeInput(document.getElementById("adm-yt-input").value.trim());
-      const reward = Math.max(1, Number(document.getElementById("adm-yt-reward").value) || 10);
+      const reward = Math.max(1, Number(document.getElementById("adm-yt-reward").value) || 5);
       if (!parsed.url) return showToast("የYouTube ሊንክ ያስገቡ");
       adminTasks.customYoutubeTasks.push({ id: `yt_${Date.now()}`, title, url: parsed.url, duration: parsed.sec, reward });
       document.getElementById("adm-yt-title").value = ""; document.getElementById("adm-yt-input").value = "";
@@ -1320,22 +1204,15 @@
     }
 
     function renderAdminLists() {
-      document.getElementById("adm-ads-list").innerHTML = adminTasks.customAds.map((x) => `<div class="admin-row-item"><div><b>${x.title}</b> · ${x.duration}s · +${x.reward} ETB</div><button class="btn-danger" type="button" onclick="deleteAdminItem('ad','${x.id}')">Delete</button></div>`).join("") || `<div class="task-note">ምንም custom Ad የለም።</div>`;
-      document.getElementById("adm-tg-list").innerHTML = adminTasks.customTelegramTasks.map((x) => `<div class="admin-row-item"><div><b>${x.title}</b> · +${x.reward} ETB</div><button class="btn-danger" type="button" onclick="deleteAdminItem('tg','${x.id}')">Delete</button></div>`).join("") || `<div class="task-note">ምንም custom Telegram Task የለም።</div>`;
-      document.getElementById("adm-yt-list").innerHTML = adminTasks.customYoutubeTasks.map((x) => `<div class="admin-row-item"><div><b>${x.title}</b> · ${x.duration}s · +${x.reward} ETB</div><button class="btn-danger" type="button" onclick="deleteAdminItem('yt','${x.id}')">Delete</button></div>`).join("") || `<div class="task-note">ምንም custom YouTube Task የለም።</div>`;
+      document.getElementById("adm-ads-list").innerHTML = adminTasks.customAds.map((x) => `<div class="admin-row-item"><div><b>${x.title}</b> · ${x.duration}s · +${x.reward} ETB</div><button class="btn-danger" type="button" onclick="deleteAdminItem('ad','${x.id}')">Delete</button></div>`).join("") || `<div class="task-note">ምንም Ads ተግባር አልተጨመረም።</div>`;
+      document.getElementById("adm-tg-list").innerHTML = adminTasks.customTelegramTasks.map((x) => `<div class="admin-row-item"><div><b>${x.title}</b> · +${x.reward} ETB</div><button class="btn-danger" type="button" onclick="deleteAdminItem('tg','${x.id}')">Delete</button></div>`).join("") || `<div class="task-note">ምንም Telegram Task አልተጨመረም።</div>`;
+      document.getElementById("adm-yt-list").innerHTML = adminTasks.customYoutubeTasks.map((x) => `<div class="admin-row-item"><div><b>${x.title}</b> · ${x.duration}s · +${x.reward} ETB</div><button class="btn-danger" type="button" onclick="deleteAdminItem('yt','${x.id}')">Delete</button></div>`).join("") || `<div class="task-note">ምንም YouTube Task አልተጨመረም።</div>`;
     }
 
     function formatAdminWithdrawAlert(item) {
       return ["🔔 አዲስ የክፍያ ጥያቄ!", "", `👤 ተጠቃሚ ID: ${item.userId}`, `💵 የሚከፈል ብር: ${Number(item.amount).toFixed(2)} ETB`, `🏦 መንገድ: ${item.method}`, `📝 አካውንት: ${item.account}`].join("\n");
     }
-
-    function copyAdminAlert(id) {
-      const item = withdrawalsQueue.find((x) => x.id === id);
-      if (!item) return;
-      navigator.clipboard?.writeText(formatAdminWithdrawAlert(item)).catch(() => {});
-      showToast("የAdmin መልዕክት ተቀድቷል");
-    }
-
+    function copyAdminAlert(id) { const item = withdrawalsQueue.find((x) => x.id === id); if (!item) return; navigator.clipboard?.writeText(formatAdminWithdrawAlert(item)).catch(() => {}); showToast("የAdmin መልዕክት ተቀድቷል"); }
     function decideWithdrawal(id, decision) {
       const item = withdrawalsQueue.find((x) => x.id === id);
       if (!item || item.status !== "Pending") return;
@@ -1347,7 +1224,6 @@
       saveWithdrawals();
       showToast(decision === "Approved" ? "ጥያቄው ጸድቋል" : "ጥያቄው ተቀባይነት አላገኘም");
     }
-
     function renderAdminWithdrawals() {
       const box = document.getElementById("adm-wd-list");
       if (!box) return;
@@ -1358,7 +1234,6 @@
         return `<div class="panel-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><span class="status-badge ${badgeCls}">${item.status}</span><button class="history-btn" type="button" onclick="copyAdminAlert('${item.id}')">Copy Alert</button></div><pre class="wd-alert-pre">${formatAdminWithdrawAlert(item)}</pre><div class="task-actions"><button class="btn btn-claim ready" type="button" ${disabled} onclick="decideWithdrawal('${item.id}','Approved')">Approve</button><button class="btn-danger" style="padding:12px;" type="button" ${disabled} onclick="decideWithdrawal('${item.id}','Rejected')">Reject</button></div></div>`;
       }).join("");
     }
-
     function renderAdminStats() {
       const q = (document.getElementById("adm-stats-search")?.value || "").trim().toLowerCase();
       const filtered = usersDir.filter((u) => !q || String(u.id).toLowerCase().includes(q) || String(u.username || "").toLowerCase().includes(q) || String(u.name || "").toLowerCase().includes(q));
@@ -1373,15 +1248,16 @@
       if (!box) return;
       box.innerHTML = adminTasks.customAds.map((ad) => {
         const done = state.completedCustomAds.includes(ad.id);
-        return `<div class="panel-card" style="margin-top:10px;"><h3 class="task-title">${ad.title}</h3><div class="task-reward">+${ad.reward} ETB · ${ad.duration}s</div><button class="btn ${done ? "btn-claim" : "btn-join"}" style="width:100%;" type="button" ${done ? "disabled" : ""} onclick="startCustomAd('${ad.id}')">${done ? "ተጠናቋል ✓" : "Ad ይመልከቱ ↗"}</button></div>`;
-      }).join("");
+        return `<div class="task-row-card"><div class="task-row-top"><h3 class="task-row-title">${ad.title}</h3><div class="task-row-actions"><button class="btn-compact ${done ? "btn-claim" : "btn-join"}" type="button" ${done ? "disabled" : ""} onclick="startCustomAd('${ad.id}')">${done ? "ተጠናቋል ✓" : "Ad ይመልከቱ ↗"}</button></div></div><div class="task-row-sub">+${ad.reward} ETB · ${ad.duration}s</div></div>`;
+      }).join("") || `<div class="task-note" style="margin-top:0;">Admin ሲጨምር የAds ተግባር እዚህ ይታያል።</div>`;
     }
 
     function startCustomAd(id) {
       const ad = adminTasks.customAds.find((x) => x.id === id);
       if (!ad || state.completedCustomAds.includes(id)) return;
       runCountdownModal(ad.title, ad.duration, ad.url, false, () => {
-        state.completedCustomAds.push(id); state.balance += ad.reward; state.totalEarned += ad.reward; saveState();
+        state.completedCustomAds.push(id); state.adsWatchedToday = state.completedCustomAds.length;
+        state.balance += ad.reward; state.totalEarned += ad.reward; saveState();
         showToast(`+${ad.reward} ETB ተጨምሯል!`);
       });
     }
@@ -1392,7 +1268,7 @@
       box.innerHTML = adminTasks.customTelegramTasks.map((t) => {
         const p = state.tgTaskProgress[t.id] || { opened: false, claimed: false };
         return `<div class="task-row-card"><div class="task-row-top"><h3 class="task-row-title">${t.title}</h3><div class="task-row-actions"><button class="btn-compact btn-join" type="button" onclick="openCustomTg('${t.id}')">ቻናል ክፈት ↗</button><button class="btn-compact ${p.claimed ? "btn-claim" : (p.opened ? "btn-claim ready" : "btn-claim")}" type="button" ${p.claimed ? "disabled" : ""} onclick="claimCustomTg('${t.id}')">${p.claimed ? "ተቀብለዋል ✓" : "ተቀበል"}</button></div></div><div class="task-row-sub">+${t.reward} ETB · Telegram ቻናል</div></div>`;
-      }).join("") || `<div class="task-note" style="margin-top:0;">ምንም የTelegram ተግባር አልተጨመረም።</div>`;
+      }).join("") || `<div class="task-note" style="margin-top:0;">Admin ሲጨምር የTelegram ተግባር እዚህ ይታያል።</div>`;
     }
 
     function openCustomTg(id) { const t = adminTasks.customTelegramTasks.find((x) => x.id === id); if (!t) return; openExternalUrl(t.url, true); state.tgTaskProgress[id] = Object.assign({ opened: false, claimed: false }, state.tgTaskProgress[id], { opened: true }); saveState(); }
@@ -1411,13 +1287,11 @@
         host.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
       }
     }
-
     function onYtPlayerStateChange(event) {
       if (!ytActiveTask) return;
       if (event.data === YT.PlayerState.PAUSED) document.getElementById("yt-modal-status").textContent = "⏸ ቪዲዮው ቆሟል! ለመቀጠል Play ይንኩ";
       else if (event.data === YT.PlayerState.ENDED || ytWatchedSec >= ytActiveTask.duration) markYtReadyToClaim();
     }
-
     function markYtReadyToClaim() {
       if (!ytActiveTask) return;
       ytCompleted = true;
@@ -1426,7 +1300,6 @@
       const btn = document.getElementById("yt-modal-claim-btn");
       btn.disabled = false; btn.className = "btn btn-claim ready"; btn.textContent = `ሽልማት ውሰድ (+${ytActiveTask.reward} ETB)`;
     }
-
     function renderCustomYtTasks() {
       const box = document.getElementById("custom-yt-tasks-list");
       if (!box) return;
@@ -1434,9 +1307,8 @@
         const p = state.ytTaskProgress[t.id] || { watched: false, claimed: false };
         const canClaim = p.watched && !p.claimed;
         return `<div class="task-row-card"><div class="task-row-top"><h3 class="task-row-title">${t.title}</h3><div class="task-row-actions"><button class="btn-compact btn-join" type="button" ${p.claimed ? "disabled" : ""} onclick="openCustomYt('${t.id}')">ቪዲዮ ክፈት ↗</button><button class="btn-compact ${p.claimed ? "btn-claim" : (canClaim ? "btn-claim ready" : "btn-claim")}" type="button" ${canClaim ? "" : "disabled"} onclick="claimCustomYt('${t.id}')">${p.claimed ? "ተቀብለዋል ✓" : "Claim"}</button></div></div><div class="task-row-sub">⏱ ${t.duration}s Watch Required · +${t.reward} ETB</div></div>`;
-      }).join("") || `<div class="task-note" style="margin-top:0;">ምንም የYouTube ተግባር አልተጨመረም።</div>`;
+      }).join("") || `<div class="task-note" style="margin-top:0;">Admin ሲጨምር የYouTube ተግባር እዚህ ይታያል።</div>`;
     }
-
     function openCustomYt(id) {
       const t = adminTasks.customYoutubeTasks.find((x) => x.id === id);
       if (!t) return;
@@ -1444,7 +1316,7 @@
       if (!ytId) return showToast("ትክክለኛ የYouTube ሊንክ አይደለም");
       const prev = state.ytTaskProgress[id] || { watched: false, claimed: false };
       if (prev.claimed) return showToast("ይህን ቪዲዮ አስቀድመው ተቀብለዋል");
-      ytActiveTask = { id: t.id, title: t.title, ytId, duration: Math.max(5, Number(t.duration) || 25), reward: Number(t.reward) || 10 };
+      ytActiveTask = { id: t.id, title: t.title, ytId, duration: Math.max(5, Number(t.duration) || 25), reward: Number(t.reward) || 5 };
       ytWatchedSec = 0; ytMaxTime = 0; ytCompleted = Boolean(prev.watched);
       document.getElementById("yt-modal-title").textContent = t.title;
       document.getElementById("yt-modal-status").textContent = `⏳ እየቆጠረ ነው... ${ytActiveTask.duration}s ይቀራል`;
@@ -1468,39 +1340,20 @@
         } else if (!document.hidden) ytWatchedSec += 1;
         const rem = Math.max(0, ytActiveTask.duration - ytWatchedSec);
         document.getElementById("yt-progress-bar").style.width = `${Math.min(100, Math.round((ytWatchedSec / ytActiveTask.duration) * 100))}%`;
-        if (rem > 0) statusEl.textContent = `⏳ እየታየ ነው... ${rem}s ይቀራል`;
-        else markYtReadyToClaim();
+        if (rem > 0) statusEl.textContent = `⏳ እየታየ ነው... ${rem}s ይቀራል`; else markYtReadyToClaim();
       }, 1000);
     }
-
-    function closeYtModal() {
-      clearInterval(ytPollInterval); ytPollInterval = null;
-      try { ytPlayer?.pauseVideo?.(); } catch (_) {}
-      ytPlayer = null; ytActiveTask = null;
-      document.getElementById("yt-player-host").innerHTML = "";
-      document.getElementById("yt-modal").classList.remove("show");
-    }
-
-    function claimYtModalReward() {
-      if (!ytActiveTask || !ytCompleted) return;
-      state.ytTaskProgress[ytActiveTask.id] = { watched: true, claimed: true };
-      state.balance += ytActiveTask.reward; state.totalEarned += ytActiveTask.reward;
-      saveState(); closeYtModal(); showToast(`+${ytActiveTask.reward} ETB ተጨምሯል!`);
-    }
-
-    function claimCustomYt(id) {
-      const t = adminTasks.customYoutubeTasks.find((x) => x.id === id);
-      const p = state.ytTaskProgress[id];
-      if (!t || !p || !p.watched || p.claimed) return;
-      p.claimed = true; state.balance += t.reward; state.totalEarned += t.reward; saveState(); showToast(`+${t.reward} ETB ተጨምሯል!`);
-    }
+    function closeYtModal() { clearInterval(ytPollInterval); ytPollInterval = null; try { ytPlayer?.pauseVideo?.(); } catch (_) {} ytPlayer = null; ytActiveTask = null; document.getElementById("yt-player-host").innerHTML = ""; document.getElementById("yt-modal").classList.remove("show"); }
+    function claimYtModalReward() { if (!ytActiveTask || !ytCompleted) return; state.ytTaskProgress[ytActiveTask.id] = { watched: true, claimed: true }; state.balance += ytActiveTask.reward; state.totalEarned += ytActiveTask.reward; saveState(); closeYtModal(); showToast(`+${ytActiveTask.reward} ETB ተጨምሯል!`); }
+    function claimCustomYt(id) { const t = adminTasks.customYoutubeTasks.find((x) => x.id === id); const p = state.ytTaskProgress[id]; if (!t || !p || !p.watched || p.claimed) return; p.claimed = true; state.balance += t.reward; state.totalEarned += t.reward; saveState(); showToast(`+${t.reward} ETB ተጨምሯል!`); }
 
     document.addEventListener("visibilitychange", () => { if (document.hidden) try { ytPlayer?.pauseVideo?.(); } catch (_) {} });
     document.getElementById("join-btn").addEventListener("click", openChannel);
     document.getElementById("claim-btn").addEventListener("click", () => {
       if (state.claimedChannel) return;
       if (!state.joinedChannel) return showToast("መጀመሪያ @Melaapp1 ቻናል ይቀላቀሉ");
-      state.claimedChannel = true; state.balance += 100; state.totalEarned += 100; saveState(); showToast("+100 ETB ተጨምሯል!");
+      state.claimedChannel = true; state.balance += CHANNEL_REWARD_ETB; state.totalEarned += CHANNEL_REWARD_ETB;
+      saveState(); showToast(`+${CHANNEL_REWARD_ETB} ETB ተጨምሯል!`);
     });
 
     document.querySelectorAll(".nav-btn").forEach((btn) => {
@@ -1523,7 +1376,7 @@
       if (!amount || amount < MIN_WITHDRAW_ETB || amount > 5000) return showToast("መጠኑ ከ 2,000 እስከ 5,000 ETB መሆን አለበት");
       if (state.balance < amount) return showToast("በቂ ቀሪ ሂሳብ የለዎትም");
       const req = getWithdrawRequirementsState();
-      if (!req.refsOk) return showToast(`ለመውጣት ቢያንስ ${REQUIRED_REFERRALS} ጓደኞችን ይጋብዙ (${req.refs}/${REQUIRED_REFERRALS})።`);
+      if (!req.refsOk || !req.channelOk || !req.adsOk) return showToast("መጀመሪያ የመውጫ መስፈርቶችን ያጠናቅቁ።");
       const u = getTgUser();
       const reqItem = { id: `wd_${Date.now()}`, userId: String(u?.id || "5183257480"), method, account, amount, status: "Pending", createdAt: new Date().toLocaleString("am-ET") };
       state.balance -= amount; state.withdrawHistory.unshift(reqItem); withdrawalsQueue.unshift(reqItem);
@@ -1578,25 +1431,13 @@
     }
     function rotateLiveFeed() { liveTick += 1; setTimeout(() => paintLiveFeed(buildLiveRows(4, liveTick)), 180); }
 
-    function switchEarnSubtab(type) {
-      const isAds = type === "ads";
-      document.getElementById("subtab-ads-btn").classList.toggle("active", isAds);
-      document.getElementById("subtab-task-btn").classList.toggle("active", !isAds);
-      document.getElementById("earn-panel-ads").classList.toggle("active", isAds);
-      document.getElementById("earn-panel-task").classList.toggle("active", !isAds);
-    }
-
     const TOP_USERS = [
       { name: "Yohannes G.", handle: "@yoh_mela", amount: 4950 }, { name: "Hana T.", handle: "@hana_et", amount: 4600 }, { name: "Natnael D.", handle: "@nati_25", amount: 4350 },
       { name: "Fitsum T.", handle: "@fits_m", amount: 3900 }, { name: "Selam K.", handle: "@selam_w", amount: 3650 }, { name: "Dawit B.", handle: "@dawi_et", amount: 3400 },
       { name: "Bethelhem A.", handle: "@beth_9", amount: 3150 }, { name: "Bereket G.", handle: "@bere_k", amount: 2950 }, { name: "Meron H.", handle: "@mero_n", amount: 2800 },
       { name: "Abel M.", handle: "@abel_t", amount: 2650 }, { name: "Tigist W.", handle: "@tigi_e", amount: 2500 }, { name: "Samuel A.", handle: "@sam_et", amount: 2400 }
     ];
-    function maskText(text, keepStart = 3) {
-      const hasAt = text.startsWith("@");
-      const clean = hasAt ? text.slice(1) : text;
-      return `${hasAt ? "@" : ""}${clean.slice(0, keepStart)}***`;
-    }
+    function maskText(text, keepStart = 3) { const hasAt = text.startsWith("@"); const clean = hasAt ? text.slice(1) : text; return `${hasAt ? "@" : ""}${clean.slice(0, keepStart)}***`; }
     function renderTopLeaderboard() {
       const podiumEl = document.getElementById("top-podium"), listEl = document.getElementById("top-leaderboard-list");
       if (!podiumEl || !listEl) return;
@@ -1610,7 +1451,6 @@
     setGreeting();
     renderBalance();
     renderTaskButtons();
-    renderAdsGrid();
     renderCustomAds();
     renderCustomTgTasks();
     renderCustomYtTasks();
