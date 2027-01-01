@@ -544,6 +544,53 @@
       margin-bottom: 10px;
     }
 
+    /* Derash (1-30 Grid) */
+    .derash-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
+    .num-card {
+      background: linear-gradient(135deg, rgba(109, 93, 252, 0.35), rgba(22, 163, 244, 0.25));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 12px 4px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .num-card:active { transform: scale(0.95); }
+    .num-card.selected { outline: 2px solid #4ade80; background: rgba(34, 197, 94, 0.28); }
+    .num-card.pending { filter: blur(1.4px); opacity: 0.65; border-color: rgba(250, 204, 21, 0.6); }
+    .num-card.taken { filter: blur(2.2px); opacity: 0.38; cursor: not-allowed; background: rgba(148, 163, 184, 0.2); }
+
+    .taken-list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    /* Spin Wheel */
+    .wheel-wrap { position: relative; width: 260px; height: 260px; margin: 12px auto 16px; display: grid; place-items: center; }
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 24px solid #facc15;
+      z-index: 5;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
+    }
+    #derash-wheel { width: 260px; height: 260px; border-radius: 50%; border: 4px solid rgba(255,255,255,0.28); transition: transform 4.2s cubic-bezier(0.14, 0.86, 0.22, 1); }
+
     /* Invite Screen */
     .invite-hero-title {
       font-size: 24px;
@@ -874,8 +921,8 @@
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(7, 1fr);
+      padding: 6px 2px calc(6px + env(safe-area-inset-bottom));
       z-index: 20;
     }
 
@@ -886,11 +933,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      font-size: 11px;
+      gap: 2px;
+      font-size: 9px;
       font-weight: 600;
-      padding: 6px 2px;
-      border-radius: 12px;
+      padding: 6px 1px;
+      border-radius: 10px;
       cursor: pointer;
     }
 
@@ -1073,7 +1120,7 @@
     .leader-amount { font-size: 13px; font-weight: 800; color: #c4b5fd; white-space: nowrap; }
 
     /* Admin Panel Addition */
-    .admin-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 12px; }
+    .admin-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin-bottom: 12px; }
     .admin-row-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--card-soft); border: 1px solid var(--border); margin-bottom: 8px; font-size: 12px; }
     .btn-danger { background: #dc2626; padding: 8px 11px; font-size: 12px; border-radius: 10px; }
     .yt-timer-pill { display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(22, 163, 244, 0.18); color: #7dd3fc; }
@@ -1115,6 +1162,68 @@
         </button>
       </div>
     </header>
+
+    <!-- ደራሽ Tab -->
+    <section id="tab-derash" class="tab-panel">
+      <div class="panel-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <h3 class="task-title" style="margin:0;">🎲 ደራሽ (1 - 30)</h3>
+            <div class="task-reward" style="margin:3px 0 0;">1 ቁጥር = 50 ETB · 30 ቁጥር = 1,500 ETB (3 Spin: 700 / 400 / 200)</div>
+          </div>
+          <span id="derash-count-badge" class="rating-pill">0 / 30</span>
+        </div>
+
+        <div id="derash-grid" class="derash-grid"></div>
+        <div class="task-note">የተያዙ ቁጥሮች blur ይሆናሉ። ሲነኩ *"ይህ ቁጥር ስለተያዘ ሌላ የዕድል ቁጥር ይምረጡ"* ይላል።</div>
+      </div>
+
+      <div id="derash-reserve-card" class="panel-card" style="display:none;">
+        <h3 id="derash-selected-title" class="task-title">ቁጥር #1 ይያዙ (50 ETB)</h3>
+        <select id="derash-account-method" class="select">
+          <option value="Telebirr">Telebirr (09xxxxxxxx)</option>
+          <option value="CBE Birr">CBE Birr (1000xxxxxxxx)</option>
+          <option value="Awash Bank">Awash Bank</option>
+          <option value="M-Pesa Ethiopia">M-Pesa Ethiopia</option>
+        </select>
+        <input id="derash-username" class="input" type="text" placeholder="Telegram @username ወይም ስም" />
+        <input id="derash-tx-note" class="input" type="text" placeholder="የክፍያ ማጣቀሻ / ስልክ (አማራጭ)" />
+        <button class="btn btn-claim ready" style="width:100%;" type="button" onclick="submitDerashPayment()">
+          ገቢ አድርጊያለሁ
+        </button>
+      </div>
+
+      <div class="panel-card">
+        <div class="section-title" style="margin:0 0 10px;">
+          <span>📋 የተያዙ ቁጥሮች እና Username</span>
+        </div>
+        <div id="derash-taken-list"></div>
+      </div>
+    </section>
+
+    <!-- አሸናፊ Tab -->
+    <section id="tab-winners" class="tab-panel">
+      <div class="panel-card" style="text-align:center;">
+        <h3 class="task-title" style="margin:0;">🎡 Spin Wheel · አሸናፊ</h3>
+        <div id="spin-status-text" class="task-reward" style="margin:4px 0 8px;">30 ቁጥሮች ሲሞሉ 3 ጊዜ Spin ይደረጋል (700 / 400 / 200 ETB)</div>
+
+        <div class="wheel-wrap">
+          <div class="wheel-pointer"></div>
+          <canvas id="derash-wheel" width="260" height="260"></canvas>
+        </div>
+
+        <button id="spin-derash-btn" class="btn btn-claim ready" style="width:100%;" type="button" onclick="startDerashSpinRound()">
+          3x Spin አድርግ (700 / 400 / 200 ETB)
+        </button>
+      </div>
+
+      <div class="panel-card">
+        <div class="section-title" style="margin:0 0 10px;">
+          <span>🏅 ያለፉ አሸናፊዎች History</span>
+        </div>
+        <div id="derash-winners-history"></div>
+      </div>
+    </section>
 
     <!-- Home Tab -->
     <div id="tab-home">
@@ -1327,6 +1436,7 @@
         <button id="adm-tab-tg" class="subtab-btn" type="button" onclick="switchAdminTab('tg')">TG</button>
         <button id="adm-tab-yt" class="subtab-btn" type="button" onclick="switchAdminTab('yt')">YT</button>
         <button id="adm-tab-wd" class="subtab-btn" type="button" onclick="switchAdminTab('wd')">Pay</button>
+        <button id="adm-tab-derash" class="subtab-btn" type="button" onclick="switchAdminTab('derash')">ደራሽ</button>
         <button id="adm-tab-stats" class="subtab-btn" type="button" onclick="switchAdminTab('stats')">Stats</button>
       </div>
 
@@ -1370,6 +1480,12 @@
       <!-- Admin Withdrawals Queue -->
       <div id="adm-panel-wd" class="earn-subpanel">
         <div id="adm-wd-list"></div>
+      </div>
+
+      <!-- Admin Derash Queue -->
+      <div id="adm-panel-derash" class="earn-subpanel">
+        <div id="adm-derash-list"></div>
+        <button class="btn btn-danger" style="width:100%; margin-top:8px;" type="button" onclick="resetDerashRound()">አዲስ ደራሽ Round ጀምር (Reset 1-30)</button>
       </div>
 
       <!-- Admin Stats -->
@@ -1465,6 +1581,8 @@
   </div>
 
   <nav class="bottom-nav" aria-label="ዋና ምናሌ">
+    <button class="nav-btn" data-tab="derash" type="button">🎲<span>ደራሽ</span></button>
+    <button class="nav-btn" data-tab="winners" type="button">🎡<span>አሸናፊ</span></button>
     <button class="nav-btn active" data-tab="home" type="button">🏠<span>መነሻ</span></button>
     <button class="nav-btn" data-tab="earn" type="button">⚡<span>Earn</span></button>
     <button class="nav-btn" data-tab="top" type="button">🏆<span>Top</span></button>
@@ -1487,6 +1605,7 @@
     // Admin IDs check (add your numeric Telegram IDs)
     const ADMIN_IDS = [8331551327];
     const ALLOW_BROWSER_ADMIN_PREVIEW = false;
+    const BOT_WEBHOOK_URL = "";
 
     const MIN_WITHDRAW_ETB = 2000;
     const REQUIRED_REFERRALS = 10;
@@ -1517,6 +1636,7 @@
     const ADMIN_KEY = "melaapp_admin_tasks_v1";
     const WD_QUEUE_KEY = "melaapp_withdrawals_v1";
     const USERS_DIR_KEY = "melaapp_users_dir_v1";
+    const DERASH_KEY = "melaapp_derash_v1";
 
     const defaultState = {
       balance: 200,
@@ -1544,6 +1664,13 @@
       { id: "5183257480", username: "@YONI_Lift", name: "Yoni Lift", adsWatched: 0, totalEarned: 200 }
     ];
 
+    const defaultDerash = {
+      pricePerNumber: 50,
+      entries: {},
+      winnersHistory: [],
+      spinning: false
+    };
+
     let state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
     state.completedAdSlots = Array.isArray(state.completedAdSlots) ? state.completedAdSlots : [];
     state.completedCustomAds = Array.isArray(state.completedCustomAds) ? state.completedCustomAds : [];
@@ -1561,6 +1688,283 @@
 
     let usersDir = JSON.parse(localStorage.getItem(USERS_DIR_KEY) || "null");
     if (!Array.isArray(usersDir) || usersDir.length === 0) usersDir = defaultUsersDir.slice();
+
+    let derashState = Object.assign({}, defaultDerash, JSON.parse(localStorage.getItem(DERASH_KEY) || "{}"));
+    derashState.entries = derashState.entries || {};
+    derashState.winnersHistory = Array.isArray(derashState.winnersHistory) ? derashState.winnersHistory : [];
+    derashState.spinning = false;
+
+    let selectedDerashNum = null;
+    let currentWheelAngle = 0;
+
+    function saveDerash() {
+      localStorage.setItem(DERASH_KEY, JSON.stringify(derashState));
+      renderDerashGrid();
+      renderDerashTakenList();
+      drawDerashWheel();
+      renderDerashWinnersHistory();
+      renderAdminDerash();
+    }
+
+    function getApprovedDerashEntries() {
+      return Object.values(derashState.entries).filter((e) => e.status === "approved").sort((a, b) => a.number - b.number);
+    }
+
+    function renderDerashGrid() {
+      const grid = document.getElementById("derash-grid");
+      const badge = document.getElementById("derash-count-badge");
+      if (!grid || !badge) return;
+
+      const approved = getApprovedDerashEntries();
+      badge.textContent = `${approved.length} / 30`;
+
+      grid.innerHTML = Array.from({ length: 30 }, (_, i) => {
+        const num = i + 1;
+        const entry = derashState.entries[String(num)];
+        let cls = "num-card";
+        if (entry && entry.status === "approved") cls += " taken";
+        else if (entry && entry.status === "pending") cls += " pending";
+        if (selectedDerashNum === num) cls += " selected";
+
+        return `<button class="${cls}" type="button" onclick="onDerashNumberClick(${num})">${num}</button>`;
+      }).join("");
+    }
+
+    function onDerashNumberClick(num) {
+      const entry = derashState.entries[String(num)];
+      if (entry && (entry.status === "approved" || entry.status === "pending")) {
+        return showToast("ይህ ቁጥር ስለተያዘ ሌላ የዕድል ቁጥር ይምረጡ");
+      }
+      selectedDerashNum = num;
+      const u = getTgUser();
+      document.getElementById("derash-selected-title").textContent = `ቁጥር #${num} ይያዙ (50 ETB)`;
+      const userInput = document.getElementById("derash-username");
+      if (userInput && !userInput.value) {
+        userInput.value = u && u.username ? `@${u.username}` : (u ? u.first_name : "");
+      }
+      document.getElementById("derash-reserve-card").style.display = "block";
+      renderDerashGrid();
+    }
+
+    async function submitDerashPayment() {
+      if (!selectedDerashNum) return showToast("መጀመሪያ ቁጥር ይምረጡ");
+      const key = String(selectedDerashNum);
+      if (derashState.entries[key]) {
+        return showToast("ይህ ቁጥር ስለተያዘ ሌላ የዕድል ቁጥር ይምረጡ");
+      }
+
+      const method = document.getElementById("derash-account-method").value;
+      const username = (document.getElementById("derash-username").value || "").trim() || "@User";
+      const note = (document.getElementById("derash-tx-note").value || "").trim();
+      const u = getTgUser();
+
+      derashState.entries[key] = {
+        number: selectedDerashNum,
+        userId: u ? String(u.id) : "guest",
+        username: username.startsWith("@") || username.startsWith("09") ? username : `@${username}`,
+        method,
+        note,
+        status: "pending",
+        createdAt: new Date().toLocaleString("am-ET")
+      };
+
+      if (BOT_WEBHOOK_URL) {
+        fetch(BOT_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ type: "derash_request", entry: derashState.entries[key], amount: 50 })
+        }).catch(() => {});
+      }
+
+      selectedDerashNum = null;
+      document.getElementById("derash-reserve-card").style.display = "none";
+      document.getElementById("derash-tx-note").value = "";
+      saveDerash();
+      showToast("✅ ጥያቄው ለAdmin ተልኳል! Admin ሲያረጋግጥ ቁጥሩ blur ይሆናል።");
+    }
+
+    function decideDerashEntry(num, decision) {
+      const key = String(num);
+      const item = derashState.entries[key];
+      if (!item) return;
+      if (decision === "approve") {
+        item.status = "approved";
+        showToast(`ቁጥር #${num} ጸድቋል (blur ሆኗል)`);
+      } else {
+        delete derashState.entries[key];
+        showToast(`ቁጥር #${num} ተቀባይነት አላገኘም (ተመልሷል)`);
+      }
+      saveDerash();
+    }
+
+    function renderAdminDerash() {
+      const box = document.getElementById("adm-derash-list");
+      if (!box) return;
+      const list = Object.values(derashState.entries).sort((a, b) => a.number - b.number);
+      if (!list.length) {
+        box.innerHTML = `<div class="panel-card"><div class="task-note" style="margin:0;">ምንም የደራሽ ጥያቄ የለም።</div></div>`;
+        return;
+      }
+      box.innerHTML = list.map((e) => `
+        <div class="panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <b>ቁጥር #${e.number} · ${e.username}</b>
+            <span class="status-badge ${e.status === "approved" ? "status-approved" : "status-pending"}">${e.status}</span>
+          </div>
+          <div class="task-note">${e.method} · ${e.note || "No ref"} · ${e.createdAt}</div>
+          <div class="task-actions" style="margin-top:10px;">
+            <button class="btn btn-claim ready" type="button" ${e.status === "approved" ? "disabled" : ""} onclick="decideDerashEntry(${e.number}, 'approve')">Approve</button>
+            <button class="btn btn-danger" style="padding:12px;" type="button" onclick="decideDerashEntry(${e.number}, 'reject')">Reject</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function resetDerashRound() {
+      derashState.entries = {};
+      selectedDerashNum = null;
+      saveDerash();
+      showToast("አዲስ የደራሽ Round ተጀምሯል");
+    }
+
+    function renderDerashTakenList() {
+      const box = document.getElementById("derash-taken-list");
+      if (!box) return;
+      const list = Object.values(derashState.entries).sort((a, b) => a.number - b.number);
+      if (!list.length) {
+        box.innerHTML = `<div class="task-note" style="margin:0;">እስካሁን የተያዘ ቁጥር የለም።</div>`;
+        return;
+      }
+      box.innerHTML = list.map((e) => `
+        <div class="taken-list-row">
+          <span><b>#${e.number}</b> · ${e.username}</span>
+          <span class="status-badge ${e.status === "approved" ? "status-approved" : "status-pending"}">${e.status === "approved" ? "ተይዟል" : "Pending"}</span>
+        </div>
+      `).join("");
+    }
+
+    function drawDerashWheel() {
+      const canvas = document.getElementById("derash-wheel");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const entries = getApprovedDerashEntries();
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const r = cx - 4;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (!entries.length) {
+        ctx.fillStyle = "#1e2442";
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "bold 14px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("ቁጥር ሲያዝ Wheel ይሞላል", cx, cy);
+        return;
+      }
+
+      const slice = (Math.PI * 2) / entries.length;
+      const palette = ["#6d5dfc", "#16a3f4", "#8f47f8", "#0ea5e9", "#4f46e5", "#06b6d4"];
+
+      entries.forEach((e, idx) => {
+        const start = idx * slice;
+        const end = start + slice;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.closePath();
+        ctx.fillStyle = palette[idx % palette.length];
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.22)";
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + slice / 2);
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 11px sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(`#${e.number} ${e.username.slice(0, 8)}`, r - 8, 4);
+        ctx.restore();
+      });
+
+      const statusEl = document.getElementById("spin-status-text");
+      if (statusEl) {
+        statusEl.textContent = entries.length === 30
+          ? "30/30 ተሞልቷል! 3x Spin ለማድረግ ዝግጁ ነው (700 / 400 / 200 ETB)"
+          : `የተያዙ ቁጥሮች: ${entries.length}/30 · 30 ሲሞሉ 3x Spin ይደረጋል`;
+      }
+    }
+
+    function spinWheelOnce(entries, pool) {
+      return new Promise((resolve) => {
+        const canvas = document.getElementById("derash-wheel");
+        const candidates = pool.length ? pool : entries;
+        const winner = candidates[Math.floor(Math.random() * candidates.length)];
+        const idx = entries.findIndex((e) => e.number === winner.number);
+        const sliceDeg = 360 / entries.length;
+        const targetCenter = idx * sliceDeg + sliceDeg / 2;
+        const extraSpins = 360 * 5;
+        currentWheelAngle += extraSpins + (360 - (currentWheelAngle % 360) - targetCenter + 270) % 360;
+        canvas.style.transform = `rotate(${currentWheelAngle}deg)`;
+        setTimeout(() => resolve(winner), 4300);
+      });
+    }
+
+    async function startDerashSpinRound() {
+      if (derashState.spinning) return;
+      const entries = getApprovedDerashEntries();
+      if (entries.length < 30) {
+        return showToast(`30 ቁጥሮች መሞላት አለባቸው (አሁን ${entries.length}/30)`);
+      }
+
+      derashState.spinning = true;
+      const btn = document.getElementById("spin-derash-btn");
+      btn.disabled = true;
+
+      const prizes = [
+        { rank: 1, amount: 700 },
+        { rank: 2, amount: 400 },
+        { rank: 3, amount: 200 }
+      ];
+      let pool = entries.slice();
+      const roundWinners = [];
+
+      for (const p of prizes) {
+        document.getElementById("spin-status-text").textContent = `🎡 ${p.rank}ኛ Spin በሂደት ላይ ነው (${p.amount} ETB)...`;
+        const w = await spinWheelOnce(entries, pool);
+        pool = pool.filter((x) => x.number !== w.number);
+        roundWinners.push({
+          rank: p.rank,
+          number: w.number,
+          username: w.username,
+          amount: p.amount,
+          date: new Date().toLocaleString("am-ET")
+        });
+        showToast(`🏆 ${p.rank}ኛ: #${w.number} (${w.username}) - ${p.amount} ETB!`);
+      }
+
+      derashState.winnersHistory = roundWinners.concat(derashState.winnersHistory);
+      derashState.spinning = false;
+      btn.disabled = false;
+      saveDerash();
+    }
+
+    function renderDerashWinnersHistory() {
+      const box = document.getElementById("derash-winners-history");
+      if (!box) return;
+      if (!derashState.winnersHistory.length) {
+        box.innerHTML = `<div class="task-note" style="margin:0;">እስካሁን የደራሽ አሸናፊ የለም።</div>`;
+        return;
+      }
+      box.innerHTML = derashState.winnersHistory.map((w) => `
+        <div class="taken-list-row">
+          <span><b>${w.rank}ኛ</b> · #${w.number} ${w.username}</span>
+          <span style="color:#4ade80; font-weight:800;">${w.amount} ETB</span>
+        </div>
+      `).join("");
+    }
 
     function syncCurrentUserToDir() {
       const u = getTgUser();
@@ -1734,6 +2138,7 @@
       document.getElementById("more-menu").classList.remove("open");
       renderAdminLists();
       renderAdminWithdrawals();
+      renderAdminDerash();
       renderAdminStats();
       document.getElementById("admin-modal").classList.add("open");
     }
@@ -1743,11 +2148,12 @@
     }
 
     function switchAdminTab(tab) {
-      ["ads", "tg", "yt", "wd", "stats"].forEach((k) => {
+      ["ads", "tg", "yt", "wd", "derash", "stats"].forEach((k) => {
         document.getElementById(`adm-tab-${k}`).classList.toggle("active", k === tab);
         document.getElementById(`adm-panel-${k}`).classList.toggle("active", k === tab);
       });
       if (tab === "wd") renderAdminWithdrawals();
+      if (tab === "derash") renderAdminDerash();
       if (tab === "stats") renderAdminStats();
     }
 
@@ -2417,6 +2823,7 @@
           panel.classList.toggle("active", panel.id === `tab-${tab}`);
         });
         if (tab === "withdraw") renderWithdrawRequirements();
+        if (tab === "winners") drawDerashWheel();
       });
     });
 
@@ -2685,6 +3092,11 @@
     renderTopLeaderboard();
     renderAdminWithdrawals();
     renderAdminStats();
+    renderDerashGrid();
+    renderDerashTakenList();
+    drawDerashWheel();
+    renderDerashWinnersHistory();
+    renderAdminDerash();
     paintLiveFeed(buildLiveRows(4, 0));
     setInterval(rotateLiveFeed, 15000);
   </script>
