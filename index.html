@@ -974,11 +974,38 @@
       document.getElementById("derash-wheel").style.transform = `rotate(${currentWheelAngle}deg)`;
       const rank = spins.length + 1, amount = SPIN_PRIZES[spins.length];
 
-      setTimeout(() => {
-        roundData.spins.push({ round, rank, number: winner.number, username: winner.username, amount, date: new Date().toLocaleString("am-ET") });
-        derashState.spinning = false; saveDerash();
-        showToast(`🏆 ${round === "r1" ? "1ኛ" : "2ኛ"} ዙር · ${rank}ኛ Spin: #${winner.number} (${winner.username}) - ${amount} ETB`);
-      }, 4300);
+      const currentUserId = String(getTgUser()?.id || "8331551327");
+setTimeout(() => {
+  roundData.spins.push({
+    round,
+    rank,
+    number: winner.number,
+    userId: winner.userId,
+    username: winner.username,
+    amount,
+    date: new Date().toLocaleString("am-ET")
+  });
+
+  // 1) አሸናፊው የአሁኑ መሳሪያ ተጠቃሚ ከሆነ balance ጨምር
+  if (String(winner.userId) === currentUserId) {
+    state.balance = Number(state.balance || 0) + Number(amount);
+    state.totalEarned = Number(state.totalEarned || 0) + Number(amount);
+    saveState();
+  }
+
+  // 2) በ usersDir ውስጥ ያለውን ሪከርድም አዘምን
+  const targetUser = usersDir.find((u) => String(u.id) === String(winner.userId));
+  if (targetUser) {
+    targetUser.totalEarned = Number(targetUser.totalEarned || 0) + Number(amount);
+    localStorage.setItem(USERS_DIR_KEY, JSON.stringify(usersDir));
+  }
+
+  derashState.spinning = false;
+  saveDerash();
+  showToast(
+    `🏆 ${round === "r1" ? "1ኛ" : "2ኛ"} ዙር · ${rank}ኛ Spin: #${winner.number} (${winner.username}) - ${amount} ETB`
+  );
+}, 4300);
     }
 
     function renderDerashWinnersHistory() {
